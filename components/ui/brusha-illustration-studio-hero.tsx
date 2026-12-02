@@ -17,7 +17,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import type { ComponentType, CSSProperties, ReactNode, RefObject, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, MotionConfig, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, TargetAndTransition, Transition, Variants } from 'motion/react'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Briefcase, Clock, Mail, Menu, Workflow, X } from 'lucide-react'
 
 // Joins the truthy class names; the block's classes are passed through untouched
 const cn = (...classes: Array< string | false | null | undefined | Array< string | false | undefined > >): string =>
@@ -51,7 +51,7 @@ export interface BrushaProps {
   /** The girl on the stone, cropped to her outline; hoverSrc is a copy with the sweater recoloured that fades in on hover. Omit to hide her */
   girl?: BrushaImage & { hoverSrc: string }
   /** Navigation links; they sit before the call-to-action on desktop and in a menu on phones. Default: none */
-  navLinks?: Array< { label: string; href: string } >
+  navLinks?: Array< { label: string; href: string; icon?: 'services' | 'timeline' | 'process' | 'contact' } >
   /** Hero copy: headline lines, description lines (broken where the reference breaks them on desktop) and the three buttons */
   copy?: {
     headline: string[]
@@ -201,7 +201,7 @@ interface BrushaContextValue {
   BRAND: string
   GIRL: BrushaImage & { hoverSrc: string }
   LOGO: BrushaImage
-  NAV_LINKS: Array< { label: string; href: string } >
+  NAV_LINKS: Array< { label: string; href: string; icon?: 'services' | 'timeline' | 'process' | 'contact' } >
   COPY: NonNullable< BrushaProps['copy'] >
   REDUCED: boolean | undefined
 }
@@ -2009,28 +2009,54 @@ const HeroNavbar = () => {
 
   return (
     <header className='lm-pad-x relative z-20 flex items-center justify-between pt-[max(16px,calc(1.7*var(--u)))]'>
-      <a href='#top' className='lm-nav-logo flex shrink-0 items-center' aria-label={`${BRAND} home`}>
-        {LOGO.src ? <LogoIntro /> : BRAND}
-      </a>
+      <div className='flex items-center gap-6 md:gap-[max(28px,calc(3*var(--u)))]'>
+        <a href='#top' className='lm-nav-logo flex shrink-0 items-center' aria-label={`${BRAND} home`}>
+          {LOGO.src ? (
+            <img
+              src={LOGO.src}
+              alt={LOGO.alt || BRAND}
+              width={LOGO.width}
+              height={LOGO.height}
+              className='h-10 w-auto rounded-lg object-contain shadow-sm md:h-[max(38px,calc(2.8*var(--u)))]'
+            />
+          ) : (
+            <span className='text-lg font-bold tracking-tight'>{BRAND}</span>
+          )}
+        </a>
 
-      {/* Links sit on the right, just before the Get in touch button */}
-      <div className='flex items-center gap-2.5 md:gap-[max(24px,calc(2.9*var(--u)))]'>
+        {/* Links start from the left right beside the logo */}
         <nav aria-label='Primary' className='hidden md:block'>
-          <ul className='lm-nav-list flex items-center gap-[max(24px,calc(2.9*var(--u)))] text-[max(14px,calc(0.97*var(--u)))] font-medium'>
-            {NAV_LINKS.map((link, i) => (
-              <li
-                key={link.label}
-                style={revealStyle({ delay: NAV_INTRO.links.start + i * NAV_INTRO.links.stagger, y: 6, duration: 0.4 })}
-                className='lm-enter'
-              >
-                <a href={link.href} className='lm-nav-link'>
-                  {link.label}
-                </a>
-              </li>
-            ))}
+          <ul className='lm-nav-list flex items-center gap-[max(22px,calc(2.5*var(--u)))] text-[max(14px,calc(0.97*var(--u)))] font-medium'>
+            {NAV_LINKS.map((link, i) => {
+              const NavIcon =
+                link.icon === 'services'
+                  ? Briefcase
+                  : link.icon === 'timeline'
+                    ? Clock
+                    : link.icon === 'process'
+                      ? Workflow
+                      : link.icon === 'contact'
+                        ? Mail
+                        : null
+              return (
+                <li
+                  key={link.label}
+                  style={revealStyle({ delay: NAV_INTRO.links.start + i * NAV_INTRO.links.stagger, y: 6, duration: 0.4 })}
+                  className='lm-enter'
+                >
+                  <a href={link.href} className='lm-nav-link !inline-flex items-center gap-1.5'>
+                    {NavIcon && <NavIcon aria-hidden className='size-3.5 text-[#d24b3e]' />}
+                    {link.label}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </nav>
+      </div>
 
+      {/* CTA and mobile menu on the right */}
+      <div className='flex items-center gap-2.5'>
         {/* The wrapper animates, so the button's own hover lift (CSS transform) stays intact */}
         <div style={revealStyle({ delay: NAV_INTRO.cta, y: 5, scale: 0.96, duration: 0.45 })} className='lm-enter'>
           <a
@@ -2361,7 +2387,7 @@ const HeroIllustration = () => {
 
 const HeroSection = () => {
   return (
-    <section className='lm-card lm-grain bg-lm-card font-lm-sans text-lm-ink relative isolate flex w-full flex-col overflow-hidden antialiased'>
+    <section className='lm-card bg-transparent font-lm-sans text-lm-ink relative isolate flex w-full flex-col overflow-hidden antialiased'>
       <HeroNavbar />
       <HeroContent />
       <HeroIllustration />

@@ -121,7 +121,6 @@ export default function InkOrbitFeatures({
   const [reduced, setReduced] = React.useState(false)
   React.useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) {
-      setDark(theme === "dark")
       return
     }
     const scheme = window.matchMedia("(prefers-color-scheme: dark)")
@@ -130,10 +129,11 @@ export default function InkOrbitFeatures({
       setDark(theme === "auto" ? scheme.matches : theme === "dark")
       setReduced(motion.matches)
     }
-    sync()
+    const rafId = requestAnimationFrame(sync)
     scheme.addEventListener?.("change", sync)
     motion.addEventListener?.("change", sync)
     return () => {
+      cancelAnimationFrame(rafId)
       scheme.removeEventListener?.("change", sync)
       motion.removeEventListener?.("change", sync)
     }
@@ -170,8 +170,8 @@ function useInView(threshold = 0.2) {
     const el = ref.current
     if (!el || inView) return
     if (typeof IntersectionObserver !== "function") {
-      setInView(true)
-      return
+      const rafId = requestAnimationFrame(() => setInView(true))
+      return () => cancelAnimationFrame(rafId)
     }
     const io = new IntersectionObserver(
       (es) => {
@@ -576,7 +576,7 @@ function InsightsCard({ copy, uid, reduced }: { copy: InkFeatures["insights"]; u
 }
 
 const IB_CSS = `
-.ib-root{--ib-page:#efefef;--ib-hatch:rgba(0,0,0,.06);--ib-paper:#fbfbfb;--ib-card:#f4f4f4;--ib-raise:#ffffff;--ib-ink:#151515;--ib-soft:#3d3d3d;--ib-muted:#7b7b7b;--ib-faint:#a8a8a8;--ib-line:#e2e2e2;--ib-line-strong:#cfcfcf;--ib-bracket:#c9c9c9;--ib-inv:#161616;--ib-inv-ink:#f5f5f5;--ib-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.12);--ib-sans:"Manrope","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ib-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;position:relative;width:100%;box-sizing:border-box;background-color:var(--ib-page);background-image:repeating-linear-gradient(135deg,var(--ib-hatch) 0 1px,transparent 1px 10px);color:var(--ib-ink);font-family:var(--ib-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:28px clamp(10px,2.4vw,28px);transition:background-color .45s ease,color .45s ease}
+.ib-root{--ib-page:transparent;--ib-hatch:transparent;--ib-paper:transparent;--ib-card:rgba(255,255,255,.45);--ib-raise:rgba(255,255,255,.72);--ib-ink:#151515;--ib-soft:#3d3d3d;--ib-muted:#7b7b7b;--ib-faint:#a8a8a8;--ib-line:#e2e2e2;--ib-line-strong:#cfcfcf;--ib-bracket:#c9c9c9;--ib-inv:#161616;--ib-inv-ink:#f5f5f5;--ib-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.12);--ib-sans:"Manrope","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ib-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;position:relative;width:100%;box-sizing:border-box;background-color:var(--ib-page);background-image:repeating-linear-gradient(135deg,var(--ib-hatch) 0 1px,transparent 1px 10px);color:var(--ib-ink);font-family:var(--ib-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:28px clamp(10px,2.4vw,28px);transition:background-color .45s ease,color .45s ease}
 .ib-root[data-theme="dark"]{--ib-page:#0b0b0b;--ib-hatch:rgba(255,255,255,.05);--ib-paper:#121212;--ib-card:#181818;--ib-raise:#1e1e1e;--ib-ink:#eeeeee;--ib-soft:#c9c9c9;--ib-muted:#8d8d8d;--ib-faint:#5d5d5d;--ib-line:#262626;--ib-line-strong:#363636;--ib-bracket:#444444;--ib-inv:#efefef;--ib-inv-ink:#121212;--ib-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7)}
 .ib-root :where(*){box-sizing:border-box}
 .ib-root :focus-visible{outline:2px solid var(--ib-ink);outline-offset:2px}

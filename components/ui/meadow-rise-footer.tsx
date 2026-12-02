@@ -1266,7 +1266,9 @@ export default function MeadowRiseFooter({
   const hills = colors.hills && colors.hills.length >= 2 ? colors.hills : base.hills
 
   const opts = React.useRef({ mist, drift, interactive, scrollParallax })
-  opts.current = { mist, drift, interactive, scrollParallax }
+  React.useEffect(() => {
+    opts.current = { mist, drift, interactive, scrollParallax }
+  })
   const key = [seed, colors.sky.join(), colors.haze, colors.glow, colors.ground, colors.night ? 1 : 0, hills.map((h) => h.join()).join()].join("|")
 
   React.useEffect(() => {
@@ -1682,7 +1684,8 @@ export default function MeadowRiseFooter({
 
   const [year, setYear] = React.useState(2026)
   React.useEffect(() => {
-    setYear(new Date().getFullYear())
+    const rafId = requestAnimationFrame(() => setYear(new Date().getFullYear()))
+    return () => cancelAnimationFrame(rafId)
   }, [])
   const line = copyright ?? "© " + year + " " + name + ". All rights reserved."
   const lines = mrfParseHeading(heading ?? "Take the *first step*\nwith " + name + " today.")

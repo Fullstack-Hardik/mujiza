@@ -2,9 +2,9 @@
 
 import { Suspense } from 'react'
 import Brusha from '@/components/ui/brusha-illustration-studio-hero'
-import StarMarquee from '@/components/ui/star-marquee'
+import CurvedLoop from '@/components/ui/CurvedLoop'
 import { Skiper47 } from '@/components/ui/skiper-carousel'
-import FeaturesBlock from '@/components/ui/features-2'
+import TimelineBlock01 from '@/components/ui/timeline-01'
 import FeaturesCards from '@/components/ui/feature-shader-cards'
 import PixelBlast from '@/components/ui/PixelBlast'
 import InkOrbitFeatures from '@/components/ui/ink-orbit-features'
@@ -16,37 +16,44 @@ export default function Home() {
     <Suspense fallback={null}>
     <main id='top' className='relative bg-[#f4f8ff] text-[#121212]'>
       {/* Soft blurry light-blue PixelBlast background across the page */}
-      <div className='pointer-events-none fixed inset-0 z-0 opacity-45 blur-[2px]'>
+      <div className='pointer-events-none fixed inset-0 z-0 opacity-75 blur-[1.5px]'>
         <PixelBlast
           variant='square'
           pixelSize={3}
-          color='#60a5fa'
+          color='#3b82f6'
           accentColor='#93c5fd'
           patternScale={2}
-          patternDensity={0.85}
+          patternDensity={0.95}
           softness={0.7}
-          glow={0.35}
-          twinkle={0.2}
-          drift={0.2}
+          glow={0.45}
+          twinkle={0.25}
+          drift={0.25}
           hoverEffect='reveal'
           enableRipples={false}
-          edgeFade={0.25}
+          edgeFade={0.2}
           lightMode
         />
       </div>
       <div className='relative z-10'>
       <Brusha
-        brand="Mu'jiza"
+        brand="Mu'jiza Engineering Designs"
+        logo={{
+          src: '/images/mujiza-logo.jpg',
+          alt: "Mu'jiza Engineering Designs",
+          width: 1080,
+          height: 360
+        }}
         navLinks={[
-          { label: 'Services', href: '#services' },
-          { label: 'Process', href: '#process' },
-          { label: 'Contact', href: '#contact' }
+          { label: 'Services', href: '#services', icon: 'services' },
+          { label: 'Timeline', href: '#timeline', icon: 'timeline' },
+          { label: 'Process', href: '#process', icon: 'process' },
+          { label: 'Contact', href: '#contact', icon: 'contact' }
         ]}
         copy={{
-          headline: ['The Art of', 'Building Wonders'],
+          headline: ["Mu'jiza", 'Engineering Designs'],
           description: [
-            'Consult • Plan • Design • Execute.',
-            'Multidisciplinary engineering & design from UAE to India.'
+            'The Art of Building Wonders — Consult • Plan • Design • Execute.',
+            'Powering UAE & global projects with smart engineering from India.'
           ],
           navCta: { label: 'Get in touch', href: '#contact' },
           primaryCta: { label: 'Explore services', href: '#services' },
@@ -54,7 +61,18 @@ export default function Home() {
         }}
       />
 
-      <StarMarquee speedSeconds={15} />
+      <div className='w-full border-y border-white/15 bg-[#121212] text-[#f8f6f1]'>
+        <CurvedLoop
+          marqueeText="CIVIL & INFRASTRUCTURE ✦ STRUCTURAL DESIGN ✦ 3D/4D BIM & MEP ✦ MECHANICAL & PIPING ✦ UAE & INDIA"
+          shape='line'
+          speed={1.8}
+          direction='left'
+          fontSize={52}
+          fontWeight={700}
+          color='#f8f6f1'
+          interactive
+        />
+      </div>
 
       <section id='services' className='py-16 md:py-24'>
         <div className='mx-auto max-w-6xl px-6 text-center'>
@@ -77,7 +95,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FeaturesBlock />
+      <TimelineBlock01 />
 
       <FeaturesCards />
 
@@ -117,25 +135,28 @@ export default function Home() {
 
       <div id='contact'>
         <MeadowRiseFooter
-          name="Mu'jiza"
+          name="Mu'jiza Engineering Designs"
+          brandHref='#top'
+          height='760px'
+          heroHeight='clamp(340px, 44svh, 460px)'
           heading={"Let's build your *next project*\ntogether."}
-          subheading='UAE | INDIA • +971 56 454 9460 • info@mujizadesigns.ae • mujizadesigns@gmail.com'
+          subheading='UAE | INDIA • +971 56 454 9460 • info@mujizadesigns.ae'
           cta={{ label: 'Visit mujizadesigns.ae', href: 'https://mujizadesigns.ae/' }}
           tagline='The Art of Building Wonders — Consult, Plan, Design, Execute.'
           columns={[
             {
-              title: 'Services',
+              title: 'Explore',
               links: [
-                { label: 'Civil & Infrastructure', href: '#services' },
-                { label: 'Structural Engineering', href: '#services' },
-                { label: 'MEP & 3D BIM', href: '#services' },
-                { label: 'Mechanical Design', href: '#services' }
+                { label: 'Services', href: '#services' },
+                { label: 'Story & Timeline', href: '#timeline' },
+                { label: 'Design Process', href: '#process' },
+                { label: 'Client Benefits', href: '#benefits' }
               ]
             },
             {
               title: 'Contact',
               links: [
-                { label: '056 454 9460', href: 'tel:+971564549460' },
+                { label: '+971 56 454 9460', href: 'tel:+971564549460' },
                 { label: 'info@mujizadesigns.ae', href: 'mailto:info@mujizadesigns.ae' },
                 { label: 'mujizadesigns@gmail.com', href: 'mailto:mujizadesigns@gmail.com' },
                 { label: 'mujizadesigns.ae', href: 'https://mujizadesigns.ae/' }
