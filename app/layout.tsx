@@ -1,31 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Figtree, Instrument_Serif, Syne } from "next/font/google";
 import "./globals.css";
-
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-});
-
-const figtree = Figtree({
-  variable: "--font-figtree",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-});
 
 export const metadata: Metadata = {
   title: "Mu'jiza Engineering Designs — The Art of Building Wonders",
@@ -35,11 +9,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${archivo.variable} ${figtree.variable} ${instrumentSerif.variable} ${syne.variable} h-full scroll-smooth antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-[var(--font-figtree)]">{children}</body>
+    <html lang="en" className="h-full scroll-smooth antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Asimovian&family=Changa+One:ital@0;1&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full flex flex-col" style={{ fontFamily: "'Ubuntu', sans-serif" }}>
+        {children}
+      </body>
     </html>
   );
 }

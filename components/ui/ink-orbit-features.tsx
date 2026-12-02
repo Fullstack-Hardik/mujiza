@@ -341,9 +341,13 @@ function FlowCard({ brand, features, uid, reduced, inView }: { brand: string; fe
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="640" height="178" fill={"url(#" + glow + ")"} />
-          {[-62, -38, -14, 14, 38, 62].map((a, i) => (
-            <path key={i} d={"M320,110 L" + (320 + Math.sin((a * Math.PI) / 180) * 260) + "," + (110 - Math.cos((a * Math.PI) / 180) * 260) + " L" + (320 + Math.sin(((a + 7) * Math.PI) / 180) * 260) + "," + (110 - Math.cos(((a + 7) * Math.PI) / 180) * 260) + "Z"} fill={"url(#" + rays + ")"} opacity=".5" />
-          ))}
+          {[-62, -38, -14, 14, 38, 62].map((a, i) => {
+            const x1 = (320 + Math.sin((a * Math.PI) / 180) * 260).toFixed(2)
+            const y1 = (110 - Math.cos((a * Math.PI) / 180) * 260).toFixed(2)
+            const x2 = (320 + Math.sin(((a + 7) * Math.PI) / 180) * 260).toFixed(2)
+            const y2 = (110 - Math.cos(((a + 7) * Math.PI) / 180) * 260).toFixed(2)
+            return <path key={i} d={`M320,110 L${x1},${y1} L${x2},${y2}Z`} fill={"url(#" + rays + ")"} opacity=".5" />
+          })}
 
           <g onMouseEnter={() => setSide("left")} onMouseLeave={() => setSide("")}>
             <rect x="20" y="8" width="170" height="130" fill="transparent" />
@@ -558,7 +562,7 @@ function InsightsCard({ copy, uid, reduced }: { copy: InkFeatures["insights"]; u
           <g transform={"translate(" + clamp(p[0], 40, W - 40) + "," + (p[1] < 34 ? p[1] + 22 : p[1] - 12) + ")"}>
             <rect x="-30" y="-11" width="60" height="15" rx="2" fill="var(--ib-inv)" />
             <text x="0" y="-1" textAnchor="middle" fontSize="7.5" fill="var(--ib-inv-ink)" fontFamily="var(--ib-mono)">
-              {(i >= split ? "deliv " : "ph " + (i + 1) + " ") + (pct >= 0 ? "+" : "") + pct + "%"}
+              {(i >= split ? "delivery " : "step " + (i + 1) + " ") + (pct >= 0 ? "+" : "") + pct + "%"}
             </text>
           </g>
         </svg>

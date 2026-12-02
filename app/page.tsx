@@ -5,6 +5,8 @@ import Brusha from '@/components/ui/brusha-illustration-studio-hero'
 import StarMarquee from '@/components/ui/star-marquee'
 import { Skiper47 } from '@/components/ui/skiper-carousel'
 import FeaturesBlock from '@/components/ui/features-2'
+import FeaturesCards from '@/components/ui/feature-shader-cards'
+import PixelBlast from '@/components/ui/PixelBlast'
 import InkOrbitFeatures from '@/components/ui/ink-orbit-features'
 import Timeline from '@/components/ui/timeline'
 import MeadowRiseFooter from '@/components/ui/meadow-rise-footer'
@@ -12,7 +14,27 @@ import MeadowRiseFooter from '@/components/ui/meadow-rise-footer'
 export default function Home() {
   return (
     <Suspense fallback={null}>
-    <main id='top' className='bg-[#f8f6f1] text-[#121212]'>
+    <main id='top' className='relative bg-[#f4f8ff] text-[#121212]'>
+      {/* Soft blurry light-blue PixelBlast background across the page */}
+      <div className='pointer-events-none fixed inset-0 z-0 opacity-45 blur-[2px]'>
+        <PixelBlast
+          variant='square'
+          pixelSize={3}
+          color='#60a5fa'
+          accentColor='#93c5fd'
+          patternScale={2}
+          patternDensity={0.85}
+          softness={0.7}
+          glow={0.35}
+          twinkle={0.2}
+          drift={0.2}
+          hoverEffect='reveal'
+          enableRipples={false}
+          edgeFade={0.25}
+          lightMode
+        />
+      </div>
+      <div className='relative z-10'>
       <Brusha
         brand="Mu'jiza"
         navLinks={[
@@ -41,7 +63,7 @@ export default function Home() {
           </p>
           <h2
             className='mt-2 text-3xl font-bold tracking-tight md:text-5xl'
-            style={{ fontFamily: 'var(--font-archivo), sans-serif' }}
+            style={{ fontFamily: "'Changa One', 'Asimovian', sans-serif" }}
           >
             Our Engineering Services
           </h2>
@@ -56,6 +78,8 @@ export default function Home() {
       </section>
 
       <FeaturesBlock />
+
+      <FeaturesCards />
 
       <section id='process' className='w-full'>
         <InkOrbitFeatures
@@ -123,6 +147,7 @@ export default function Home() {
             { icon: 'instagram', href: 'https://instagram.com/Designs.mujiza', label: 'Instagram @Designs.mujiza' }
           ]}
         />
+      </div>
       </div>
     </main>
     </Suspense>
