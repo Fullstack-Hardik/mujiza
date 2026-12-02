@@ -1,69 +1,130 @@
-import Image from "next/image";
+'use client'
+
+import { Suspense } from 'react'
+import Brusha from '@/components/ui/brusha-illustration-studio-hero'
+import StarMarquee from '@/components/ui/star-marquee'
+import { Skiper47 } from '@/components/ui/skiper-carousel'
+import FeaturesBlock from '@/components/ui/features-2'
+import InkOrbitFeatures from '@/components/ui/ink-orbit-features'
+import Timeline from '@/components/ui/timeline'
+import MeadowRiseFooter from '@/components/ui/meadow-rise-footer'
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <Suspense fallback={null}>
+    <main id='top' className='bg-[#f8f6f1] text-[#121212]'>
+      <Brusha
+        brand="Mu'jiza"
+        navLinks={[
+          { label: 'Services', href: '#services' },
+          { label: 'Process', href: '#process' },
+          { label: 'Contact', href: '#contact' }
+        ]}
+        copy={{
+          headline: ['The Art of', 'Building Wonders'],
+          description: [
+            'Consult • Plan • Design • Execute.',
+            'Multidisciplinary engineering & design from UAE to India.'
+          ],
+          navCta: { label: 'Get in touch', href: '#contact' },
+          primaryCta: { label: 'Explore services', href: '#services' },
+          secondaryCta: { label: 'Design process', href: '#process' }
+        }}
+      />
+
+      <StarMarquee speedSeconds={15} />
+
+      <section id='services' className='py-16 md:py-24'>
+        <div className='mx-auto max-w-6xl px-6 text-center'>
+          <p className='text-xs font-semibold tracking-[0.2em] text-[#d24b3e] uppercase'>
+            Core Expertise
+          </p>
+          <h2
+            className='mt-2 text-3xl font-bold tracking-tight md:text-5xl'
+            style={{ fontFamily: 'var(--font-archivo), sans-serif' }}
+          >
+            Our Engineering Services
+          </h2>
+          <p className='mx-auto mt-3 max-w-2xl text-sm text-[#4a4a48] md:text-base'>
+            Civil, Structural, Architectural, 3D/4D BIM, MEP & Mechanical Design Solutions.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className='mt-8 w-full'>
+          <Skiper47 />
         </div>
-      </main>
-    </div>
-  );
+      </section>
+
+      <FeaturesBlock />
+
+      <section id='process' className='w-full'>
+        <InkOrbitFeatures
+          theme='light'
+          brand="Mu'jiza"
+          tag='Engineering Design Process'
+          title={'From Vision to\n*Complete* Delivery'}
+          collaboration={{
+            title: '1. Understanding & 2. Concept Planning',
+            description:
+              'We analyse client needs, site conditions, budget & timeline, then develop practical engineering approaches.'
+          }}
+          reports={{
+            title: '3. Detailed Design & 5. Final Delivery',
+            description:
+              'Accurate 2D/3D CAD & BIM models, structural & MEP drawings, specifications, and complete handover packages.'
+          }}
+          integrations={{
+            title: '4. Review & Multidisciplinary Coordination',
+            description:
+              'Client feedback, clash detection, authority approvals, and revision management across every discipline.',
+            tools: ['2D CAD', '3D BIM', 'MEP', 'FEA']
+          }}
+          insights={{
+            title: 'Client Benefits & Value Engineering',
+            description:
+              'Reduced design errors, better 3D visualization, improved construction planning, and cost-effective solutions.',
+            values: [24, 29, 34, 38, 45, 52, 58, 66, 74, 82, 90, 98],
+            forecastFrom: 8
+          }}
+        />
+      </section>
+
+      <Timeline />
+
+      <div id='contact'>
+        <MeadowRiseFooter
+          name="Mu'jiza"
+          heading={"Let's build your *next project*\ntogether."}
+          subheading='UAE | INDIA • +971 56 454 9460 • info@mujizadesigns.ae • mujizadesigns@gmail.com'
+          cta={{ label: 'Visit mujizadesigns.ae', href: 'https://mujizadesigns.ae/' }}
+          tagline='The Art of Building Wonders — Consult, Plan, Design, Execute.'
+          columns={[
+            {
+              title: 'Services',
+              links: [
+                { label: 'Civil & Infrastructure', href: '#services' },
+                { label: 'Structural Engineering', href: '#services' },
+                { label: 'MEP & 3D BIM', href: '#services' },
+                { label: 'Mechanical Design', href: '#services' }
+              ]
+            },
+            {
+              title: 'Contact',
+              links: [
+                { label: '056 454 9460', href: 'tel:+971564549460' },
+                { label: 'info@mujizadesigns.ae', href: 'mailto:info@mujizadesigns.ae' },
+                { label: 'mujizadesigns@gmail.com', href: 'mailto:mujizadesigns@gmail.com' },
+                { label: 'mujizadesigns.ae', href: 'https://mujizadesigns.ae/' }
+              ]
+            }
+          ]}
+          socials={[
+            { icon: 'linkedin', href: 'https://www.linkedin.com/company/mujiza-designs', label: 'LinkedIn' },
+            { icon: 'instagram', href: 'https://instagram.com/Designs.mujiza', label: 'Instagram @Designs.mujiza' }
+          ]}
+        />
+      </div>
+    </main>
+    </Suspense>
+  )
 }
