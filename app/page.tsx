@@ -84,15 +84,13 @@ export default function Home() {
           />
         </div>
 
-        <IosFaqSection />
-
         <section id='services' className='py-16 md:py-24'>
           <div className='mx-auto max-w-6xl px-6 text-center'>
             <p className='text-xs font-semibold tracking-[0.2em] text-[#d24b3e] uppercase'>
               Core Expertise
             </p>
             <h2
-              className='mt-2 text-3xl font-bold tracking-tight md:text-5xl'
+              className='mt-2 text-3xl font-medium tracking-tight text-[#1e1d1b] md:text-5xl'
               style={{ fontFamily: 'var(--font-changa-one), sans-serif' }}
             >
               Our Engineering Services
@@ -145,6 +143,8 @@ export default function Home() {
 
         <Timeline />
 
+        <IosFaqSection />
+
         <div id='contact'>
           <MeadowRiseFooter
             name="Mu'jiza Engineering Designs"
@@ -184,7 +184,8 @@ export default function Home() {
             ]}
             legal={[
               { label: 'Back to Top', href: '#top' },
-              { label: 'Services', href: '#services' },
+              { label: 'Services', href: '/services' },
+              { label: 'Policies', href: '/policies' },
               { label: 'mujizadesigns.ae', href: 'https://mujizadesigns.ae/' }
             ]}
           />

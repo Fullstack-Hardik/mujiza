@@ -18,6 +18,7 @@ import type { ComponentType, CSSProperties, ReactNode, RefObject, SVGProps } fro
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, MotionConfig, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, TargetAndTransition, Transition, Variants } from 'motion/react'
 import { ArrowRight, Briefcase, Clock, Mail, Menu, Workflow, X } from 'lucide-react'
+import SiteNavbar from '@/components/site-navbar'
 
 // Joins the truthy class names; the block's classes are passed through untouched
 const cn = (...classes: Array< string | false | null | undefined | Array< string | false | undefined > >): string =>
@@ -2085,13 +2086,25 @@ const HeroContent = () => {
          * from being clipped by the tight line-height, and the flex column lets the negative
          * margins cancel it exactly instead of collapsing
          */}
-        {COPY.headline.map((line, i) => (
-          <span key={line} className='-my-[0.06em] block overflow-hidden py-[0.06em] md:whitespace-nowrap'>
-            <HeroReveal as='span' delay={INTRO.headline[i] ?? 0} y='100%' className='block'>
-              {line}
-            </HeroReveal>
-          </span>
-        ))}
+        {COPY.headline.map((line, i) => {
+          const hasDesigns = line.includes('Designs')
+          const parts = hasDesigns ? line.split('Designs') : [line]
+          return (
+            <span key={line} className='-my-[0.06em] block overflow-hidden py-[0.06em] md:whitespace-nowrap'>
+              <HeroReveal as='span' delay={INTRO.headline[i] ?? 0} y='100%' className='block'>
+                {hasDesigns ? (
+                  <>
+                    {parts[0]}
+                    <span className='lm-designs-blur text-[#d95f2b]'>Designs</span>
+                    {parts[1]}
+                  </>
+                ) : (
+                  line
+                )}
+              </HeroReveal>
+            </span>
+          )
+        })}
       </h1>
 
       <HeroReveal delay={INTRO.description}>
@@ -2345,7 +2358,7 @@ const HeroIllustration = () => {
 const HeroSection = () => {
   return (
     <section className='lm-card bg-transparent font-lm-sans text-lm-ink relative isolate flex w-full flex-col overflow-hidden antialiased'>
-      <HeroNavbar />
+      <SiteNavbar />
       <HeroContent />
       <HeroIllustration />
     </section>
@@ -2450,6 +2463,23 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   .lm-enter {
     animation: none;
   }
+}
+
+/* Smooth blur-to-clear reveal for "Designs" in the hero headline */
+@keyframes lm-designs-blur {
+  0% {
+    filter: blur(10px);
+    opacity: 0.25;
+  }
+  100% {
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+.lm-designs-blur {
+  display: inline-block;
+  animation: lm-designs-blur 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
 /* Subtle gradient sheen instead of CPU-heavy SVG feTurbulence noise */
