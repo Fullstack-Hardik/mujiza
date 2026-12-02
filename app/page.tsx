@@ -61,20 +61,20 @@ export default function Home() {
         }}
       />
 
-      <div className='w-full border-y border-white/15 bg-[#121212] py-4 text-[#f8f6f1] md:py-6'>
+      <div className='w-full border-y border-[#121212]/12 bg-white/45 py-3 text-[#121212] backdrop-blur-sm md:py-4'>
         <CurvedLoop
           marqueeText='CIVIL & INFRASTRUCTURE   •   STRUCTURAL DESIGN   •   3D / 4D BIM & MEP   •   MECHANICAL & PIPING   •   UAE & INDIA   '
           shape='arc'
           curveAmount={160}
           speed={1.5}
           direction='left'
-          fontSize={38}
+          fontSize={36}
           fontWeight={400}
           letterSpacing={4}
           separator='✦'
           separatorColor='#d24b3e'
           edgeFade={0.12}
-          color='#f8f6f1'
+          color='#121212'
           pauseOnHover
           interactive
         />
@@ -172,6 +172,11 @@ export default function Home() {
           socials={[
             { icon: 'linkedin', href: 'https://www.linkedin.com/company/mujiza-designs', label: 'LinkedIn' },
             { icon: 'instagram', href: 'https://instagram.com/Designs.mujiza', label: 'Instagram @Designs.mujiza' }
+          ]}
+          legal={[
+            { label: 'Back to Top', href: '#top' },
+            { label: 'Services', href: '#services' },
+            { label: 'mujizadesigns.ae', href: 'https://mujizadesigns.ae/' }
           ]}
         />
       </div>

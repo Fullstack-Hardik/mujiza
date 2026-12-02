@@ -7,6 +7,11 @@
 
 import * as React from "react"
 
+const isExternalHref = (href?: string) => Boolean(href && /^https?:\/\//i.test(href))
+
+const externalProps = (href?: string) =>
+  isExternalHref(href) ? { target: "_blank", rel: "noopener noreferrer" } : {}
+
 export interface MeadowPalette {
   /** Sky at the top, and at the horizon. */
   sky: [string, string]
@@ -1748,7 +1753,7 @@ export default function MeadowRiseFooter({
         ) : null}
         {cta ? (
           <div className="mrf-cta-wrap mrf-r" style={{ "--d": 1300 } as React.CSSProperties}>
-            <a className="mrf-cta" href={cta.href || "#"} onPointerMove={onCtaMove} onPointerLeave={onCtaLeave}>
+            <a className="mrf-cta" href={cta.href || "#"} {...externalProps(cta.href)} onPointerMove={onCtaMove} onPointerLeave={onCtaLeave}>
               <span>{cta.label}</span>
               <span className="mrf-cta-arrow">
                 <Arrow className="mrf-a1" />
@@ -1839,7 +1844,7 @@ export default function MeadowRiseFooter({
                   <ul>
                     {col.links.map((l, li) => (
                       <li key={l.label + li} className="mrf-r" style={{ "--d": 1380 + ci * 90 + li * 55 } as React.CSSProperties}>
-                        <a className="mrf-link" href={l.href || "#"}>
+                        <a className="mrf-link" href={l.href || "#"} {...externalProps(l.href)}>
                           {l.label}
                         </a>
                       </li>
@@ -1857,7 +1862,7 @@ export default function MeadowRiseFooter({
                   <ul className="mrf-social">
                     {socials.map((s, i) => (
                       <li key={s.icon + i} className="mrf-r" style={{ "--d": 1400 + columns.length * 90 + i * 60 } as React.CSSProperties}>
-                        <a className="mrf-icon" href={s.href || "#"} aria-label={s.label || SOCIAL_NAMES[s.icon]}>
+                        <a className="mrf-icon" href={s.href || "#"} {...externalProps(s.href)} aria-label={s.label || SOCIAL_NAMES[s.icon]}>
                           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
                             {SOCIAL_ICONS[s.icon]}
                           </svg>
@@ -1881,7 +1886,7 @@ export default function MeadowRiseFooter({
               <ul className="mrf-legal mrf-r" style={{ "--d": 1800 } as React.CSSProperties}>
                 {legal.map((l, i) => (
                   <li key={l.label + i}>
-                    <a className="mrf-link" href={l.href || "#"}>
+                    <a className="mrf-link" href={l.href || "#"} {...externalProps(l.href)}>
                       {l.label}
                     </a>
                   </li>
