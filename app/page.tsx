@@ -48,7 +48,7 @@ export default function Home() {
           }}
           navLinks={[
             { label: 'Services', href: '#services', icon: 'services' },
-            { label: 'Timeline', href: '#timeline', icon: 'timeline' },
+            { label: 'Disciplines', href: '#timeline', icon: 'timeline' },
             { label: 'Process', href: '#process', icon: 'process' },
             { label: 'Contact', href: '#contact', icon: 'contact' }
           ]}
@@ -160,7 +160,7 @@ export default function Home() {
                 title: 'Explore',
                 links: [
                   { label: 'Services', href: '#services' },
-                  { label: 'Story & Timeline', href: '#timeline' },
+                  { label: 'Core Disciplines', href: '#timeline' },
                   { label: 'Design Process', href: '#process' },
                   { label: 'Client Benefits', href: '#benefits' }
                 ]

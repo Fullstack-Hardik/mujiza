@@ -158,13 +158,13 @@ export default function FeaturesCards() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
           {features.map((feature, index) => {
             const shaderConfig = SHADER_CONFIGS[index % SHADER_CONFIGS.length]
             return (
-              <div key={feature.title} className="relative h-80">
+              <div key={feature.title} className="relative h-64 sm:h-76 lg:h-80">
                 <div
-                  className="absolute inset-0 rounded-3xl overflow-hidden"
+                  className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden"
                   style={{ background: feature.fallbackGradient }}
                 >
                   {inView && (
@@ -185,21 +185,21 @@ export default function FeaturesCards() {
                   )}
                 </div>
 
-                <div className="relative z-10 p-8 rounded-3xl h-full flex flex-col bg-black/75 border border-white/20 transition-transform duration-300 hover:-translate-y-1">
-                  <div className="mb-5 filter drop-shadow-lg">{feature.icon}</div>
+                <div className="relative z-10 p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl h-full flex flex-col bg-black/75 border border-white/20 transition-transform duration-300 hover:-translate-y-1">
+                  <div className="mb-3 sm:mb-5 filter drop-shadow-lg scale-90 sm:scale-100 origin-left">{feature.icon}</div>
 
-                  <h3 className="text-2xl font-bold mb-3 text-white">{feature.title}</h3>
+                  <h3 className="text-base sm:text-xl lg:text-2xl font-bold mb-1.5 sm:mb-3 text-white leading-snug">{feature.title}</h3>
 
-                  <p className="leading-relaxed flex-grow text-gray-100 text-sm font-medium">
+                  <p className="leading-relaxed flex-grow text-gray-100 text-xs sm:text-sm font-medium line-clamp-4 sm:line-clamp-none">
                     {feature.description}
                   </p>
 
                   <a
                     href="#contact"
-                    className="mt-5 inline-flex items-center text-sm font-bold text-gray-200 hover:text-white transition-colors"
+                    className="mt-3 sm:mt-5 inline-flex items-center text-xs sm:text-sm font-bold text-gray-200 hover:text-white transition-colors"
                   >
-                    <span className="mr-2">Learn more</span>
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <span className="mr-1.5 sm:mr-2">Learn more</span>
+                    <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </a>
