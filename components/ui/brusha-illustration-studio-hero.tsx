@@ -2008,78 +2008,85 @@ const HeroNavbar = () => {
   }
 
   return (
-    <header className='lm-pad-x relative z-20 flex items-center justify-between pt-[max(16px,calc(1.7*var(--u)))]'>
-      <div className='flex items-center gap-6 md:gap-[max(28px,calc(3*var(--u)))]'>
-        <a href='#top' className='lm-nav-logo flex shrink-0 items-center' aria-label={`${BRAND} home`}>
-          {LOGO.src ? (
-            <img
-              src={LOGO.src}
-              alt={LOGO.alt || BRAND}
-              width={LOGO.width}
-              height={LOGO.height}
-              className='h-10 w-auto rounded-lg object-contain shadow-sm md:h-[max(38px,calc(2.8*var(--u)))]'
-            />
-          ) : (
-            <span className='text-lg font-bold tracking-tight'>{BRAND}</span>
-          )}
-        </a>
-
-        {/* Links start from the left right beside the logo */}
-        <nav aria-label='Primary' className='hidden md:block'>
-          <ul className='lm-nav-list flex items-center gap-[max(22px,calc(2.5*var(--u)))] text-[max(14px,calc(0.97*var(--u)))] font-medium'>
-            {NAV_LINKS.map((link, i) => {
-              const NavIcon =
-                link.icon === 'services'
-                  ? Briefcase
-                  : link.icon === 'timeline'
-                    ? Clock
-                    : link.icon === 'process'
-                      ? Workflow
-                      : link.icon === 'contact'
-                        ? Mail
-                        : null
-              return (
-                <li
-                  key={link.label}
-                  style={revealStyle({ delay: NAV_INTRO.links.start + i * NAV_INTRO.links.stagger, y: 6, duration: 0.4 })}
-                  className='lm-enter'
-                >
-                  <a href={link.href} className='lm-nav-link !inline-flex items-center gap-1.5'>
-                    {NavIcon && <NavIcon aria-hidden className='size-3.5 text-[#d24b3e]' />}
-                    {link.label}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-      </div>
-
-      {/* CTA and mobile menu on the right */}
-      <div className='flex items-center gap-2.5'>
-        {/* The wrapper animates, so the button's own hover lift (CSS transform) stays intact */}
-        <div style={revealStyle({ delay: NAV_INTRO.cta, y: 5, scale: 0.96, duration: 0.45 })} className='lm-enter'>
-          <a
-            href={COPY.navCta.href}
-            className='lm-nav-cta bg-lm-primary flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium text-white sm:gap-2.5 sm:px-[18px] md:h-[max(36px,calc(2.65*var(--u)))] md:px-[max(18px,calc(1.4*var(--u)))] md:text-[max(14px,calc(1.06*var(--u)))]'
-          >
-            {COPY.navCta.label}
-            <ArrowRight aria-hidden className='lm-nav-arrow size-4' strokeWidth={2} />
+    <header className='lm-pad-x relative z-20 pt-[max(14px,calc(1.4*var(--u)))]'>
+      <div className='flex items-center justify-between rounded-2xl border border-[#121212]/10 bg-white/75 px-4 py-2.5 shadow-[0_10px_30px_-15px_rgb(18_18_18/0.14)] backdrop-blur-md md:px-6 md:py-3'>
+        <div className='flex items-center gap-5 md:gap-7'>
+          <a href='#top' className='lm-nav-logo flex shrink-0 items-center gap-3' aria-label={`${BRAND} home`}>
+            {LOGO.src ? (
+              <img
+                src={LOGO.src}
+                alt={LOGO.alt || BRAND}
+                width={LOGO.width}
+                height={LOGO.height}
+                className='h-9 w-auto rounded-lg object-contain shadow-xs md:h-10'
+              />
+            ) : (
+              <span className='text-lg font-bold tracking-tight'>{BRAND}</span>
+            )}
           </a>
+
+          <span aria-hidden='true' className='hidden h-6 w-px bg-[#121212]/10 md:block' />
+
+          {/* Links start from the left right beside the logo */}
+          <nav aria-label='Primary' className='hidden md:block'>
+            <ul className='lm-nav-list flex items-center gap-1.5 text-sm font-medium text-[#121212]/85'>
+              {NAV_LINKS.map((link, i) => {
+                const NavIcon =
+                  link.icon === 'services'
+                    ? Briefcase
+                    : link.icon === 'timeline'
+                      ? Clock
+                      : link.icon === 'process'
+                        ? Workflow
+                        : link.icon === 'contact'
+                          ? Mail
+                          : null
+                return (
+                  <li
+                    key={link.label}
+                    style={revealStyle({ delay: NAV_INTRO.links.start + i * NAV_INTRO.links.stagger, y: 6, duration: 0.4 })}
+                    className='lm-enter'
+                  >
+                    <a
+                      href={link.href}
+                      className='lm-nav-link !inline-flex items-center gap-2 rounded-full px-3.5 py-2 transition-all duration-200 hover:bg-[#121212]/[0.05] hover:text-[#d24b3e]'
+                    >
+                      {NavIcon && <NavIcon aria-hidden className='size-3.5 text-[#d24b3e]' />}
+                      <span>{link.label}</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
         </div>
 
-        {/* On phones the links live in a small menu */}
-        <button
-          type='button'
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          aria-controls='lm-mobile-menu'
-          onClick={handleToggle}
-          style={revealStyle({ delay: NAV_INTRO.cta, y: 5, duration: 0.45 })}
-          className='lm-enter border-lm-ink/15 text-lm-ink flex size-10 shrink-0 items-center justify-center rounded-full border md:hidden'
-        >
-          {open ? <X aria-hidden className='size-[18px]' /> : <Menu aria-hidden className='size-[18px]' />}
-        </button>
+        {/* CTA and mobile menu on the right */}
+        <div className='flex items-center gap-2.5'>
+          {/* The wrapper animates, so the button's own hover lift (CSS transform) stays intact */}
+          <div style={revealStyle({ delay: NAV_INTRO.cta, y: 5, scale: 0.96, duration: 0.45 })} className='lm-enter'>
+            <a
+              href={COPY.navCta.href}
+              className='lm-nav-cta bg-lm-primary flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:shadow-md sm:px-5 md:h-10'
+            >
+              {COPY.navCta.label}
+              <ArrowRight aria-hidden className='lm-nav-arrow size-4' strokeWidth={2} />
+            </a>
+          </div>
+
+          {/* On phones the links live in a small menu */}
+          <button
+            type='button'
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls='lm-mobile-menu'
+            onClick={handleToggle}
+            style={revealStyle({ delay: NAV_INTRO.cta, y: 5, duration: 0.45 })}
+            className='lm-enter border-lm-ink/15 text-lm-ink flex size-9 shrink-0 items-center justify-center rounded-full border bg-white/80 md:hidden'
+          >
+            {open ? <X aria-hidden className='size-[18px]' /> : <Menu aria-hidden className='size-[18px]' />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -2093,18 +2100,31 @@ const HeroNavbar = () => {
             exit={{ opacity: 0, transform: 'translateY(-8px)' }}
             transition={reduce ? { duration: 0 } : { duration: 0.25, ease: EASE }}
           >
-            <ul className='bg-lm-card border-lm-ink/10 ml-auto flex w-full max-w-[280px] flex-col rounded-2xl border p-2 shadow-[0_18px_40px_-20px_rgb(18_18_18/0.35)]'>
-              {NAV_LINKS.map(link => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    onClick={handleClose}
-                    className='hover:text-lm-primary focus-visible:text-lm-primary block rounded-xl px-4 py-3 text-[16px] font-medium'
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+            <ul className='bg-white/95 border-lm-ink/10 ml-auto flex w-full max-w-[280px] flex-col rounded-2xl border p-2 shadow-[0_18px_40px_-20px_rgb(18_18_18/0.35)] backdrop-blur-md'>
+              {NAV_LINKS.map(link => {
+                const NavIcon =
+                  link.icon === 'services'
+                    ? Briefcase
+                    : link.icon === 'timeline'
+                      ? Clock
+                      : link.icon === 'process'
+                        ? Workflow
+                        : link.icon === 'contact'
+                          ? Mail
+                          : null
+                return (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      onClick={handleClose}
+                      className='hover:text-lm-primary hover:bg-[#121212]/[0.04] focus-visible:text-lm-primary flex items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium'
+                    >
+                      {NavIcon && <NavIcon aria-hidden className='size-4 text-[#d24b3e]' />}
+                      {link.label}
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </m.nav>
         )}

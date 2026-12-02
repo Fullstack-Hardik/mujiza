@@ -61,15 +61,21 @@ export default function Home() {
         }}
       />
 
-      <div className='w-full border-y border-white/15 bg-[#121212] text-[#f8f6f1]'>
+      <div className='w-full border-y border-white/15 bg-[#121212] py-4 text-[#f8f6f1] md:py-6'>
         <CurvedLoop
-          marqueeText="CIVIL & INFRASTRUCTURE ✦ STRUCTURAL DESIGN ✦ 3D/4D BIM & MEP ✦ MECHANICAL & PIPING ✦ UAE & INDIA"
-          shape='line'
-          speed={1.8}
+          marqueeText='CIVIL & INFRASTRUCTURE   •   STRUCTURAL DESIGN   •   3D / 4D BIM & MEP   •   MECHANICAL & PIPING   •   UAE & INDIA   '
+          shape='arc'
+          curveAmount={160}
+          speed={1.5}
           direction='left'
-          fontSize={52}
-          fontWeight={700}
+          fontSize={38}
+          fontWeight={400}
+          letterSpacing={4}
+          separator='✦'
+          separatorColor='#d24b3e'
+          edgeFade={0.12}
           color='#f8f6f1'
+          pauseOnHover
           interactive
         />
       </div>
