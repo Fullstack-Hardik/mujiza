@@ -61,14 +61,14 @@ export default function Home() {
         }}
       />
 
-      <div className='w-full border-y border-[#121212]/12 bg-white/45 py-3 text-[#121212] backdrop-blur-sm md:py-4'>
+      <div className='w-full border-y border-[#121212]/12 bg-white/45 py-1 text-[#121212] backdrop-blur-sm'>
         <CurvedLoop
           marqueeText='CIVIL & INFRASTRUCTURE   •   STRUCTURAL DESIGN   •   3D / 4D BIM & MEP   •   MECHANICAL & PIPING   •   UAE & INDIA   '
           shape='arc'
-          curveAmount={160}
+          curveAmount={65}
           speed={1.5}
           direction='left'
-          fontSize={36}
+          fontSize={32}
           fontWeight={400}
           letterSpacing={4}
           separator='✦'
@@ -143,8 +143,8 @@ export default function Home() {
         <MeadowRiseFooter
           name="Mu'jiza Engineering Designs"
           brandHref='#top'
-          height='760px'
-          heroHeight='clamp(340px, 44svh, 460px)'
+          height='auto'
+          heroHeight='clamp(420px, 50svh, 540px)'
           heading={"Let's build your *next project*\ntogether."}
           subheading='UAE | INDIA • +971 56 454 9460 • info@mujizadesigns.ae'
           cta={{ label: 'Visit mujizadesigns.ae', href: 'https://mujizadesigns.ae/' }}

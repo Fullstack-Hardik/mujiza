@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 export type TimelineProps = {
   title?: string;
@@ -51,9 +51,22 @@ export default function Timeline({
   periodLabel = "Engineering That Creates Value",
 }: TimelineProps) {
   const [activeId, setActiveId] = useState<string>("01");
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 82%", "end 45%"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    restDelta: 0.001,
+  });
+  const dotLeft = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section
+      ref={sectionRef}
       id="benefits"
       className="w-full overflow-hidden border-t border-[#121212]/10 bg-transparent py-20 px-6"
     >
@@ -89,7 +102,7 @@ export default function Timeline({
             </div>
           </motion.div>
 
-          {/* Right smooth horizontal timeline */}
+          {/* Right scroll-driven horizontal timeline */}
           <div className="lg:col-span-8 flex flex-col justify-center">
             {/* Top row (01, 03, 05) */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -98,7 +111,7 @@ export default function Timeline({
                 return (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, x: -20, y: -10 }}
+                    initial={{ opacity: 0, x: -22, y: -8 }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{
@@ -125,7 +138,7 @@ export default function Timeline({
                       animate={{ y: isActive ? -3 : 0 }}
                       transition={{ type: "spring", stiffness: 280, damping: 24 }}
                       className={`rounded-xl p-3 -ml-1 transition-colors duration-300 ${
-                        isActive ? "bg-white/70 shadow-xs" : "bg-transparent hover:bg-white/40"
+                        isActive ? "bg-white/75 shadow-xs" : "bg-transparent hover:bg-white/45"
                       }`}
                     >
                       <h3 className="text-base font-bold text-[#121212] transition-colors group-hover:text-[#d24b3e]">
@@ -140,29 +153,17 @@ export default function Timeline({
               })}
             </div>
 
-            {/* Central animated horizontal track */}
+            {/* Central scroll-linked horizontal track */}
             <div className="relative my-2 hidden h-3 w-full items-center sm:flex">
               <div className="h-[2px] w-full rounded-full bg-[#d24b3e]/15" />
               <motion.div
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 1.15, ease: EASE }}
-                className="absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 origin-left rounded-full bg-gradient-to-r from-[#d24b3e]/40 via-[#d24b3e] to-[#d24b3e]/60"
+                style={{ scaleX: smoothProgress }}
+                className="absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 origin-left rounded-full bg-gradient-to-r from-[#d24b3e]/50 via-[#d24b3e] to-[#d24b3e]"
               />
-              {/* Smooth traveling pulse dot along the horizontal track */}
               <motion.span
                 aria-hidden="true"
-                initial={{ left: "0%", opacity: 0 }}
-                whileInView={{ left: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                  duration: 2.8,
-                  repeat: Infinity,
-                  repeatDelay: 1.2,
-                  ease: "easeInOut",
-                }}
-                className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d24b3e] shadow-[0_0_10px_2px_rgba(210,75,62,0.55)]"
+                style={{ left: dotLeft }}
+                className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d24b3e] shadow-[0_0_12px_3px_rgba(210,75,62,0.5)]"
               />
             </div>
 
@@ -173,7 +174,7 @@ export default function Timeline({
                 return (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, x: -20, y: 10 }}
+                    initial={{ opacity: 0, x: -22, y: 8 }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{
@@ -200,7 +201,7 @@ export default function Timeline({
                       animate={{ y: isActive ? 3 : 0 }}
                       transition={{ type: "spring", stiffness: 280, damping: 24 }}
                       className={`rounded-xl p-3 -ml-1 transition-colors duration-300 ${
-                        isActive ? "bg-white/70 shadow-xs" : "bg-transparent hover:bg-white/40"
+                        isActive ? "bg-white/75 shadow-xs" : "bg-transparent hover:bg-white/45"
                       }`}
                     >
                       <h3 className="text-base font-bold text-[#121212] transition-colors group-hover:text-[#d24b3e]">

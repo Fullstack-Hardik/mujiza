@@ -803,14 +803,16 @@ const MRF_CSS = `
 .mrf-hero {
   position: relative;
   z-index: 2;
-  height: var(--mrf-hero);
+  min-height: var(--mrf-hero);
+  height: auto;
   flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(64px, 13%, 132px) 20px 0;
+  justify-content: center;
+  padding: clamp(56px, 8%, 96px) 20px 64px;
   text-align: center;
-  transform: translate3d(0, calc((1 - var(--mrf-k, 1)) * 56px), 0);
+  transform: translate3d(0, calc((1 - var(--mrf-k, 1)) * 36px), 0);
 }
 .mrf-h {
   margin: 0;
@@ -1123,8 +1125,8 @@ const MRF_CSS = `
 
 .mrf-cols {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 32px 24px;
 }
 @media (min-width: 640px) {
   .mrf-cols { grid-template-columns: repeat(var(--mrf-n), minmax(0, 1fr)); }
@@ -1147,6 +1149,7 @@ const MRF_CSS = `
   position: relative;
   display: inline-flex;
   align-items: center;
+  overflow-wrap: anywhere;
   font-size: 13px;
   line-height: 1.35;
   color: var(--mrf-muted);

@@ -20,46 +20,52 @@ import { cn } from "@/lib/utils";
 
 const MUJIZA_SERVICE_IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80&auto=format&fit=max",
+    code: "01",
+    src: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1400&q=85&auto=format&fit=crop",
     alt: "Civil & Infrastructure Design — High-rise structural engineering",
     title: "Civil & Infrastructure",
-    subtitle: "Site Development, Grading & Stormwater",
+    subtitle: "Site Development, Grading, Drainage & Utilities",
   },
   {
-    src: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80&auto=format&fit=max",
+    code: "02",
+    src: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=85&auto=format&fit=crop",
     alt: "Structural Engineering & Shop Drawings",
     title: "Structural Design",
-    subtitle: "RCC, Steel Structures & Seismic Analysis",
+    subtitle: "RCC, Steel Structures, Foundation & Seismic Analysis",
   },
   {
-    src: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=max",
+    code: "03",
+    src: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1400&q=85&auto=format&fit=crop",
     alt: "Mechanical, Piping & 3D CAD Modelling",
     title: "Mechanical & Piping",
-    subtitle: "3D Modelling, FEA & Fabrication Support",
+    subtitle: "3D CAD Modelling, FEA & Fabrication Support",
   },
   {
-    src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80&auto=format&fit=max",
+    code: "04",
+    src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=85&auto=format&fit=crop",
     alt: "3D / 4D BIM & MEP Coordination",
     title: "3D / 4D BIM & MEP",
-    subtitle: "HVAC, Power Distribution & Clash Detection",
+    subtitle: "HVAC, Power Distribution & Clash-Free Coordination",
   },
   {
-    src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=max",
+    code: "05",
+    src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=85&auto=format&fit=crop",
     alt: "Architectural & Master Planning",
     title: "Architectural Planning",
-    subtitle: "Conceptual Design & Healthcare Master Plans",
+    subtitle: "Conceptual Design, Commercial & Healthcare Master Plans",
   },
   {
-    src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80&auto=format&fit=max",
+    code: "06",
+    src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=85&auto=format&fit=crop",
     alt: "Construction Support & Quantity Estimation",
     title: "Project Delivery",
-    subtitle: "BOQ, Value Engineering & Site Support",
+    subtitle: "BOQ, Shop Drawings, Value Engineering & Site Support",
   },
 ];
 
 const Skiper47 = () => {
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-hidden bg-transparent py-8">
+    <div className="flex h-full w-full items-center justify-center overflow-hidden bg-transparent py-6">
       <Carousel_001
         className="w-full max-w-6xl px-4"
         images={MUJIZA_SERVICE_IMAGES}
@@ -81,9 +87,9 @@ const Carousel_001 = ({
   showNavigation = false,
   loop = true,
   autoplay = false,
-  spaceBetween = 32,
+  spaceBetween = 28,
 }: {
-  images: { src: string; alt: string; title?: string; subtitle?: string }[];
+  images: { code?: string; src: string; alt: string; title?: string; subtitle?: string }[];
   className?: string;
   showPagination?: boolean;
   showNavigation?: boolean;
@@ -94,36 +100,38 @@ const Carousel_001 = ({
   const css = `
   .Carousal_001 {
     padding-bottom: 56px !important;
-    padding-top: 12px !important;
+    padding-top: 16px !important;
   }
   .Carousal_001 .swiper-pagination-bullet {
     width: 10px;
     height: 10px;
-    transition: all 0.3s ease;
+    background: rgba(18, 18, 18, 0.25);
+    opacity: 1;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .Carousal_001 .swiper-pagination-bullet-active {
-    width: 28px;
+    width: 30px;
     border-radius: 999px;
     background: #d24b3e !important;
   }
   `;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className={cn("w-full relative", className)}
     >
       <style>{css}</style>
 
       <Swiper
-        speed={850}
+        speed={900}
         spaceBetween={spaceBetween}
         autoplay={
           autoplay
             ? {
-                delay: 2600,
+                delay: 3000,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
               }
@@ -134,16 +142,16 @@ const Carousel_001 = ({
         centeredSlides={true}
         loop={loop}
         breakpoints={{
-          0: { slidesPerView: 1.25 },
-          640: { slidesPerView: 1.75 },
-          1024: { slidesPerView: 2.3 },
+          0: { slidesPerView: 1.15 },
+          640: { slidesPerView: 1.65 },
+          1024: { slidesPerView: 2.15 },
         }}
         coverflowEffect={{
-          rotate: 6,
+          rotate: 4,
           slideShadows: false,
           stretch: 0,
-          depth: 130,
-          modifier: 1.8,
+          depth: 160,
+          modifier: 1.5,
         }}
         pagination={
           showPagination
@@ -166,7 +174,7 @@ const Carousel_001 = ({
         {images.map((image, index) => (
           <SwiperSlide
             key={index}
-            className="group !h-[380px] md:!h-[460px] w-full overflow-hidden rounded-3xl border border-white/30 bg-[#121212] shadow-xl"
+            className="group !h-[420px] md:!h-[520px] w-full overflow-hidden rounded-3xl border border-white/40 bg-[#121212] shadow-[0_24px_60px_-20px_rgba(18,18,18,0.45)]"
           >
             <div className="relative h-full w-full overflow-hidden">
               <img
@@ -174,14 +182,20 @@ const Carousel_001 = ({
                 src={image.src}
                 alt={image.alt}
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-6">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/25 to-transparent" />
+              {image.code && (
+                <span className="absolute left-5 top-5 inline-flex items-center rounded-full border border-white/25 bg-[#121212]/55 px-3 py-1 text-xs font-semibold tracking-widest text-white backdrop-blur-md">
+                  {image.code}
+                </span>
+              )}
+              <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
                 {image.title && (
-                  <p className="text-lg font-bold tracking-tight text-white md:text-xl">
+                  <p className="text-xl font-bold tracking-tight text-white md:text-2xl">
                     {image.title}
                   </p>
                 )}
                 {image.subtitle && (
-                  <p className="mt-1 text-xs text-white/80 md:text-sm">
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/85 md:text-sm">
                     {image.subtitle}
                   </p>
                 )}
@@ -191,10 +205,10 @@ const Carousel_001 = ({
         ))}
         {showNavigation && (
           <div>
-            <div className="swiper-button-next after:hidden !flex !h-11 !w-11 !items-center !justify-center !rounded-full !bg-[#121212]/75 !backdrop-blur-md hover:!bg-[#d24b3e] transition-all">
+            <div className="swiper-button-next after:hidden !flex !h-11 !w-11 !items-center !justify-center !rounded-full !border !border-white/20 !bg-[#121212]/75 !backdrop-blur-md hover:!bg-[#d24b3e] transition-all">
               <ChevronRightIcon className="h-5 w-5 text-white" />
             </div>
-            <div className="swiper-button-prev after:hidden !flex !h-11 !w-11 !items-center !justify-center !rounded-full !bg-[#121212]/75 !backdrop-blur-md hover:!bg-[#d24b3e] transition-all">
+            <div className="swiper-button-prev after:hidden !flex !h-11 !w-11 !items-center !justify-center !rounded-full !border !border-white/20 !bg-[#121212]/75 !backdrop-blur-md hover:!bg-[#d24b3e] transition-all">
               <ChevronLeftIcon className="h-5 w-5 text-white" />
             </div>
           </div>
