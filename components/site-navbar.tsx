@@ -3,8 +3,35 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  Building2,
+  Compass,
+  HelpCircle,
+  Home,
+  Images,
+  Layers,
+  Mail,
+  Menu,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { MOBILE_NAV_LINKS, PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/lib/site-data";
+
+const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "/": Home,
+  "/services": Briefcase,
+  "/work": Layers,
+  "/vision": Compass,
+  "/about": Building2,
+  "/gallery": Images,
+  "/faqs": HelpCircle,
+  "/blogs": BookOpen,
+  "/contact": Mail,
+  "/policies": ShieldCheck,
+};
 
 export default function SiteNavbar() {
   const pathname = usePathname();
@@ -51,17 +78,19 @@ export default function SiteNavbar() {
                   link.href === "/"
                     ? pathname === "/"
                     : pathname.startsWith(link.href);
+                const Icon = NAV_ICONS[link.href];
                 return (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className={`inline-flex items-center whitespace-nowrap rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
                         isActive
                           ? "bg-[#d95f2b]/10 font-semibold text-[#d95f2b]"
                           : "text-[#1e1d1b]/80 hover:bg-[#1e1d1b]/[0.045] hover:text-[#d95f2b]"
                       }`}
                     >
-                      {link.label}
+                      {Icon && <Icon className="size-3.5 shrink-0 text-[#d95f2b]" />}
+                      <span>{link.label}</span>
                     </Link>
                   </li>
                 );
@@ -104,18 +133,20 @@ export default function SiteNavbar() {
                 link.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(link.href);
+              const Icon = NAV_ICONS[link.href];
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className={`block rounded-xl px-3.5 py-2.5 text-[14px] font-medium transition-colors ${
+                    className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-[14px] font-medium transition-colors ${
                       isActive
                         ? "bg-[#d95f2b]/10 font-semibold text-[#d95f2b]"
                         : "text-[#1e1d1b]/85 hover:bg-[#1e1d1b]/[0.045] hover:text-[#d95f2b]"
                     }`}
                   >
-                    {link.label}
+                    {Icon && <Icon className="size-4 shrink-0 text-[#d95f2b]" />}
+                    <span>{link.label}</span>
                   </Link>
                 </li>
               );
