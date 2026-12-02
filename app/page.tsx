@@ -148,6 +148,9 @@ export default function Home() {
             brandHref='#top'
             height='auto'
             heroHeight='clamp(420px, 50svh, 540px)'
+            scrollParallax={false}
+            mist={0.25}
+            drift={0.25}
             heading={"Let's build your *next project*\ntogether."}
             subheading='UAE | INDIA • +971 56 454 9460 • info@mujizadesigns.ae'
             cta={{ label: 'Visit mujizadesigns.ae', href: 'https://mujizadesigns.ae/' }}

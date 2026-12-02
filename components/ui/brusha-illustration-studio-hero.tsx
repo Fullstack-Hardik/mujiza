@@ -1258,78 +1258,15 @@ const { LumoraPaperTexture } = (() => {
 const LumoraPaperTexture = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg width='0' height='0' aria-hidden focusable='false' style={{ position: 'absolute' }} {...props}>
-      <filter id='lumora-paper' x='-20%' y='-20%' width='140%' height='140%' colorInterpolationFilters='sRGB'>
-        {/* soft blotches, like pigment pooling in watercolor paper */}
-        <feTurbulence type='fractalNoise' baseFrequency='0.018 0.024' numOctaves='3' seed='7' result='blotNoise' />
-        <feColorMatrix in='blotNoise' type='matrix' values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1' result='blot' />
-        <feComposite
-          in='SourceGraphic'
-          in2='blot'
-          operator='arithmetic'
-          k1='0.22'
-          k2='0.89'
-          k3='0'
-          k4='0'
-          result='blotted'
-        />
-
-        {/* fine fibre grain */}
-        <feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='3' result='grainNoise' />
-        <feColorMatrix
-          in='grainNoise'
-          type='matrix'
-          values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'
-          result='grain'
-        />
-        <feComposite
-          in='blotted'
-          in2='grain'
-          operator='arithmetic'
-          k1='0.12'
-          k2='0.94'
-          k3='0'
-          k4='0'
-          result='textured'
-        />
-
-        <feComposite in='textured' in2='SourceGraphic' operator='in' />
+      <filter id='lumora-paper' x='0%' y='0%' width='100%' height='100%'>
+        <feMerge>
+          <feMergeNode in='SourceGraphic' />
+        </feMerge>
       </filter>
-      {/* same texture, for the ground and grass that reach far past the frame */}
-      <filter id='lumora-paper-wide' x='-55%' y='-20%' width='210%' height='140%' colorInterpolationFilters='sRGB'>
-        {/* soft blotches, like pigment pooling in watercolor paper */}
-        <feTurbulence type='fractalNoise' baseFrequency='0.018 0.024' numOctaves='3' seed='7' result='blotNoise' />
-        <feColorMatrix in='blotNoise' type='matrix' values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1' result='blot' />
-        <feComposite
-          in='SourceGraphic'
-          in2='blot'
-          operator='arithmetic'
-          k1='0.22'
-          k2='0.89'
-          k3='0'
-          k4='0'
-          result='blotted'
-        />
-
-        {/* fine fibre grain */}
-        <feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='3' result='grainNoise' />
-        <feColorMatrix
-          in='grainNoise'
-          type='matrix'
-          values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'
-          result='grain'
-        />
-        <feComposite
-          in='blotted'
-          in2='grain'
-          operator='arithmetic'
-          k1='0.12'
-          k2='0.94'
-          k3='0'
-          k4='0'
-          result='textured'
-        />
-
-        <feComposite in='textured' in2='SourceGraphic' operator='in' />
+      <filter id='lumora-paper-wide' x='0%' y='0%' width='100%' height='100%'>
+        <feMerge>
+          <feMergeNode in='SourceGraphic' />
+        </feMerge>
       </filter>
     </svg>
   )
@@ -2008,10 +1945,10 @@ const HeroNavbar = () => {
   }
 
   return (
-    <header className='lm-pad-x relative z-20 pt-[max(14px,calc(1.4*var(--u)))]'>
-      <div className='flex items-center justify-between rounded-2xl border border-[#121212]/10 bg-white/75 px-4 py-2.5 shadow-[0_10px_30px_-15px_rgb(18_18_18/0.14)] backdrop-blur-md md:px-6 md:py-3'>
-        <div className='flex items-center gap-5 md:gap-7'>
-          <a href='#top' className='lm-nav-logo flex shrink-0 items-center gap-3' aria-label={`${BRAND} home`}>
+    <header className='lm-pad-x relative z-20 pt-4 sm:pt-5'>
+      <div className='mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl border border-[#121212]/10 bg-white/85 px-3.5 py-2 shadow-[0_8px_28px_-14px_rgb(18_18_18/0.16)] backdrop-blur-md sm:px-5 sm:py-2.5'>
+        <div className='flex min-w-0 items-center gap-4 lg:gap-6'>
+          <a href='#top' className='lm-nav-logo flex shrink-0 items-center' aria-label={`${BRAND} home`}>
             {LOGO.src ? (
               <img
                 src={LOGO.src}
@@ -2020,18 +1957,18 @@ const HeroNavbar = () => {
                 height={LOGO.height}
                 fetchPriority='high'
                 decoding='async'
-                className='h-9 w-auto rounded-lg object-contain shadow-xs md:h-10'
+                className='h-8 w-auto rounded-lg object-contain sm:h-9'
               />
             ) : (
-              <span className='text-lg font-bold tracking-tight'>{BRAND}</span>
+              <span className='text-base font-bold tracking-tight sm:text-lg'>{BRAND}</span>
             )}
           </a>
 
-          <span aria-hidden='true' className='hidden h-6 w-px bg-[#121212]/10 md:block' />
+          <span aria-hidden='true' className='hidden h-5 w-px shrink-0 bg-[#121212]/12 md:block' />
 
           {/* Links start from the left right beside the logo */}
           <nav aria-label='Primary' className='hidden md:block'>
-            <ul className='lm-nav-list flex items-center gap-1.5 text-sm font-medium text-[#121212]/85'>
+            <ul className='lm-nav-list flex items-center gap-1 lg:gap-1.5 text-[13.5px] font-medium text-[#121212]/80'>
               {NAV_LINKS.map((link, i) => {
                 const NavIcon =
                   link.icon === 'services'
@@ -2051,9 +1988,9 @@ const HeroNavbar = () => {
                   >
                     <a
                       href={link.href}
-                      className='lm-nav-link !inline-flex items-center gap-2 rounded-full px-3.5 py-2 transition-all duration-200 hover:bg-[#121212]/[0.05] hover:text-[#d24b3e]'
+                      className='lm-nav-link !inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 transition-colors duration-200 hover:bg-[#121212]/[0.05] hover:text-[#d24b3e]'
                     >
-                      {NavIcon && <NavIcon aria-hidden className='size-3.5 text-[#d24b3e]' />}
+                      {NavIcon && <NavIcon aria-hidden className='size-3.5 shrink-0 text-[#d24b3e]' />}
                       <span>{link.label}</span>
                     </a>
                   </li>
@@ -2064,19 +2001,17 @@ const HeroNavbar = () => {
         </div>
 
         {/* CTA and mobile menu on the right */}
-        <div className='flex items-center gap-2.5'>
-          {/* The wrapper animates, so the button's own hover lift (CSS transform) stays intact */}
+        <div className='flex shrink-0 items-center gap-2'>
           <div style={revealStyle({ delay: NAV_INTRO.cta, y: 5, scale: 0.96, duration: 0.45 })} className='lm-enter'>
             <a
               href={COPY.navCta.href}
-              className='lm-nav-cta bg-lm-primary flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:shadow-md sm:px-5 md:h-10'
+              className='lm-nav-cta bg-lm-primary flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-[13px] font-semibold text-white shadow-xs transition-all duration-200 hover:shadow-md sm:px-4 sm:text-[13.5px]'
             >
               {COPY.navCta.label}
-              <ArrowRight aria-hidden className='lm-nav-arrow size-4' strokeWidth={2} />
+              <ArrowRight aria-hidden className='lm-nav-arrow size-3.5' strokeWidth={2} />
             </a>
           </div>
 
-          {/* On phones the links live in a small menu */}
           <button
             type='button'
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -2084,7 +2019,7 @@ const HeroNavbar = () => {
             aria-controls='lm-mobile-menu'
             onClick={handleToggle}
             style={revealStyle({ delay: NAV_INTRO.cta, y: 5, duration: 0.45 })}
-            className='lm-enter border-lm-ink/15 text-lm-ink flex size-9 shrink-0 items-center justify-center rounded-full border bg-white/80 md:hidden'
+            className='lm-enter border-lm-ink/15 text-lm-ink flex size-9 shrink-0 items-center justify-center rounded-xl border bg-white/90 md:hidden'
           >
             {open ? <X aria-hidden className='size-[18px]' /> : <Menu aria-hidden className='size-[18px]' />}
           </button>
@@ -2096,13 +2031,13 @@ const HeroNavbar = () => {
           <m.nav
             id='lm-mobile-menu'
             aria-label='Primary'
-            className='lm-pad-x absolute inset-x-0 top-full z-30 mt-3 md:hidden'
+            className='lm-pad-x absolute inset-x-0 top-full z-30 mt-2 md:hidden'
             initial={{ opacity: 0, transform: 'translateY(-8px)' }}
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
             exit={{ opacity: 0, transform: 'translateY(-8px)' }}
-            transition={reduce ? { duration: 0 } : { duration: 0.25, ease: EASE }}
+            transition={reduce ? { duration: 0 } : { duration: 0.22, ease: EASE }}
           >
-            <ul className='bg-white/95 border-lm-ink/10 ml-auto flex w-full max-w-[280px] flex-col rounded-2xl border p-2 shadow-[0_18px_40px_-20px_rgb(18_18_18/0.35)] backdrop-blur-md'>
+            <ul className='mx-auto flex w-full max-w-7xl flex-col gap-1 rounded-2xl border border-[#121212]/10 bg-white/95 p-2.5 shadow-[0_18px_40px_-20px_rgb(18_18_18/0.35)] backdrop-blur-md'>
               {NAV_LINKS.map(link => {
                 const NavIcon =
                   link.icon === 'services'
@@ -2119,7 +2054,7 @@ const HeroNavbar = () => {
                     <a
                       href={link.href}
                       onClick={handleClose}
-                      className='hover:text-lm-primary hover:bg-[#121212]/[0.04] focus-visible:text-lm-primary flex items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium'
+                      className='hover:text-lm-primary hover:bg-[#121212]/[0.05] focus-visible:text-lm-primary flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[15px] font-medium'
                     >
                       {NavIcon && <NavIcon aria-hidden className='size-4 text-[#d24b3e]' />}
                       {link.label}
@@ -2517,15 +2452,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
-/* Paper grain over the card and the artwork: the collage texture without images. */
+/* Subtle gradient sheen instead of CPU-heavy SVG feTurbulence noise */
 .lm-grain::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-  opacity: 0.22;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.25), transparent 65%);
 }
 
 .lm-pad-x {

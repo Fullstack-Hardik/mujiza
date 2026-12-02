@@ -1348,7 +1348,7 @@ export default function MeadowRiseFooter({
       overlap = Math.round(Math.min(340, Math.max(160, bodyH * 0.6)))
       SH = H + overlap
       scene.style.height = SH + "px"
-      cs = Math.min(window.devicePixelRatio || 1, 2)
+      cs = Math.min(window.devicePixelRatio || 1, 1.25)
       const cw = Math.round(W * cs)
       const ch = Math.round(SH * cs)
       if (canvas.width !== cw || canvas.height !== ch) {

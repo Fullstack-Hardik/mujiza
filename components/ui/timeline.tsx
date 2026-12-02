@@ -8,7 +8,7 @@ export type TimelineProps = {
   periodLabel?: string;
 };
 
-const TOP_ITEMS = [
+const ALL_ITEMS = [
   {
     id: "01",
     label: "01. Reduced Design Errors",
@@ -16,10 +16,22 @@ const TOP_ITEMS = [
       "Clash-free BIM coordination and rigorous design verification before site execution.",
   },
   {
+    id: "02",
+    label: "02. Better Project Visualization",
+    content:
+      "Detailed 3D/4D CAD and BIM models so stakeholders see every detail clearly.",
+  },
+  {
     id: "03",
     label: "03. Improved Construction Planning",
     content:
       "Accurate schedules, BOQs, and shop drawings that keep site teams aligned.",
+  },
+  {
+    id: "04",
+    label: "04. Cost-Effective Solutions",
+    content:
+      "Value engineering and smart material optimization that protect your budget.",
   },
   {
     id: "05",
@@ -29,20 +41,8 @@ const TOP_ITEMS = [
   },
 ];
 
-const BOTTOM_ITEMS = [
-  {
-    id: "02",
-    label: "02. Better Project Visualization",
-    content:
-      "Detailed 3D/4D CAD and BIM models so stakeholders see every detail clearly.",
-  },
-  {
-    id: "04",
-    label: "04. Cost-Effective Solutions",
-    content:
-      "Value engineering and smart material optimization that protect your budget.",
-  },
-];
+const TOP_ITEMS = [ALL_ITEMS[0], ALL_ITEMS[2], ALL_ITEMS[4]];
+const BOTTOM_ITEMS = [ALL_ITEMS[1], ALL_ITEMS[3]];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -68,20 +68,20 @@ export default function Timeline({
     <section
       ref={sectionRef}
       id="benefits"
-      className="w-full overflow-hidden border-t border-[#121212]/10 bg-transparent py-20 px-6"
+      className="w-full overflow-hidden border-t border-[#121212]/10 bg-transparent py-16 px-4 sm:px-6 lg:py-20"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left editorial blueprint card */}
           <motion.div
-            initial={{ opacity: 0, x: -28 }}
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: EASE }}
+            transition={{ duration: 0.65, ease: EASE }}
             className="lg:col-span-4"
           >
-            <div className="group overflow-hidden rounded-2xl border border-[#121212]/10 bg-white/60 shadow-sm backdrop-blur-sm transition-shadow duration-300 hover:shadow-md">
-              <div className="aspect-[4/3] w-full overflow-hidden">
+            <div className="group overflow-hidden rounded-2xl border border-[#121212]/10 bg-white/70 shadow-sm backdrop-blur-sm transition-shadow duration-300 hover:shadow-md">
+              <div className="aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80&auto=format&fit=max"
                   alt="Mu'jiza Engineering Designs blueprints and project planning"
@@ -90,13 +90,13 @@ export default function Timeline({
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
-              <div className="p-6">
+              <div className="p-5 sm:p-6">
                 <p className="text-xs font-semibold tracking-[0.2em] text-[#d24b3e] uppercase">
                   {periodLabel}
                 </p>
                 <h2
-                  className="mt-1.5 text-3xl font-bold tracking-tight text-[#121212]"
-                  style={{ fontFamily: "'Changa One', 'Asimovian', sans-serif" }}
+                  className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-[#121212]"
+                  style={{ fontFamily: "var(--font-changa-one), sans-serif" }}
                 >
                   {title}
                 </h2>
@@ -104,21 +104,44 @@ export default function Timeline({
             </div>
           </motion.div>
 
-          {/* Right scroll-driven horizontal timeline */}
-          <div className="lg:col-span-8 flex flex-col justify-center">
+          {/* Mobile sequential vertical timeline (01 -> 02 -> 03 -> 04 -> 05) */}
+          <div className="relative ml-2.5 flex flex-col gap-5 border-l-2 border-[#d24b3e]/25 pl-6 sm:hidden">
+            {ALL_ITEMS.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
+                className="relative rounded-xl border border-[#121212]/8 bg-white/75 p-4 shadow-xs backdrop-blur-xs"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[31px] top-5 size-3 rounded-full bg-[#d24b3e] ring-4 ring-[#f4f8ff]"
+                />
+                <h3 className="text-base font-bold text-[#121212]">{item.label}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#4a4a48]">
+                  {item.content}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Desktop/Tablet scroll-driven horizontal timeline */}
+          <div className="hidden sm:flex lg:col-span-8 flex-col justify-center">
             {/* Top row (01, 03, 05) */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className="grid grid-cols-3 gap-6">
               {TOP_ITEMS.map((item, idx) => {
                 const isActive = activeId === item.id;
                 return (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, x: -22, y: -8 }}
+                    initial={{ opacity: 0, x: -20, y: -8 }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{
-                      duration: 0.6,
-                      delay: idx * 0.14,
+                      duration: 0.55,
+                      delay: idx * 0.12,
                       ease: EASE,
                     }}
                     onMouseEnter={() => setActiveId(item.id)}
@@ -156,7 +179,7 @@ export default function Timeline({
             </div>
 
             {/* Central scroll-linked horizontal track */}
-            <div className="relative my-2 hidden h-3 w-full items-center sm:flex">
+            <div className="relative my-2 flex h-3 w-full items-center">
               <div className="h-[2px] w-full rounded-full bg-[#d24b3e]/15" />
               <motion.div
                 style={{ scaleX: smoothProgress }}
@@ -170,18 +193,18 @@ export default function Timeline({
             </div>
 
             {/* Bottom row (02, 04) */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:pl-16">
+            <div className="grid grid-cols-2 gap-6 pl-16">
               {BOTTOM_ITEMS.map((item, idx) => {
                 const isActive = activeId === item.id;
                 return (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, x: -22, y: 8 }}
+                    initial={{ opacity: 0, x: -20, y: 8 }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{
-                      duration: 0.6,
-                      delay: 0.1 + idx * 0.16,
+                      duration: 0.55,
+                      delay: 0.1 + idx * 0.14,
                       ease: EASE,
                     }}
                     onMouseEnter={() => setActiveId(item.id)}
