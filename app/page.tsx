@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import Brusha from '@/components/ui/brusha-illustration-studio-hero'
 import CurvedLoop from '@/components/ui/CurvedLoop'
+import IosFaqSection from '@/components/ui/ios-faq-section'
 import PixelBlast from '@/components/ui/PixelBlast'
 
 const Skiper47 = dynamic(() => import('@/components/ui/skiper-carousel').then(m => m.Skiper47), {
@@ -82,6 +83,8 @@ export default function Home() {
             interactive
           />
         </div>
+
+        <IosFaqSection />
 
         <section id='services' className='py-16 md:py-24'>
           <div className='mx-auto max-w-6xl px-6 text-center'>
