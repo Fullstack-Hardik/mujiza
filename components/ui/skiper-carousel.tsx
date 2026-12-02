@@ -181,6 +181,8 @@ const Carousel_001 = ({
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 src={image.src}
                 alt={image.alt}
+                loading="lazy"
+                decoding="async"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/25 to-transparent" />
               {image.code && (

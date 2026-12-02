@@ -2018,6 +2018,8 @@ const HeroNavbar = () => {
                 alt={LOGO.alt || BRAND}
                 width={LOGO.width}
                 height={LOGO.height}
+                fetchPriority='high'
+                decoding='async'
                 className='h-9 w-auto rounded-lg object-contain shadow-xs md:h-10'
               />
             ) : (

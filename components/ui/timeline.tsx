@@ -85,6 +85,8 @@ export default function Timeline({
                 <img
                   src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80&auto=format&fit=max"
                   alt="Mu'jiza Engineering Designs blueprints and project planning"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>

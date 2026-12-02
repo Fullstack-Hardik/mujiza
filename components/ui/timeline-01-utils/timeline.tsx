@@ -84,6 +84,8 @@ export default function Timeline({ items }: { items: TimelineItem[] }) {
               <img
                 src={item.image}
                 alt={item.title}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
               />
             </div>
