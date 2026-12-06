@@ -1,59 +1,90 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/page-shell";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { SiteNavbar } from "@/components/site-navbar";
+import { SiteFooter } from "@/components/site-footer";
+import { PageHero } from "@/components/page-hero";
+import { BLOG_ARTICLES } from "@/lib/mujiza-data";
 
 export const metadata: Metadata = {
-  title: "Blogs",
+  title: "Engineering Insights & Blogs",
   description:
-    "Engineering insights on 3D/4D BIM clash detection, value engineering, MEP coordination, and UAE–India project delivery.",
+    "Technical perspectives from Mu'jiza Engineering Designs on UAE-India dual-hub engineering, 3D BIM clash detection, and DFM/DFA manufacturing documentation.",
   alternates: { canonical: "/blogs" },
 };
 
-const ARTICLES = [
-  {
-    category: "BIM & Coordination",
-    title: "Why 3D/4D BIM Clash Detection Saves Time Before Site Execution",
-    summary:
-      "How multidisciplinary clash detection across Structural, Architectural, and MEP models prevents costly rework on site.",
-  },
-  {
-    category: "Value Engineering",
-    title: "Balancing Structural Safety and Cost-Effective Material Optimization",
-    summary:
-      "Practical approaches to RCC, steel, and foundation optimization without compromising regulatory compliance.",
-  },
-  {
-    category: "Global Delivery",
-    title: "Inside the UAE Front-End + India Back-End Engineering Model",
-    summary:
-      "Combining local authority coordination and site responsiveness with 24/7 engineering production.",
-  },
-];
-
 export default function BlogsPage() {
   return (
-    <PageShell
-      eyebrow="Engineering Insights"
-      title="Blogs & Technical Notes"
-      description="Perspectives on BIM coordination, structural design, MEP systems, and constructible engineering."
-    >
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {ARTICLES.map((post) => (
-          <article
-            key={post.title}
-            className="rounded-2xl border border-[#1e1d1b]/10 bg-white/85 p-6 shadow-xs"
-          >
-            <span className="text-xs font-semibold tracking-wider text-[#d95f2b] uppercase">
-              {post.category}
-            </span>
-            <h2 className="mt-2 text-lg font-semibold leading-snug text-[#1e1d1b]">
-              {post.title}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#4a4a48]">
-              {post.summary}
-            </p>
-          </article>
-        ))}
-      </div>
-    </PageShell>
+    <>
+      <SiteNavbar transparentOnTop={false} />
+      <main className="bg-[#080808] text-[#F8F9FA]">
+        <PageHero
+          eyebrow="Technical Journal"
+          title="Engineering Insights & Briefs"
+          subtitle="Focused articles on UAE-India engineering execution, BIM/MEP coordination, and manufacturing documentation standards."
+          breadcrumb={[{ label: "Insights" }]}
+        />
+
+        <section className="py-16 sm:py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {BLOG_ARTICLES.map((post) => (
+              <article
+                key={post.slug}
+                className="bg-[#111114] border border-[#C0C0C0]/15 flex flex-col overflow-hidden"
+              >
+                <div className="relative h-52 border-b border-[#C0C0C0]/15">
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover opacity-85"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#080808]/85 border border-[#C0C0C0]/20 text-[10px] font-mono uppercase tracking-wider text-[#C9A66B]">
+                    {post.category}
+                  </span>
+                </div>
+                <div className="p-7 flex-1 flex flex-col justify-between space-y-5">
+                  <div>
+                    <div className="text-[11px] font-mono text-[#C0C0C0]/60 mb-2">
+                      {post.readTime}
+                    </div>
+                    <h2
+                      className="text-xl font-medium text-[#F8F9FA] mb-3 leading-snug"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {post.title}
+                    </h2>
+                    <p className="text-sm text-[#C0C0C0]/80 leading-relaxed mb-4">
+                      {post.excerpt}
+                    </p>
+                    <ul className="space-y-2 pt-3 border-t border-[#C0C0C0]/12">
+                      {post.keyPoints.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2 text-xs text-[#F8F9FA]/85">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A66B] shrink-0 mt-0.5" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#C0C0C0]/12">
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+                    >
+                      <span>Discuss With Engineers</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

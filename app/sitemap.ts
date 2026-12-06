@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { SITE_CONFIG } from "@/lib/site-data";
+import { SERVICES } from "@/lib/mujiza-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
+  const baseUrl = "https://mujizadesigns.ae";
+  const staticRoutes = [
     "",
     "/services",
     "/work",
@@ -15,10 +16,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/policies",
   ];
 
-  return routes.map((route) => ({
-    url: `${SITE_CONFIG.url}${route}`,
-    lastModified: new Date(),
+  const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
+    url: `${baseUrl}${route}`,
     changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.8,
+    priority: route === "" ? 1.0 : 0.8,
   }));
+
+  for (const svc of SERVICES) {
+    entries.push({
+      url: `${baseUrl}/services/${svc.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  }
+
+  return entries;
 }

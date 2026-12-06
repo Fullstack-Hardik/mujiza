@@ -1,0 +1,458 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import {
+  CheckCircle2,
+  Factory,
+  Globe2,
+  Loader2,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Send,
+} from "lucide-react";
+import { MUJIZA_BRAND, SERVICES } from "@/lib/mujiza-data";
+
+const COUNTRY_CODES = [
+  { code: "+971", label: "UAE (+971)" },
+  { code: "+91", label: "India (+91)" },
+  { code: "+966", label: "KSA (+966)" },
+  { code: "+974", label: "Qatar (+974)" },
+  { code: "+968", label: "Oman (+968)" },
+  { code: "+44", label: "UK (+44)" },
+  { code: "+1", label: "US/CA (+1)" },
+];
+
+export function ContactView() {
+  const searchParams = useSearchParams();
+  const preselectedService = searchParams.get("service") || "";
+
+  const [fullName, setFullName] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [email, setEmail] = useState("");
+  const [countryCode, setCountryCode] = useState("+971");
+  const [phone, setPhone] = useState("");
+  const [service, setService] = useState(preselectedService || SERVICES[0].shortTitle);
+  const [projectLocation, setProjectLocation] = useState("Dubai, UAE");
+  const [requirements, setRequirements] = useState("");
+  const [message, setMessage] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState(""); // honeypot
+
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successData, setSuccessData] = useState<{ referenceId: string; message: string } | null>(
+    null
+  );
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          companyName,
+          email,
+          countryCode,
+          phone,
+          service,
+          projectLocation,
+          requirements,
+          message,
+          consent,
+          website,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        referenceId?: string;
+        message?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || "Please verify your details and try again.");
+        return;
+      }
+
+      setSuccessData({
+        referenceId: data.referenceId || "MJZ-CONFIRMED",
+        message: data.message || "Your engineering enquiry has been submitted.",
+      });
+      setFullName("");
+      setCompanyName("");
+      setEmail("");
+      setPhone("");
+      setRequirements("");
+      setMessage("");
+      setConsent(false);
+    } catch {
+      setErrorMsg("Network error. Please email info@mujizadesigns.ae or call +971 56 454 9460.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      {/* Left Column: Verified Channels & Hubs */}
+      <div className="lg:col-span-5 space-y-6">
+        <div className="metallic-surface p-7 sm:p-8 space-y-6">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-2">
+              Direct Engineering Channels
+            </p>
+            <h2
+              className="text-2xl font-medium text-[#F8F9FA]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Connect With Mu&apos;jiza
+            </h2>
+          </div>
+
+          <div className="space-y-4 text-sm">
+            <a
+              href={`tel:${MUJIZA_BRAND.contact.phoneRaw}`}
+              className="flex items-start gap-3.5 p-4 border border-[#C0C0C0]/15 bg-[#0C0C0E] hover:border-[#C9A66B] transition-colors"
+            >
+              <Phone className="w-4 h-4 text-[#C9A66B] mt-1 shrink-0" />
+              <div>
+                <div className="text-xs font-mono uppercase tracking-wider text-[#C0C0C0]/70">
+                  Phone / UAE Mobile
+                </div>
+                <div className="text-[#F8F9FA] font-medium mt-0.5">
+                  {MUJIZA_BRAND.contact.phoneDisplay} ({MUJIZA_BRAND.contact.localPhone})
+                </div>
+              </div>
+            </a>
+
+            <a
+              href={MUJIZA_BRAND.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3.5 p-4 border border-[#C0C0C0]/15 bg-[#0C0C0E] hover:border-[#C9A66B] transition-colors"
+            >
+              <MessageSquare className="w-4 h-4 text-[#C9A66B] mt-1 shrink-0" />
+              <div>
+                <div className="text-xs font-mono uppercase tracking-wider text-[#C0C0C0]/70">
+                  WhatsApp Direct
+                </div>
+                <div className="text-[#F8F9FA] font-medium mt-0.5">
+                  Chat on {MUJIZA_BRAND.contact.phoneDisplay}
+                </div>
+              </div>
+            </a>
+
+            <div className="flex items-start gap-3.5 p-4 border border-[#C0C0C0]/15 bg-[#0C0C0E]">
+              <Mail className="w-4 h-4 text-[#C9A66B] mt-1 shrink-0" />
+              <div className="space-y-1">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#C0C0C0]/70">
+                  Official Email Addresses
+                </div>
+                <a
+                  href={`mailto:${MUJIZA_BRAND.contact.primaryEmail}`}
+                  className="block text-[#F8F9FA] hover:text-[#C9A66B] transition-colors"
+                >
+                  {MUJIZA_BRAND.contact.primaryEmail}
+                </a>
+                <a
+                  href={`mailto:${MUJIZA_BRAND.contact.secondaryEmail}`}
+                  className="block text-xs text-[#C0C0C0]/80 hover:text-[#C9A66B] transition-colors"
+                >
+                  {MUJIZA_BRAND.contact.secondaryEmail}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-[#C0C0C0]/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="p-4 border border-[#C0C0C0]/12 bg-[#0C0C0E] space-y-1.5">
+              <div className="flex items-center gap-2 text-[#C9A66B] font-mono uppercase">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>UAE Front-End</span>
+              </div>
+              <p className="text-[#C0C0C0]/80 leading-relaxed">
+                Dubai-based client meetings, site measurements, approvals &amp; site support.
+              </p>
+            </div>
+            <div className="p-4 border border-[#C0C0C0]/12 bg-[#0C0C0E] space-y-1.5">
+              <div className="flex items-center gap-2 text-[#C0C0C0] font-mono uppercase">
+                <Factory className="w-3.5 h-3.5" />
+                <span>India Back-End</span>
+              </div>
+              <p className="text-[#C0C0C0]/80 leading-relaxed">
+                3D CAD/BIM modelling, shop drawings, BOMs, DFM/DFA &amp; manufacturing.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-2 text-xs font-mono text-[#C0C0C0]/75">
+            <span className="inline-flex items-center gap-1.5">
+              <Globe2 className="w-3.5 h-3.5 text-[#C9A66B]" />
+              mujizadesigns.ae
+            </span>
+            <div className="flex gap-4">
+              <a
+                href={MUJIZA_BRAND.contact.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#C9A66B]"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={MUJIZA_BRAND.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#C9A66B]"
+              >
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Column: Conversion-Focused Enquiry Form */}
+      <div className="lg:col-span-7">
+        <div className="metallic-surface p-7 sm:p-10">
+          <div className="mb-8">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-2">
+              Request Technical Quotation
+            </p>
+            <h2
+              className="text-2xl sm:text-3xl font-medium text-[#F8F9FA]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Project &amp; Engineering Enquiry Form
+            </h2>
+          </div>
+
+          {successData ? (
+            <div className="p-8 border border-[#C9A66B]/50 bg-[#0C0C0E] space-y-4">
+              <div className="flex items-center gap-3 text-[#C9A66B]">
+                <CheckCircle2 className="w-6 h-6" />
+                <span className="text-sm font-mono uppercase tracking-wider">
+                  Reference: {successData.referenceId}
+                </span>
+              </div>
+              <h3 className="text-xl font-medium text-[#F8F9FA]">Enquiry Submitted</h3>
+              <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">{successData.message}</p>
+              <button
+                type="button"
+                onClick={() => setSuccessData(null)}
+                className="px-5 py-2.5 bg-[#C9A66B] text-[#080808] text-xs font-semibold uppercase tracking-[0.16em]"
+              >
+                Submit Another Enquiry
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              {/* Honeypot field */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label htmlFor="fullName" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                    Full Name *
+                  </label>
+                  <input
+                    id="fullName"
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="e.g., Ahmed Al Mansoori"
+                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="companyName" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                    Company Name
+                  </label>
+                  <input
+                    id="companyName"
+                    type="text"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder="Organization / Consultancy"
+                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                    Work Email *
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@company.ae"
+                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="phone" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                    Phone / WhatsApp *
+                  </label>
+                  <div className="flex">
+                    <select
+                      aria-label="Country Code"
+                      value={countryCode}
+                      onChange={(e) => setCountryCode(e.target.value)}
+                      className="px-2.5 py-3 bg-[#111114] border border-r-0 border-[#C0C0C0]/20 text-xs text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                    >
+                      {COUNTRY_CODES.map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.code}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      id="phone"
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="56 454 9460"
+                      className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label htmlFor="service" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                    Required Service *
+                  </label>
+                  <select
+                    id="service"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                  >
+                    {SERVICES.map((s) => (
+                      <option key={s.slug} value={s.shortTitle}>
+                        {s.code} — {s.shortTitle}
+                      </option>
+                    ))}
+                    <option value="Engineering Outsourcing">Engineering Outsourcing Support</option>
+                    <option value="Sheet Metal / Manufacturing">Sheet Metal / India Manufacturing</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="projectLocation" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                    Project Location
+                  </label>
+                  <input
+                    id="projectLocation"
+                    type="text"
+                    value={projectLocation}
+                    onChange={(e) => setProjectLocation(e.target.value)}
+                    placeholder="e.g., Dubai, Abu Dhabi, India"
+                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="requirements" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                  Deliverables / Stage Needed
+                </label>
+                <input
+                  id="requirements"
+                  type="text"
+                  value={requirements}
+                  onChange={(e) => setRequirements(e.target.value)}
+                  placeholder="e.g., 3D BIM LOD 350, Shop Drawings, BOQ, DFM/CNC Package"
+                  className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                  Project Brief / Message *
+                </label>
+                <textarea
+                  id="message"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Outline your scope, timeline, and engineering requirements..."
+                  className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                />
+              </div>
+
+              <label className="flex items-start gap-3 text-xs text-[#C0C0C0]/85 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 accent-[#C9A66B]"
+                />
+                <span>
+                  I agree to Mu&apos;jiza Engineering Designs processing this enquiry in accordance with the{" "}
+                  <Link href="/policies" className="text-[#C9A66B] underline">
+                    Privacy &amp; Confidentiality Policy
+                  </Link>
+                  .
+                </span>
+              </label>
+
+              {errorMsg && (
+                <div className="p-3.5 border border-red-500/50 bg-red-950/30 text-xs text-red-200">
+                  {errorMsg}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#C9A66B] text-[#080808] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#d8b882] disabled:opacity-60 transition-all metallic-shine"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Submitting Enquiry...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Submit Technical Enquiry</span>
+                    <Send className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

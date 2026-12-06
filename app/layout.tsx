@@ -1,75 +1,80 @@
 import type { Metadata } from "next";
-import { Changa_One, PT_Sans, Ubuntu } from "next/font/google";
+import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
-import { SITE_CONFIG } from "@/lib/site-data";
+import { MUJIZA_BRAND } from "@/lib/mujiza-data";
 
-const ubuntu = Ubuntu({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-ubuntu",
+  variable: "--font-display",
 });
 
-const ptSans = PT_Sans({
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-body",
+});
+
+const spaceMono = Space_Mono({
   subsets: ["latin"],
   weight: ["400", "700"],
   display: "swap",
-  variable: "--font-pt-sans",
-});
-
-const changaOne = Changa_One({
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-  variable: "--font-changa-one",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_CONFIG.url),
+  metadataBase: new URL("https://mujizadesigns.ae"),
   title: {
-    default: "Mu'jiza Engineering Designs — The Art of Building Wonders",
-    template: "%s | Mu'jiza Engineering Designs",
+    default: "MUJIZA — Civil & Mechanical Engineering Designs | UAE & India",
+    template: "%s | MUJIZA Engineering Designs",
   },
   description:
-    "Multidisciplinary engineering and design consultancy bridging UAE front-end delivery with India engineering excellence. Civil, Structural, MEP, BIM & Mechanical Design.",
+    "Mu'jiza Engineering Designs delivers civil, structural, BIM/MEP, and mechanical & manufacturing engineering powered by a UAE front-end and India engineering back-end.",
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: SITE_CONFIG.url,
-    siteName: SITE_CONFIG.name,
-    title: "Mu'jiza Engineering Designs — The Art of Building Wonders",
+    locale: "en_AE",
+    siteName: MUJIZA_BRAND.name,
+    title: "MUJIZA — Civil & Mechanical Engineering Designs | UAE & India",
     description:
-      "Consult • Plan • Design • Execute. Civil, Structural, Architectural, 3D/4D BIM, MEP & Mechanical engineering across UAE and India.",
+      "The Art of Building Wonders — Consult, Plan, Design, Execute. UAE Front-End client coordination paired with India Engineering & Manufacturing Excellence.",
   },
-  alternates: {
-    canonical: "/",
+  twitter: {
+    card: "summary_large_image",
+    title: "MUJIZA — Civil & Mechanical Engineering Designs",
+    description: "Powering UAE Projects with Smart Design from India.",
   },
 };
 
-const organizationJsonLd = {
+const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_CONFIG.name,
-  url: SITE_CONFIG.url,
-  email: SITE_CONFIG.email,
-  telephone: SITE_CONFIG.phone,
-  sameAs: [SITE_CONFIG.linkedin, SITE_CONFIG.instagram],
-  description: SITE_CONFIG.tagline,
+  "@type": "EngineeringFirm",
+  name: MUJIZA_BRAND.name,
+  alternateName: MUJIZA_BRAND.arabicName,
+  url: MUJIZA_BRAND.contact.website,
+  email: MUJIZA_BRAND.contact.primaryEmail,
+  telephone: MUJIZA_BRAND.contact.phoneRaw,
+  areaServed: ["United Arab Emirates", "India"],
+  sameAs: [MUJIZA_BRAND.contact.instagramUrl, MUJIZA_BRAND.contact.linkedinUrl],
+  description:
+    "Civil, structural, BIM/MEP, and mechanical engineering design consultancy with UAE front-end project delivery and India engineering & manufacturing back-end.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`h-full scroll-smooth antialiased ${ubuntu.variable} ${ptSans.variable} ${changaOne.variable}`}
+      dir="ltr"
+      className={`scroll-smooth antialiased ${spaceGrotesk.variable} ${instrumentSans.variable} ${spaceMono.variable}`}
     >
       <body
-        className="min-h-full flex flex-col bg-[#f4f8ff] text-[#1e1d1b]"
-        style={{ fontFamily: "var(--font-pt-sans), var(--font-ubuntu), sans-serif" }}
+        className="min-h-screen flex flex-col bg-[#080808] text-[#F8F9FA] selection:bg-[#C9A66B] selection:text-[#080808] overflow-x-hidden"
+        style={{ fontFamily: "var(--font-body), sans-serif" }}
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         {children}
       </body>

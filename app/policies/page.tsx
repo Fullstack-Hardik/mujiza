@@ -1,57 +1,84 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/page-shell";
-import { SITE_CONFIG } from "@/lib/site-data";
+import { SiteNavbar } from "@/components/site-navbar";
+import { SiteFooter } from "@/components/site-footer";
+import { PageHero } from "@/components/page-hero";
+import { MUJIZA_BRAND } from "@/lib/mujiza-data";
 
 export const metadata: Metadata = {
-  title: "Policies",
+  title: "Policies & Engineering Governance",
   description:
-    "Privacy Policy, Terms of Use, and Engineering Confidentiality Standards for Mu'jiza Engineering Designs.",
+    "Privacy Policy, Engineering Quality Assurance, Revision Control, and Client NDA Confidentiality standards for Mu'jiza Engineering Designs.",
   alternates: { canonical: "/policies" },
 };
 
+const POLICY_SECTIONS = [
+  {
+    code: "01",
+    title: "Privacy & Enquiry Data Handling",
+    body: `Information submitted through ${MUJIZA_BRAND.contact.website}—including contact details, project location, and technical requirements—is used solely to respond to engineering consultation and quotation requests. We do not sell, rent, or distribute client enquiry data to third-party marketers.`,
+  },
+  {
+    code: "02",
+    title: "Drawing Confidentiality & NDA Protection",
+    body: "All client architectural drawings, CAD/BIM models, structural calculations, BOMs, and manufacturing specifications shared with our UAE front-end or India engineering back-end teams are treated as confidential intellectual property under strict revision and access control.",
+  },
+  {
+    code: "03",
+    title: "Engineering Quality & Revision Control",
+    body: "Every deliverable follows our 5-phase engineering workflow—Understanding Requirements, Planning & Concept Development, Detailed Design, Review & Modification, and Final Delivery—supported by Design Brief Reports (DBR) and formal revision logs.",
+  },
+  {
+    code: "04",
+    title: "Representative Visuals & Scope Clarification",
+    body: "Sector photography shown on this website illustrates engineering and manufacturing capabilities across Civil, BIM/MEP, Mechanical, and Sheet Metal disciplines. Specific project case studies and official authority/ISO credentials are shared directly during formal technical proposals.",
+  },
+];
+
 export default function PoliciesPage() {
   return (
-    <PageShell
-      eyebrow="Legal & Compliance"
-      title="Policies & Standards"
-      description="Our commitment to client confidentiality, data privacy, and professional engineering standards."
-    >
-      <div className="space-y-6">
-        <section className="rounded-2xl border border-[#1e1d1b]/10 bg-white/85 p-6 shadow-xs">
-          <h2 className="text-lg font-semibold text-[#1e1d1b]">
-            1. Privacy Policy
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#4a4a48]">
-            {SITE_CONFIG.name} respects your privacy. Any project briefs,
-            drawings, or contact details shared via {SITE_CONFIG.email} or{" "}
-            {SITE_CONFIG.phone} are used solely to respond to your engineering
-            inquiries and deliver requested services.
-          </p>
-        </section>
+    <>
+      <SiteNavbar transparentOnTop={false} />
+      <main className="bg-[#080808] text-[#F8F9FA]">
+        <PageHero
+          eyebrow="Governance & Compliance"
+          title="Policies, Confidentiality & Quality Standards"
+          subtitle="Clear operational commitments governing client data privacy, CAD/BIM intellectual property, and engineering quality assurance."
+          breadcrumb={[{ label: "Policies" }]}
+        />
 
-        <section className="rounded-2xl border border-[#1e1d1b]/10 bg-white/85 p-6 shadow-xs">
-          <h2 className="text-lg font-semibold text-[#1e1d1b]">
-            2. Terms of Use
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#4a4a48]">
-            All engineering concepts, CAD/BIM methodologies, and visual
-            materials presented on this website are the intellectual property of{" "}
-            {SITE_CONFIG.name}. Project deliverables are governed by individual
-            client service agreements.
-          </p>
-        </section>
+        <section className="py-16 sm:py-24">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            {POLICY_SECTIONS.map((sec) => (
+              <div key={sec.code} className="metallic-surface p-7 sm:p-9 space-y-3">
+                <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A66B]">
+                  Policy {sec.code}
+                </div>
+                <h2
+                  className="text-xl sm:text-2xl font-medium text-[#F8F9FA]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {sec.title}
+                </h2>
+                <p className="text-sm sm:text-base text-[#C0C0C0]/85 leading-relaxed">
+                  {sec.body}
+                </p>
+              </div>
+            ))}
 
-        <section className="rounded-2xl border border-[#1e1d1b]/10 bg-white/85 p-6 shadow-xs">
-          <h2 className="text-lg font-semibold text-[#1e1d1b]">
-            3. Confidentiality & NDA
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#4a4a48]">
-            Client CAD files, BIM models, BOQs, and site documentation are
-            handled under strict confidentiality protocols across our UAE and
-            India engineering teams.
-          </p>
+            <div className="p-6 border border-[#C0C0C0]/15 bg-[#111114] text-xs font-mono text-[#C0C0C0]/80">
+              For policy or NDA inquiries, contact{" "}
+              <a
+                href={`mailto:${MUJIZA_BRAND.contact.primaryEmail}`}
+                className="text-[#C9A66B] hover:underline"
+              >
+                {MUJIZA_BRAND.contact.primaryEmail}
+              </a>{" "}
+              or call {MUJIZA_BRAND.contact.phoneDisplay}.
+            </div>
+          </div>
         </section>
-      </div>
-    </PageShell>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

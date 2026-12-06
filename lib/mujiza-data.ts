@@ -1,0 +1,609 @@
+export interface ServiceDetail {
+  slug: string;
+  code: string;
+  discipline: "Civil & Infrastructure" | "Mechanical & Manufacturing" | "BIM & Advisory";
+  title: string;
+  shortTitle: string;
+  summary: string;
+  description: string;
+  deliverables: string[];
+  hubSplit: {
+    uae: string[];
+    india: string[];
+  };
+  standards: string[];
+  image: string;
+  imageAlt: string;
+}
+
+export interface IndustrySector {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  scopeHighlights: string[];
+  image: string;
+  imageAlt: string;
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+  deliverable: string;
+}
+
+export interface ClientBenefit {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  discipline: "Civil" | "Mechanical" | "BIM & MEP" | "Manufacturing";
+  caption: string;
+  note: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface BlogArticle {
+  slug: string;
+  category: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  keyPoints: string[];
+  image: string;
+  imageAlt: string;
+}
+
+export interface FaqItem {
+  category: string;
+  question: string;
+  answer: string;
+}
+
+export const MUJIZA_BRAND = {
+  name: "Mu'jiza Engineering Designs",
+  shortName: "MUJIZA",
+  arabicName: "معجزة التصاميم الهندسية",
+  tagline: "The Art of Building Wonders",
+  pillars: ["Consult", "Plan", "Design", "Execute"],
+  operatingHeadline: "One Vision. Two Locations. Endless Possibilities.",
+  operatingSubline: "Powering UAE Projects with Smart Design from India.",
+  manufacturingNote:
+    "Mu'jiza Designs proudly sources and manufactures precision products in India while delivering client-facing engineering coordination in the UAE.",
+  contact: {
+    phoneDisplay: "+971 56 454 9460",
+    phoneRaw: "+971564549460",
+    localPhone: "0564549460",
+    whatsappUrl: "https://wa.me/971564549460",
+    primaryEmail: "info@mujizadesigns.ae",
+    secondaryEmail: "mujizadesigns@gmail.com",
+    website: "https://mujizadesigns.ae/",
+    instagramHandle: "@Designs.mujiza",
+    instagramUrl: "https://instagram.com/Designs.mujiza",
+    linkedinHandle: "/company/mujiza-designs",
+    linkedinUrl: "https://www.linkedin.com/company/mujiza-designs",
+    locationsLabel: "UAE | INDIA",
+  },
+} as const;
+
+export const UAE_INDIA_MODEL = {
+  uae: {
+    badge: "UAE Front-End",
+    title: "Client & Project Facing Hub",
+    location: "United Arab Emirates (Dubai)",
+    summary:
+      "Direct local engagement for requirement capture, site verification, authority submissions, and on-site engineering coordination.",
+    capabilities: [
+      "Client Meetings & Technical Consultations",
+      "On-Site Measurements & Verification",
+      "Consultant & Stakeholder Coordination",
+      "Authority Approvals & Submission Support",
+      "Project Management & Execution Oversight",
+      "Installation & Site Engineering Support",
+    ],
+  },
+  india: {
+    badge: "India Engineering Back-End",
+    title: "Design, Detailing & Manufacturing Hub",
+    location: "India Engineering Center",
+    summary:
+      "Dedicated multidisciplinary engineering production delivering accurate 3D models, shop drawings, BOMs, and fabrication-ready documentation.",
+    capabilities: [
+      "3D Modelling & Parametric Assemblies",
+      "2D Production & Fabrication Drawings",
+      "Shop Drawings & As-Built Documentation",
+      "Bill of Materials (BOM) & Cost Estimation",
+      "Design Calculations & Engineering Analysis",
+      "DFM / DFA & CNC / CAM Programming",
+      "Revision Management & Technical Documentation",
+    ],
+  },
+} as const;
+
+export const VERIFIED_METRICS = [
+  {
+    value: 2,
+    suffix: "",
+    label: "Integrated Hubs",
+    sublabel: "UAE Front-End & India Engineering Back-End",
+  },
+  {
+    value: 5,
+    suffix: "",
+    label: "Design Phases",
+    sublabel: "Requirements through Final Delivery",
+  },
+  {
+    value: 6,
+    suffix: "",
+    label: "Core Sectors",
+    sublabel: "Residential, Commercial, Industrial & Manufacturing",
+  },
+  {
+    value: 5,
+    suffix: "",
+    label: "Client Guarantees",
+    sublabel: "Reduced errors, visualization, planning, cost & support",
+  },
+] as const;
+
+export const SERVICES: ServiceDetail[] = [
+  {
+    slug: "civil-infrastructure-structural",
+    code: "01",
+    discipline: "Civil & Infrastructure",
+    title: "Civil, Infrastructure & Structural Engineering",
+    shortTitle: "Civil & Structural",
+    summary:
+      "Site development, grading, stormwater drainage, pavement design, reinforced concrete, steel structures, and foundation engineering.",
+    description:
+      "Comprehensive civil and structural engineering packages covering pre-design feasibility, surveying integration, structural analysis, and authority-ready construction documentation.",
+    deliverables: [
+      "Site Development, Grading & Earthworks",
+      "Stormwater Drainage & Water Distribution",
+      "Pavement & Roadway Design",
+      "Reinforced Concrete & Steel Structures",
+      "Foundation Engineering & Seismic Analysis",
+      "Topographical, Boundary & Layout Surveys",
+    ],
+    hubSplit: {
+      uae: ["Site inspection & survey coordination", "Authority approvals & consultant review"],
+      india: ["Structural analysis & calculations", "Reinforcement & steel detailing drawings"],
+    },
+    standards: ["Design Brief Report (DBR)", "Preliminary & Detailed BOQ", "Quality Control Documentation"],
+    image:
+      "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Illustrative structural engineering steel framework and commercial tower construction",
+  },
+  {
+    slug: "architecture-master-planning",
+    code: "02",
+    discipline: "Civil & Infrastructure",
+    title: "Architectural & Master Planning",
+    shortTitle: "Architecture & Planning",
+    summary:
+      "Conceptual architectural design, spatial planning, healthcare and commercial layouts, and coordinated MEP incorporation.",
+    description:
+      "Architectural planning grounded in constructability—integrating structural grids and MEP corridors early to eliminate downstream site conflicts.",
+    deliverables: [
+      "Pre-Design & Master Spatial Planning",
+      "Conceptual Architectural Design",
+      "Healthcare & Hospital Architectural Layouts",
+      "MEP Incorporation in Architectural Planning",
+      "3D Modelling & Photorealistic Rendering",
+      "Interior Design (Manufacturing Focused)",
+    ],
+    hubSplit: {
+      uae: ["Client brief workshops", "Local code & municipality alignment"],
+      india: ["3D visualization & rendering", "Detailed architectural CAD drafting"],
+    },
+    standards: ["Spatial Efficiency Review", "MEP Coordination Matrix", "Material & Technical Datasheets"],
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Illustrative modern glass and steel commercial architecture",
+  },
+  {
+    slug: "bim-mep-coordination",
+    code: "03",
+    discipline: "BIM & Advisory",
+    title: "3D BIM, Clash Detection & MEP Engineering",
+    shortTitle: "BIM & MEP Services",
+    summary:
+      "3D/4D BIM modeling, clash detection, HVAC, EHT/HT/LT power distribution, public health engineering, and virtual design construction.",
+    description:
+      "Multidisciplinary BIM and MEP engineering that unifies HVAC, electrical, and public health systems inside clash-free 3D models before site mobilization.",
+    deliverables: [
+      "3D / 4D BIM Modeling & Virtual Design Construction",
+      "Multi-Discipline Clash Detection & Resolution",
+      "HVAC & Mechanical BIM Coordination",
+      "Power Distribution (EHT / HT / LT) & Electrical Layouts",
+      "Public Health Engineering (PHE)",
+      "Shop Drawings & As-Built Drawing Packages",
+    ],
+    hubSplit: {
+      uae: ["Consultant BIM coordination meetings", "Site clash verification & installation support"],
+      india: ["LOD 300–400 BIM authoring", "Coordinated MEP shop & as-built drawings"],
+    },
+    standards: ["Clash-Free Coordination Report", "Design Brief Report (DBR)", "Detailed Engineering Layouts"],
+    image:
+      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Illustrative MEP piping and industrial HVAC engineering installation",
+  },
+  {
+    slug: "mechanical-piping-fabrication",
+    code: "04",
+    discipline: "Mechanical & Manufacturing",
+    title: "Mechanical, Piping & Fabrication Engineering",
+    shortTitle: "Mechanical & Fabrication",
+    summary:
+      "Mechanical drafting, piping layouts, sheet metal production support, machine component design, and complete manufacturing documentation.",
+    description:
+      "Production-grade mechanical engineering linking design calculations, FEA structural validation, and shop-floor fabrication drawings with India-based manufacturing support.",
+    deliverables: [
+      "Mechanical & Piping Engineering",
+      "Machine Component & Product Design",
+      "Sheet Metal Production Support (India)",
+      "Fabrication Engineering & Welding Details",
+      "FEA / Engineering / Structural Analysis",
+      "DFM / DFA & CNC / CAM Programming Support",
+    ],
+    hubSplit: {
+      uae: ["On-site dimensional survey", "Installation & commissioning coordination"],
+      india: ["3D CAD assemblies & FEA validation", "2D production drawings, BOM & CAM files"],
+    },
+    standards: ["DFM / DFA Compliance", "Revision-Controlled BOM", "Technical Datasheets"],
+    image:
+      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Illustrative precision CNC machining and mechanical fabrication",
+  },
+  {
+    slug: "quantity-surveying-project-assurance",
+    code: "05",
+    discipline: "BIM & Advisory",
+    title: "Quantity Estimation, BOQ & Project Assurance",
+    shortTitle: "BOQ & Project Management",
+    summary:
+      "Quantity surveying, preliminary and detailed BOQ estimation, value engineering, design verification, energy audits, and construction management.",
+    description:
+      "Commercial and technical control across the project lifecycle—combining accurate BOQ take-offs with value engineering and quality control management.",
+    deliverables: [
+      "Quantity Estimation & BOQ Services",
+      "Preliminary Budgetary & Detailed Estimates",
+      "Value Engineering & Design Verification",
+      "Energy Audits & Technical Specifications",
+      "Construction & Quality Control Management",
+      "Dedicated Engineering Outsourcing Support",
+    ],
+    hubSplit: {
+      uae: ["Client budget reviews & site QC audits", "Contractor & vendor alignment"],
+      india: ["Model-based quantity take-offs", "Supporting documentation & cost breakdowns"],
+    },
+    standards: ["Detailed Estimate + Supporting Docs", "Quality Control Checklists", "Timely Milestone Tracking"],
+    image:
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Illustrative engineering blueprints, technical drawings, and project planning",
+  },
+];
+
+export const ENGINEERING_PROCESS: ProcessStep[] = [
+  {
+    step: "01",
+    title: "Understanding Requirements",
+    description:
+      "Capture client objectives, site conditions, authority standards, and manufacturing constraints through direct UAE coordination.",
+    deliverable: "Design Brief Report (DBR)",
+  },
+  {
+    step: "02",
+    title: "Planning & Concept Development",
+    description:
+      "Establish preliminary architectural, civil, or mechanical concepts with early MEP incorporation and budgetary estimates.",
+    deliverable: "Concept Layouts & Budgetary Estimate",
+  },
+  {
+    step: "03",
+    title: "Detailed Design",
+    description:
+      "Develop 3D BIM models, structural/FEA calculations, coordinated MEP services, shop drawings, and production BOMs.",
+    deliverable: "3D Models, Calculations & Shop Drawings",
+  },
+  {
+    step: "04",
+    title: "Review & Modification",
+    description:
+      "Execute multi-discipline clash detection, design verification, value engineering, and revision-controlled client updates.",
+    deliverable: "Verified & Clash-Free Revisions",
+  },
+  {
+    step: "05",
+    title: "Final Delivery",
+    description:
+      "Issue stamped/approved construction packages, CNC/fabrication documentation, datasheets, and ongoing site support.",
+    deliverable: "As-Built, BOM & Execution Support",
+  },
+];
+
+export const CLIENT_BENEFITS: ClientBenefit[] = [
+  {
+    number: "01",
+    title: "Reduced Design Errors",
+    description: "Coordinated 3D BIM clash detection and multi-level technical verification before site execution.",
+  },
+  {
+    number: "02",
+    title: "Better Project Visualization",
+    description: "Clear 3D parametric models and renderings that align consultants, contractors, and stakeholders early.",
+  },
+  {
+    number: "03",
+    title: "Improved Construction Planning",
+    description: "Accurate shop drawings, BOQs, and sequenced engineering layouts that keep site schedules predictable.",
+  },
+  {
+    number: "04",
+    title: "Cost-Effective Solutions",
+    description: "UAE client-facing agility paired with India-based engineering & manufacturing efficiency.",
+  },
+  {
+    number: "05",
+    title: "Professional Engineering Support",
+    description: "Dedicated multidisciplinary engineers supporting every phase from initial survey to installation.",
+  },
+];
+
+export const WHY_CHOOSE_MUJIZA = [
+  {
+    title: "Professional Engineering Approach",
+    description: "Structured DBR, calculation, and review workflows built around international codes.",
+  },
+  {
+    title: "Accurate & Detailed Designs",
+    description: "Production-ready 2D/3D deliverables with tight dimensional and revision control.",
+  },
+  {
+    title: "Client-Focused Solutions",
+    description: "Tailored engineering packages adapted to commercial, industrial, and fabrication realities.",
+  },
+  {
+    title: "Innovative Design Thinking",
+    description: "Value engineering and DFM/DFA practices that optimize material and installation cost.",
+  },
+  {
+    title: "Quality Documentation",
+    description: "Complete technical specifications, datasheets, BOMs, and as-built records.",
+  },
+  {
+    title: "Timely Project Delivery",
+    description: "Dual-hub time-zone synergy accelerating turnaround without compromising precision.",
+  },
+];
+
+export const INDUSTRIES: IndustrySector[] = [
+  {
+    id: "residential",
+    code: "SECTOR 01",
+    title: "Residential Construction",
+    description: "Architectural planning, structural detailing, MEP coordination, and BOQ estimation for modern developments.",
+    scopeHighlights: ["Structural RC & Steel", "MEP & PHE Layouts", "Shop & As-Built Drawings"],
+    image:
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Illustrative contemporary residential architecture",
+  },
+  {
+    id: "commercial",
+    code: "SECTOR 02",
+    title: "Commercial Buildings",
+    description: "Integrated 3D BIM, HVAC, power distribution (EHT/HT/LT), and facade/interior engineering support.",
+    scopeHighlights: ["3D/4D BIM & Clash Detection", "HVAC & Electrical BIM", "Value Engineering"],
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Illustrative commercial high-rise building",
+  },
+  {
+    id: "industrial",
+    code: "SECTOR 03",
+    title: "Industrial Projects",
+    description: "Site grading, heavy foundations, steel structures, piping networks, and plant utility engineering.",
+    scopeHighlights: ["Steel & Foundation Design", "Mechanical & Piping", "Energy Audits & QC"],
+    image:
+      "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Illustrative industrial plant and piping infrastructure",
+  },
+  {
+    id: "manufacturing",
+    code: "SECTOR 04",
+    title: "Manufacturing & Sheet Metal",
+    description: "Production line documentation, DFM/DFA, CNC/CAM programming, and India-backed sheet metal manufacturing.",
+    scopeHighlights: ["Sheet Metal Production Support", "BOM & Production Docs", "CNC / CAM Programming"],
+    image:
+      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Illustrative precision manufacturing and metal fabrication",
+  },
+  {
+    id: "product-dev",
+    code: "SECTOR 05",
+    title: "Product Development",
+    description: "3D parametric product modelling, machine component design, FEA validation, and prototyping documentation.",
+    scopeHighlights: ["Product & Component Design", "FEA Structural Analysis", "Technical Datasheets"],
+    image:
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Illustrative mechanical product engineering and CAD precision",
+  },
+  {
+    id: "consultancies",
+    code: "SECTOR 06",
+    title: "Engineering Consultancies",
+    description: "Scalable back-office CAD drafting, BIM modeling, quantity surveying, and specialist outsourcing.",
+    scopeHighlights: ["Engineering Outsourcing", "CAD Drafting & Rendering", "Quantity Surveying"],
+    image:
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Illustrative architectural and engineering consultancy workspace",
+  },
+];
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: "gal-1",
+    title: "Structural Steel & High-Rise Framing",
+    discipline: "Civil",
+    caption: "Structural steel connection detailing, foundation engineering, and seismic load verification.",
+    note: "Representative Sector Visual — Civil & Structural Capability",
+    image:
+      "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Representative structural steel construction frame",
+  },
+  {
+    id: "gal-2",
+    title: "MEP & HVAC Plant Room Systems",
+    discipline: "BIM & MEP",
+    caption: "Clash-free 3D BIM coordination for HVAC ductwork, chilled water piping, and EHT/HT/LT power.",
+    note: "Representative Sector Visual — BIM & MEP Capability",
+    image:
+      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Representative MEP piping and HVAC systems",
+  },
+  {
+    id: "gal-3",
+    title: "Precision CNC & Sheet Metal Fabrication",
+    discipline: "Manufacturing",
+    caption: "DFM/DFA engineering, CNC/CAM programming, and production-ready BOM documentation in India.",
+    note: "Representative Sector Visual — Manufacturing Support Capability",
+    image:
+      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Representative CNC metal fabrication workshop",
+  },
+  {
+    id: "gal-4",
+    title: "Commercial Architecture & Facade Planning",
+    discipline: "Civil",
+    caption: "Spatial master planning with early MEP incorporation and authority-ready architectural packages.",
+    note: "Representative Sector Visual — Architectural Planning Capability",
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Representative modern commercial architecture facade",
+  },
+  {
+    id: "gal-5",
+    title: "Mechanical Component & FEA Validation",
+    discipline: "Mechanical",
+    caption: "Parametric 3D assemblies, tolerance stack-up, and structural FEA validation for industrial equipment.",
+    note: "Representative Sector Visual — Mechanical Product Capability",
+    image:
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Representative mechanical engineering component inspection",
+  },
+  {
+    id: "gal-6",
+    title: "Engineering Blueprints & BOQ Control",
+    discipline: "BIM & MEP",
+    caption: "Detailed engineering layouts, Design Brief Reports (DBR), and quantity estimation packages.",
+    note: "Representative Sector Visual — Documentation & BOQ Capability",
+    image:
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Representative engineering blueprints and technical review",
+  },
+];
+
+export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    slug: "uae-india-dual-hub-engineering-model",
+    category: "Operating Model",
+    readTime: "4 min read",
+    title: "How a UAE Front-End & India Engineering Back-End Accelerates Project Delivery",
+    excerpt:
+      "Combining on-site UAE client coordination and authority approvals with dedicated India 3D modeling, shop drawings, and BOM production.",
+    keyPoints: [
+      "Direct UAE site measurements and consultant alignment eliminate briefing gaps.",
+      "Dedicated India back-end handles 3D CAD/BIM, DFM/DFA, and revision-controlled documentation.",
+      "Seamless handoff between design calculations and manufacturing execution.",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Dubai skyline representing UAE project operations",
+  },
+  {
+    slug: "reducing-site-rework-with-3d-bim-clash-detection",
+    category: "BIM & MEP",
+    readTime: "5 min read",
+    title: "Reducing Site Rework Through Early MEP Incorporation & 3D BIM Clash Detection",
+    excerpt:
+      "Why integrating HVAC, EHT/HT/LT power, and public health systems during architectural and structural planning prevents costly site delays.",
+    keyPoints: [
+      "Identify structural-to-MEP collisions virtually prior to site mobilization.",
+      "Generate coordinated shop drawings and accurate BOQ take-offs directly from verified models.",
+      "Maintain strict revision control across multi-consultant teams.",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "MEP systems coordination and plant infrastructure",
+  },
+  {
+    slug: "dfm-dfa-sheet-metal-manufacturing-documentation",
+    category: "Mechanical & Manufacturing",
+    readTime: "4 min read",
+    title: "Bridging Design and Shop Floor: DFM/DFA, CNC/CAM & Production BOM Discipline",
+    excerpt:
+      "How rigorous mechanical drafting, FEA validation, and manufacturing-focused documentation streamline sheet metal and product fabrication.",
+    keyPoints: [
+      "Design for Manufacturability (DFM) and Assembly (DFA) reduce material waste and machining time.",
+      "Complete 2D production drawings, BOMs, and CNC/CAM files ensure first-pass shop-floor accuracy.",
+      "Supported by Mu'jiza's India sourcing and manufacturing ecosystem.",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Precision CNC and sheet metal manufacturing",
+  },
+];
+
+export const FAQS: FaqItem[] = [
+  {
+    category: "Operating Model",
+    question: "How does Mu'jiza's UAE Front-End and India Engineering Back-End model work?",
+    answer:
+      "Our UAE front-end team manages client meetings, site measurements, consultant coordination, authority approvals, project management, and site support. Simultaneously, our India engineering hub executes 3D modeling, 2D production/shop drawings, BOMs, design calculations, DFM/DFA, CNC/CAM programming, and documentation.",
+  },
+  {
+    category: "Services",
+    question: "What Civil and Mechanical engineering services does Mu'jiza provide?",
+    answer:
+      "In Civil & Infrastructure, we cover site development, grading, drainage, surveying, structural RC/steel design, architectural planning, 3D/4D BIM, MEP, and BOQ estimation. In Mechanical & Manufacturing, we deliver HVAC & MEP BIM, piping, fabrication engineering, FEA analysis, machine component design, sheet metal production support, and CNC/CAM documentation.",
+  },
+  {
+    category: "Process",
+    question: "What is your standard engineering design workflow?",
+    answer:
+      "We follow a structured 5-step process: (1) Understanding Requirements, (2) Planning & Concept Development, (3) Detailed Design, (4) Review & Modification, and (5) Final Delivery—supported by Design Brief Reports (DBR), preliminary/detailed estimates, and quality control management.",
+  },
+  {
+    category: "Manufacturing",
+    question: "Does Mu'jiza support manufacturing and product sourcing?",
+    answer:
+      "Yes. Mu'jiza Designs sources and manufactures precision products in India, providing complete manufacturing support including DFM/DFA, sheet metal production documentation, BOMs, and CNC/CAM programming alongside UAE installation support.",
+  },
+  {
+    category: "Engagement",
+    question: "Can engineering consultancies and contractors outsource CAD/BIM or BOQ packages to Mu'jiza?",
+    answer:
+      "Yes. We serve residential, commercial, industrial, manufacturing, product development, and engineering consultancy clients—providing dedicated engineering outsourcing, CAD drafting, 3D BIM modeling, shop drawings, and quantity surveying.",
+  },
+  {
+    category: "Contact",
+    question: "How can we request a technical consultation or quotation?",
+    answer:
+      "You can submit your project requirements through our Contact page, email info@mujizadesigns.ae or mujizadesigns@gmail.com, or reach us directly on +971 56 454 9460 (Phone & WhatsApp).",
+  },
+];
+
+export const UNRESOLVED_CLIENT_ITEMS = [
+  "Exact Dubai street/office address and P.O. Box (for Google Maps embed and footer postal address; PDF lists 'UAE | INDIA' and Dubai-based operations without street address).",
+  "Completed project case studies with client names, project locations, built areas, and completion years (omitted to avoid fabricating portfolio claims).",
+  "Official trade license number, Dubai Municipality / DM / ISO certification numbers (omitted until verified by client).",
+  "Exact team headcount, years in operation, and leadership biographies (not present in Mujiza design.pdf).",
+  "Custom client-owned project photography or rendered 3D BIM portfolio imagery (currently using clearly labeled representative sector visuals).",
+] as const;
