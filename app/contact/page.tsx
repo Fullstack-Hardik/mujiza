@@ -16,7 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <SiteNavbar transparentOnTop={false} />
-      <main className="bg-[#080808] text-[#F8F9FA]">
+      <main className="bg-[var(--background)] text-[var(--foreground)]">
         <PageHero
           eyebrow="UAE Front-End • India Engineering Back-End"
           title="Start Your Engineering Consultation"
@@ -28,7 +28,7 @@ export default function ContactPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Suspense
               fallback={
-                <div className="p-10 border border-[#C0C0C0]/15 text-xs font-mono text-[#C0C0C0]">
+                <div className="p-10 border border-[var(--border)]/15 text-xs font-mono text-[var(--muted)]">
                   Loading enquiry form...
                 </div>
               }

@@ -6,16 +6,16 @@ export default function NotFound() {
   return (
     <>
       <SiteNavbar transparentOnTop={false} />
-      <main className="flex min-h-[70vh] items-center bg-[#080808] px-4 pt-24 text-[#F8F9FA]">
-        <section className="mx-auto max-w-2xl border border-[#C0C0C0]/15 bg-[#111114] p-8 sm:p-12">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C9A66B]">Error 404</p>
+      <main className="flex min-h-[70vh] items-center bg-[var(--background)] px-4 pt-24 text-[var(--foreground)]">
+        <section className="mx-auto max-w-2xl border border-[var(--border)]/15 bg-[var(--card)] p-8 sm:p-12">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--accent)]">Error 404</p>
           <h1 className="mt-4 text-3xl font-medium sm:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
             This engineering page is unavailable.
           </h1>
-          <p className="mt-5 text-sm leading-relaxed text-[#C0C0C0]">
+          <p className="mt-5 text-sm leading-relaxed text-[var(--muted)]">
             The link may have changed, or the requested page is not part of the current Mu&apos;jiza website.
           </p>
-          <Link href="/" className="mt-8 inline-flex bg-[#C9A66B] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#080808] hover:bg-[#d8b882]">
+          <Link href="/" className="mt-8 inline-flex bg-[var(--accent)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]">
             Return home
           </Link>
         </section>

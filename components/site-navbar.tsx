@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { MUJIZA_BRAND, SERVICES } from "@/lib/mujiza-data";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 interface SiteNavbarProps {
   transparentOnTop?: boolean;
@@ -109,7 +110,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
           isSolid
-            ? "bg-[#080808]/88 backdrop-blur-xl border-b border-[#C0C0C0]/15 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
+            ? "bg-[var(--background)]/88 backdrop-blur-xl border-b border-[var(--border)]/15 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
             : "bg-gradient-to-b from-[#080808]/80 via-[#080808]/35 to-transparent border-b border-transparent"
         }`}
       >
@@ -117,7 +118,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B]"
+            className="group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             aria-label="Mu'jiza Engineering Designs Home"
           >
             <Image
@@ -153,14 +154,14 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                     <Link
                       href={item.href}
                       className={`relative px-3.5 py-2 text-[13px] font-medium tracking-wide inline-flex items-center gap-1.5 transition-colors ${
-                        active ? "text-[#F8F9FA]" : "text-[#C0C0C0] hover:text-[#F8F9FA]"
+                        active ? "text-[var(--foreground)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5 text-[#C9A66B]/85" />
+                      <Icon className="w-3.5 h-3.5 text-[var(--accent)]/85" />
                       <span>{item.label}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-[#C9A66B]" : "text-[#C0C0C0]/70"
+                          isOpen ? "rotate-180 text-[var(--accent)]" : "text-[var(--muted)]/70"
                         }`}
                       />
                       {active && (
@@ -181,12 +182,12 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                           className="absolute left-0 top-full pt-3 w-[340px]"
                         >
-                          <div className="bg-[#0F0F10]/95 backdrop-blur-2xl border border-[#C0C0C0]/20 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+                          <div className="bg-[#0F0F10]/95 backdrop-blur-2xl border border-[var(--border)]/20 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
                             {dropdownKey === "services" ? (
                               <div className="space-y-1">
                                 <Link
                                   href="/services"
-                                  className="flex items-center justify-between px-3 py-2 text-xs uppercase tracking-[0.16em] text-[#C9A66B] border-b border-[#C0C0C0]/10 mb-1 hover:bg-[#242424]/60 transition-colors"
+                                  className="flex items-center justify-between px-3 py-2 text-xs uppercase tracking-[0.16em] text-[var(--accent)] border-b border-[var(--border)]/10 mb-1 hover:bg-[var(--surface-muted)]/60 transition-colors"
                                 >
                                   <span className="inline-flex items-center gap-2">
                                     <Layers className="w-3.5 h-3.5" />
@@ -198,15 +199,15 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                                   <Link
                                     key={svc.slug}
                                     href={`/services/${svc.slug}`}
-                                    className="block px-3 py-2.5 hover:bg-[#242424]/75 transition-colors group"
+                                    className="block px-3 py-2.5 hover:bg-[var(--surface-muted)]/75 transition-colors group"
                                   >
                                     <div className="flex items-center justify-between">
-                                      <span className="text-xs font-medium text-[#F8F9FA] group-hover:text-[#C9A66B] transition-colors">
+                                      <span className="text-xs font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
                                         {svc.code} — {svc.shortTitle}
                                       </span>
-                                      <ArrowUpRight className="w-3 h-3 text-[#C0C0C0]/50 group-hover:text-[#C9A66B] transition-colors" />
+                                      <ArrowUpRight className="w-3 h-3 text-[var(--muted)]/50 group-hover:text-[var(--accent)] transition-colors" />
                                     </div>
-                                    <p className="text-[11px] text-[#C0C0C0]/70 line-clamp-1 mt-0.5">
+                                    <p className="text-[11px] text-[var(--muted)]/70 line-clamp-1 mt-0.5">
                                       {svc.discipline}
                                     </p>
                                   </Link>
@@ -220,14 +221,14 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                                     <Link
                                       key={sub.href}
                                       href={sub.href}
-                                      className="flex items-start gap-3 px-3 py-2.5 hover:bg-[#242424]/75 transition-colors group"
+                                      className="flex items-start gap-3 px-3 py-2.5 hover:bg-[var(--surface-muted)]/75 transition-colors group"
                                     >
-                                      <SubIcon className="w-4 h-4 text-[#C9A66B] mt-0.5 shrink-0" />
+                                      <SubIcon className="w-4 h-4 text-[var(--accent)] mt-0.5 shrink-0" />
                                       <div>
-                                        <div className="text-xs font-medium text-[#F8F9FA] group-hover:text-[#C9A66B] transition-colors">
+                                        <div className="text-xs font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
                                           {sub.label}
                                         </div>
-                                        <div className="text-[11px] text-[#C0C0C0]/70 mt-0.5">
+                                        <div className="text-[11px] text-[var(--muted)]/70 mt-0.5">
                                           {sub.desc}
                                         </div>
                                       </div>
@@ -249,10 +250,10 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                   key={item.href}
                   href={item.href}
                   className={`relative px-3.5 py-2 text-[13px] font-medium tracking-wide inline-flex items-center gap-1.5 transition-colors ${
-                    active ? "text-[#F8F9FA]" : "text-[#C0C0C0] hover:text-[#F8F9FA]"
+                    active ? "text-[var(--foreground)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5 text-[#C9A66B]/85" />
+                  <Icon className="w-3.5 h-3.5 text-[var(--accent)]/85" />
                   <span>{item.label}</span>
                   {active && (
                     <motion.span
@@ -268,9 +269,10 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
 
           {/* Desktop CTA + Mobile Trigger */}
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] bg-[#C9A66B] text-[#080808] hover:bg-[#d8b882] transition-all metallic-shine"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-all metallic-shine"
             >
               <span>Get a Quote</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -281,7 +283,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[#C0C0C0]/25 bg-[#121212]/90 text-[#F8F9FA] hover:border-[#C9A66B] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[var(--border)]/25 bg-[#121212]/90 text-[var(--foreground)] hover:border-[var(--accent)] transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -300,7 +302,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-[#080808]/80 backdrop-blur-sm"
+              className="fixed inset-0 bg-[var(--background)]/80 backdrop-blur-sm"
             />
 
             {/* Drawer Panel */}
@@ -309,10 +311,10 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#0C0C0E] border-l border-[#C0C0C0]/20 flex flex-col justify-between overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[var(--surface)] border-l border-[var(--border)]/20 flex flex-col justify-between overflow-y-auto"
             >
               <div>
-                <div className="flex items-center justify-between px-6 h-18 border-b border-[#C0C0C0]/15">
+                <div className="flex items-center justify-between px-6 h-18 border-b border-[var(--border)]/15">
                   <Link href="/" onClick={() => setMobileOpen(false)} aria-label="Mu'jiza Engineering Designs Home">
                     <Image
                       src="/images/mujiza-logo.jpg"
@@ -326,7 +328,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close navigation menu"
-                    className="w-9 h-9 inline-flex items-center justify-center border border-[#C0C0C0]/25 text-[#F8F9FA] hover:border-[#C9A66B]"
+                    className="w-9 h-9 inline-flex items-center justify-center border border-[var(--border)]/25 text-[var(--foreground)] hover:border-[var(--accent)]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -348,15 +350,15 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                           onClick={() => setMobileOpen(false)}
                           className={`flex items-center justify-between px-4 py-3 text-sm font-medium transition-colors border ${
                             active
-                              ? "bg-[#242424]/80 border-[#C9A66B]/60 text-[#F8F9FA]"
-                              : "border-transparent text-[#C0C0C0] hover:bg-[#242424]/40 hover:text-[#F8F9FA]"
+                              ? "bg-[var(--surface-muted)]/80 border-[var(--accent)]/60 text-[var(--foreground)]"
+                              : "border-transparent text-[var(--muted)] hover:bg-[var(--surface-muted)]/40 hover:text-[var(--foreground)]"
                           }`}
                         >
                           <span className="inline-flex items-center gap-3">
-                            <Icon className="w-4 h-4 text-[#C9A66B]" />
+                            <Icon className="w-4 h-4 text-[var(--accent)]" />
                             <span>{item.label}</span>
                           </span>
-                          <span className="text-[11px] font-mono text-[#C0C0C0]/50">
+                          <span className="text-[11px] font-mono text-[var(--muted)]/50">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
                         </Link>
@@ -366,20 +368,24 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                 </nav>
               </div>
 
-              <div className="p-6 border-t border-[#C0C0C0]/15 bg-[#080808] space-y-4">
+              <div className="p-6 border-t border-[var(--border)]/15 bg-[var(--background)] space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--muted)]">Appearance</span>
+                  <ThemeToggle />
+                </div>
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] bg-[#C9A66B] text-[#080808] hover:bg-[#d8b882] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors"
                 >
                   <span>Request Engineering Quote</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <div className="flex items-center justify-between text-xs text-[#C0C0C0]/80">
-                  <a href={`tel:${MUJIZA_BRAND.contact.phoneRaw}`} className="hover:text-[#C9A66B]">
+                <div className="flex items-center justify-between text-xs text-[var(--muted)]/80">
+                  <a href={`tel:${MUJIZA_BRAND.contact.phoneRaw}`} className="hover:text-[var(--accent)]">
                     {MUJIZA_BRAND.contact.phoneDisplay}
                   </a>
-                  <a href={`mailto:${MUJIZA_BRAND.contact.primaryEmail}`} className="hover:text-[#C9A66B]">
+                  <a href={`mailto:${MUJIZA_BRAND.contact.primaryEmail}`} className="hover:text-[var(--accent)]">
                     {MUJIZA_BRAND.contact.primaryEmail}
                   </a>
                 </div>

@@ -40,7 +40,7 @@ export default async function ServiceDetailPage({
   return (
     <>
       <SiteNavbar transparentOnTop={false} />
-      <main className="bg-[#080808] text-[#F8F9FA]">
+      <main className="bg-[var(--background)] text-[var(--foreground)]">
         <PageHero
           eyebrow={`${service.code} • ${service.discipline}`}
           title={service.title}
@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             {/* Visual + Deliverables */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-6 relative aspect-[16/10] border border-[#C0C0C0]/20 overflow-hidden bg-[#111114]">
+              <div className="lg:col-span-6 relative aspect-[16/10] border border-[var(--border)]/20 overflow-hidden bg-[var(--card)]">
                 <Image
                   src={service.image}
                   alt={service.imageAlt}
@@ -64,14 +64,14 @@ export default async function ServiceDetailPage({
                   className="object-cover"
                   priority
                 />
-                <div className="absolute bottom-3 left-3 px-3 py-1 bg-[#080808]/85 border border-[#C0C0C0]/20 text-[11px] font-mono text-[#C0C0C0]">
+                <div className="absolute bottom-3 left-3 px-3 py-1 bg-[var(--background)]/85 border border-[var(--border)]/20 text-[11px] font-mono text-[var(--muted)]">
                   Representative Sector Visual
                 </div>
               </div>
 
               <div className="lg:col-span-6 space-y-6">
                 <h2
-                  className="text-2xl sm:text-3xl font-medium text-[#F8F9FA]"
+                  className="text-2xl sm:text-3xl font-medium text-[var(--foreground)]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   Core Technical Deliverables
@@ -80,10 +80,10 @@ export default async function ServiceDetailPage({
                   {service.deliverables.map((item) => (
                     <div
                       key={item}
-                      className="p-4 border border-[#C0C0C0]/15 bg-[#111114] flex items-start gap-3"
+                      className="p-4 border border-[var(--border)]/15 bg-[var(--card)] flex items-start gap-3"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#C9A66B] shrink-0 mt-0.5" />
-                      <span className="text-sm text-[#F8F9FA]/90">{item}</span>
+                      <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
+                      <span className="text-sm text-[var(--foreground)]/90">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -92,7 +92,7 @@ export default async function ServiceDetailPage({
                   {service.standards.map((std) => (
                     <span
                       key={std}
-                      className="px-3 py-1.5 text-xs font-mono border border-[#C9A66B]/35 bg-[#C9A66B]/10 text-[#C9A66B]"
+                      className="px-3 py-1.5 text-xs font-mono border border-[var(--accent)]/35 bg-[var(--accent)]/10 text-[var(--accent)]"
                     >
                       {std}
                     </span>
@@ -102,18 +102,18 @@ export default async function ServiceDetailPage({
             </div>
 
             {/* UAE vs India Execution Split */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[#C0C0C0]/15">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[var(--border)]/15">
               <div className="metallic-surface p-8 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A66B]">
+                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
                     UAE Front-End Scope
                   </span>
-                  <MapPin className="w-4 h-4 text-[#C9A66B]" />
+                  <MapPin className="w-4 h-4 text-[var(--accent)]" />
                 </div>
-                <ul className="space-y-3 text-sm text-[#C0C0C0]/90">
+                <ul className="space-y-3 text-sm text-[var(--muted)]/90">
                   {service.hubSplit.uae.map((u) => (
                     <li key={u} className="flex items-start gap-2.5">
-                      <span className="w-1.5 h-1.5 bg-[#C9A66B] mt-2" />
+                      <span className="w-1.5 h-1.5 bg-[var(--accent)] mt-2" />
                       <span>{u}</span>
                     </li>
                   ))}
@@ -122,12 +122,12 @@ export default async function ServiceDetailPage({
 
               <div className="metallic-surface p-8 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#C0C0C0]">
+                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted)]">
                     India Engineering Back-End Scope
                   </span>
-                  <Factory className="w-4 h-4 text-[#C0C0C0]" />
+                  <Factory className="w-4 h-4 text-[var(--muted)]" />
                 </div>
-                <ul className="space-y-3 text-sm text-[#C0C0C0]/90">
+                <ul className="space-y-3 text-sm text-[var(--muted)]/90">
                   {service.hubSplit.india.map((ind) => (
                     <li key={ind} className="flex items-start gap-2.5">
                       <span className="w-1.5 h-1.5 bg-[#C0C0C0] mt-2" />
@@ -139,17 +139,17 @@ export default async function ServiceDetailPage({
             </div>
 
             {/* Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#C0C0C0]/15">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[var(--border)]/15">
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C0C0C0] hover:text-[#C9A66B]"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--muted)] hover:text-[var(--accent)]"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to All Services</span>
               </Link>
               <Link
                 href={`/contact?service=${encodeURIComponent(service.shortTitle)}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#C9A66B] text-[#080808] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#d8b882] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[var(--accent-hover)] transition-colors"
               >
                 <span>Request Quote for {service.shortTitle}</span>
                 <ArrowUpRight className="w-4 h-4" />

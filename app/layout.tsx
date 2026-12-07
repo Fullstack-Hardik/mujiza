@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { MUJIZA_BRAND } from "@/lib/mujiza-data";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -74,12 +75,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       dir="ltr"
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`scroll-smooth antialiased ${spaceGrotesk.variable} ${instrumentSans.variable} ${spaceMono.variable}`}
     >
       <body
-        className="min-h-screen flex flex-col bg-[#080808] text-[#F8F9FA] selection:bg-[#C9A66B] selection:text-[#080808] overflow-x-hidden"
+        className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--accent)] selection:text-[var(--accent-contrast)] overflow-x-hidden"
         style={{ fontFamily: "var(--font-body), sans-serif" }}
       >
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "(function(){try{var t=localStorage.getItem('mujiza-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}})();",
+          }}
+        />
         {[organizationSchema, websiteSchema].map((schema) => (
           <script
             key={schema["@type"]}
@@ -87,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
         ))}
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

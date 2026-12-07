@@ -17,7 +17,7 @@ export default function FaqsPage() {
   return (
     <>
       <SiteNavbar transparentOnTop={false} />
-      <main className="bg-[#080808] text-[#F8F9FA]">
+      <main className="bg-[var(--background)] text-[var(--foreground)]">
         <PageHero
           eyebrow="Technical & Commercial FAQs"
           title="Frequently Asked Questions"
@@ -32,18 +32,18 @@ export default function FaqsPage() {
             <div className="metallic-surface p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
                 <h2
-                  className="text-xl font-medium text-[#F8F9FA]"
+                  className="text-xl font-medium text-[var(--foreground)]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   Have a project-specific technical question?
                 </h2>
-                <p className="text-sm text-[#C0C0C0]/80 mt-1">
+                <p className="text-sm text-[var(--muted)]/80 mt-1">
                   Speak directly with our UAE front-end engineering team.
                 </p>
               </div>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A66B] text-[#080808] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#d8b882] transition-colors shrink-0"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[var(--accent-hover)] transition-colors shrink-0"
               >
                 <span>Contact Us</span>
                 <ArrowUpRight className="w-4 h-4" />

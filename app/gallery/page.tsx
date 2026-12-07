@@ -15,7 +15,7 @@ export default function GalleryPage() {
   return (
     <>
       <SiteNavbar transparentOnTop={false} />
-      <main className="bg-[#080808] text-[#F8F9FA]">
+      <main className="bg-[var(--background)] text-[var(--foreground)]">
         <PageHero
           eyebrow="Capability Showcase"
           title="Engineering & Manufacturing Gallery"

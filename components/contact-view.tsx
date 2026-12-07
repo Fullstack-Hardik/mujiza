@@ -108,11 +108,11 @@ export function ContactView() {
       <div className="lg:col-span-5 space-y-6">
         <div className="metallic-surface p-7 sm:p-8 space-y-6">
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-2">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)] mb-2">
               Direct Engineering Channels
             </p>
             <h2
-              className="text-2xl font-medium text-[#F8F9FA]"
+              className="text-2xl font-medium text-[var(--foreground)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Connect With Mu&apos;jiza
@@ -122,14 +122,14 @@ export function ContactView() {
           <div className="space-y-4 text-sm">
             <a
               href={`tel:${MUJIZA_BRAND.contact.phoneRaw}`}
-              className="flex items-start gap-3.5 p-4 border border-[#C0C0C0]/15 bg-[#0C0C0E] hover:border-[#C9A66B] transition-colors"
+              className="flex items-start gap-3.5 p-4 border border-[var(--border)]/15 bg-[var(--surface)] hover:border-[var(--accent)] transition-colors"
             >
-              <Phone className="w-4 h-4 text-[#C9A66B] mt-1 shrink-0" />
+              <Phone className="w-4 h-4 text-[var(--accent)] mt-1 shrink-0" />
               <div>
-                <div className="text-xs font-mono uppercase tracking-wider text-[#C0C0C0]/70">
+                <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)]/70">
                   Phone / UAE Mobile
                 </div>
-                <div className="text-[#F8F9FA] font-medium mt-0.5">
+                <div className="text-[var(--foreground)] font-medium mt-0.5">
                   {MUJIZA_BRAND.contact.phoneDisplay} ({MUJIZA_BRAND.contact.localPhone})
                 </div>
               </div>
@@ -139,34 +139,34 @@ export function ContactView() {
               href={MUJIZA_BRAND.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-3.5 p-4 border border-[#C0C0C0]/15 bg-[#0C0C0E] hover:border-[#C9A66B] transition-colors"
+              className="flex items-start gap-3.5 p-4 border border-[var(--border)]/15 bg-[var(--surface)] hover:border-[var(--accent)] transition-colors"
             >
-              <MessageSquare className="w-4 h-4 text-[#C9A66B] mt-1 shrink-0" />
+              <MessageSquare className="w-4 h-4 text-[var(--accent)] mt-1 shrink-0" />
               <div>
-                <div className="text-xs font-mono uppercase tracking-wider text-[#C0C0C0]/70">
+                <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)]/70">
                   WhatsApp Direct
                 </div>
-                <div className="text-[#F8F9FA] font-medium mt-0.5">
+                <div className="text-[var(--foreground)] font-medium mt-0.5">
                   Chat on {MUJIZA_BRAND.contact.phoneDisplay}
                 </div>
               </div>
             </a>
 
-            <div className="flex items-start gap-3.5 p-4 border border-[#C0C0C0]/15 bg-[#0C0C0E]">
-              <Mail className="w-4 h-4 text-[#C9A66B] mt-1 shrink-0" />
+            <div className="flex items-start gap-3.5 p-4 border border-[var(--border)]/15 bg-[var(--surface)]">
+              <Mail className="w-4 h-4 text-[var(--accent)] mt-1 shrink-0" />
               <div className="space-y-1">
-                <div className="text-xs font-mono uppercase tracking-wider text-[#C0C0C0]/70">
+                <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)]/70">
                   Official Email Addresses
                 </div>
                 <a
                   href={`mailto:${MUJIZA_BRAND.contact.primaryEmail}`}
-                  className="block text-[#F8F9FA] hover:text-[#C9A66B] transition-colors"
+                  className="block text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
                 >
                   {MUJIZA_BRAND.contact.primaryEmail}
                 </a>
                 <a
                   href={`mailto:${MUJIZA_BRAND.contact.secondaryEmail}`}
-                  className="block text-xs text-[#C0C0C0]/80 hover:text-[#C9A66B] transition-colors"
+                  className="block text-xs text-[var(--muted)]/80 hover:text-[var(--accent)] transition-colors"
                 >
                   {MUJIZA_BRAND.contact.secondaryEmail}
                 </a>
@@ -174,30 +174,30 @@ export function ContactView() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#C0C0C0]/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 border border-[#C0C0C0]/12 bg-[#0C0C0E] space-y-1.5">
-              <div className="flex items-center gap-2 text-[#C9A66B] font-mono uppercase">
+          <div className="pt-4 border-t border-[var(--border)]/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="p-4 border border-[var(--border)]/12 bg-[var(--surface)] space-y-1.5">
+              <div className="flex items-center gap-2 text-[var(--accent)] font-mono uppercase">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>UAE Front-End</span>
               </div>
-              <p className="text-[#C0C0C0]/80 leading-relaxed">
+              <p className="text-[var(--muted)]/80 leading-relaxed">
                 Dubai-based client meetings, site measurements, approvals &amp; site support.
               </p>
             </div>
-            <div className="p-4 border border-[#C0C0C0]/12 bg-[#0C0C0E] space-y-1.5">
-              <div className="flex items-center gap-2 text-[#C0C0C0] font-mono uppercase">
+            <div className="p-4 border border-[var(--border)]/12 bg-[var(--surface)] space-y-1.5">
+              <div className="flex items-center gap-2 text-[var(--muted)] font-mono uppercase">
                 <Factory className="w-3.5 h-3.5" />
                 <span>India Back-End</span>
               </div>
-              <p className="text-[#C0C0C0]/80 leading-relaxed">
+              <p className="text-[var(--muted)]/80 leading-relaxed">
                 3D CAD/BIM modelling, shop drawings, BOMs, DFM/DFA &amp; manufacturing.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-2 text-xs font-mono text-[#C0C0C0]/75">
+          <div className="flex items-center justify-between pt-2 text-xs font-mono text-[var(--muted)]/75">
             <span className="inline-flex items-center gap-1.5">
-              <Globe2 className="w-3.5 h-3.5 text-[#C9A66B]" />
+              <Globe2 className="w-3.5 h-3.5 text-[var(--accent)]" />
               mujizadesigns.ae
             </span>
             <div className="flex gap-4">
@@ -205,7 +205,7 @@ export function ContactView() {
                 href={MUJIZA_BRAND.contact.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#C9A66B]"
+                className="hover:text-[var(--accent)]"
               >
                 LinkedIn
               </a>
@@ -213,7 +213,7 @@ export function ContactView() {
                 href={MUJIZA_BRAND.contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#C9A66B]"
+                className="hover:text-[var(--accent)]"
               >
                 Instagram
               </a>
@@ -226,11 +226,11 @@ export function ContactView() {
       <div className="lg:col-span-7">
         <div className="metallic-surface p-7 sm:p-10">
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-2">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)] mb-2">
               Request Technical Quotation
             </p>
             <h2
-              className="text-2xl sm:text-3xl font-medium text-[#F8F9FA]"
+              className="text-2xl sm:text-3xl font-medium text-[var(--foreground)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Project &amp; Engineering Enquiry Form
@@ -238,19 +238,19 @@ export function ContactView() {
           </div>
 
           {successData ? (
-            <div className="p-8 border border-[#C9A66B]/50 bg-[#0C0C0E] space-y-4">
-              <div className="flex items-center gap-3 text-[#C9A66B]">
+            <div className="p-8 border border-[var(--accent)]/50 bg-[var(--surface)] space-y-4">
+              <div className="flex items-center gap-3 text-[var(--accent)]">
                 <CheckCircle2 className="w-6 h-6" />
                 <span className="text-sm font-mono uppercase tracking-wider">
                   Reference: {successData.referenceId}
                 </span>
               </div>
-              <h3 className="text-xl font-medium text-[#F8F9FA]">Enquiry Submitted</h3>
-              <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">{successData.message}</p>
+              <h3 className="text-xl font-medium text-[var(--foreground)]">Enquiry Submitted</h3>
+              <p className="text-sm text-[var(--muted)]/85 leading-relaxed">{successData.message}</p>
               <button
                 type="button"
                 onClick={() => setSuccessData(null)}
-                className="px-5 py-2.5 bg-[#C9A66B] text-[#080808] text-xs font-semibold uppercase tracking-[0.16em]"
+                className="px-5 py-2.5 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 Submit Another Enquiry
               </button>
@@ -273,7 +273,7 @@ export function ContactView() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="fullName" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                  <label htmlFor="fullName" className="block text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-2">
                     Full Name *
                   </label>
                   <input
@@ -283,11 +283,11 @@ export function ContactView() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g., Ahmed Al Mansoori"
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="companyName" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                  <label htmlFor="companyName" className="block text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-2">
                     Company Name
                   </label>
                   <input
@@ -296,14 +296,14 @@ export function ContactView() {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Organization / Consultancy"
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                  <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-2">
                     Work Email *
                   </label>
                   <input
@@ -313,11 +313,11 @@ export function ContactView() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.ae"
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="phone" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                  <label htmlFor="phone" className="block text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-2">
                     Phone / WhatsApp *
                   </label>
                   <div className="flex">
@@ -325,7 +325,7 @@ export function ContactView() {
                       aria-label="Country Code"
                       value={countryCode}
                       onChange={(e) => setCountryCode(e.target.value)}
-                      className="px-2.5 py-3 bg-[#111114] border border-r-0 border-[#C0C0C0]/20 text-xs text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                      className="px-2.5 py-3 bg-[var(--card)] border border-r-0 border-[var(--border)]/20 text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                     >
                       {COUNTRY_CODES.map((c) => (
                         <option key={c.code} value={c.code}>
@@ -340,7 +340,7 @@ export function ContactView() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="56 454 9460"
-                      className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                      className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                     />
                   </div>
                 </div>
@@ -348,14 +348,14 @@ export function ContactView() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="service" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                  <label htmlFor="service" className="block text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-2">
                     Required Service *
                   </label>
                   <select
                     id="service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   >
                     {SERVICES.map((s) => (
                       <option key={s.slug} value={s.shortTitle}>
@@ -367,7 +367,7 @@ export function ContactView() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="projectLocation" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                  <label htmlFor="projectLocation" className="block text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-2">
                     Project Location
                   </label>
                   <input
@@ -376,13 +376,13 @@ export function ContactView() {
                     value={projectLocation}
                     onChange={(e) => setProjectLocation(e.target.value)}
                     placeholder="e.g., Dubai, Abu Dhabi, India"
-                    className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="requirements" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                <label htmlFor="requirements" className="block text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-2">
                   Deliverables / Stage Needed
                 </label>
                 <input
@@ -391,12 +391,12 @@ export function ContactView() {
                   value={requirements}
                   onChange={(e) => setRequirements(e.target.value)}
                   placeholder="e.g., 3D BIM LOD 350, Shop Drawings, BOQ, DFM/CNC Package"
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                  className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-[#C0C0C0] mb-2">
+                <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-2">
                   Project Brief / Message *
                 </label>
                 <textarea
@@ -406,20 +406,20 @@ export function ContactView() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Outline your scope, timeline, and engineering requirements..."
-                  className="w-full px-4 py-3 bg-[#080808] border border-[#C0C0C0]/20 text-sm text-[#F8F9FA] focus:outline-none focus:border-[#C9A66B]"
+                  className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
-              <label className="flex items-start gap-3 text-xs text-[#C0C0C0]/85 cursor-pointer">
+              <label className="flex items-start gap-3 text-xs text-[var(--muted)]/85 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 accent-[#C9A66B]"
+                  className="mt-0.5 accent-[var(--accent)]"
                 />
                 <span>
                   I agree to Mu&apos;jiza Engineering Designs processing this enquiry in accordance with the{" "}
-                  <Link href="/policies" className="text-[#C9A66B] underline">
+                  <Link href="/policies" className="text-[var(--accent)] underline">
                     Privacy &amp; Confidentiality Policy
                   </Link>
                   .
@@ -435,7 +435,7 @@ export function ContactView() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#C9A66B] text-[#080808] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#d8b882] disabled:opacity-60 transition-all metallic-shine"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-all metallic-shine"
               >
                 {submitting ? (
                   <>

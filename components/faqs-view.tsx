@@ -27,8 +27,8 @@ export function FaqsView() {
               }}
               className={`px-4 py-2 text-xs font-mono uppercase tracking-[0.16em] border transition-colors ${
                 active
-                  ? "bg-[#C9A66B] text-[#080808] border-[#C9A66B] font-semibold"
-                  : "bg-[#111114] text-[#C0C0C0] border-[#C0C0C0]/20 hover:border-[#C9A66B]/60"
+                  ? "bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)] font-semibold"
+                  : "bg-[var(--card)] text-[var(--muted)] border-[var(--border)]/20 hover:border-[var(--accent)]/60"
               }`}
             >
               {cat}
@@ -41,7 +41,7 @@ export function FaqsView() {
         {items.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
-            <div key={faq.question} className="border border-[#C0C0C0]/15 bg-[#111114]">
+            <div key={faq.question} className="border border-[var(--border)]/15 bg-[var(--card)]">
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
@@ -49,21 +49,21 @@ export function FaqsView() {
                 className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left"
               >
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-[0.18em] text-[#C9A66B] mb-1">
+                  <span className="block text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--accent)] mb-1">
                     {faq.category}
                   </span>
-                  <span className="text-sm sm:text-base font-medium text-[#F8F9FA]">
+                  <span className="text-sm sm:text-base font-medium text-[var(--foreground)]">
                     {faq.question}
                   </span>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#C9A66B] shrink-0 transition-transform duration-200 ${
+                  className={`w-4 h-4 text-[var(--accent)] shrink-0 transition-transform duration-200 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
               {isOpen && (
-                <div className="px-6 pb-5 pt-4 border-t border-[#C0C0C0]/10 text-sm text-[#C0C0C0]/85 leading-relaxed">
+                <div className="px-6 pb-5 pt-4 border-t border-[var(--border)]/10 text-sm text-[var(--muted)]/85 leading-relaxed">
                   {faq.answer}
                 </div>
               )}

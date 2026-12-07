@@ -15,7 +15,7 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="relative bg-[#080808] text-[#F8F9FA] border-t border-[#C0C0C0]/15 overflow-hidden">
+    <footer className="relative bg-[var(--background)] text-[var(--foreground)] border-t border-[var(--border)]/15 overflow-hidden">
       {/* Subtle Ambient Metallic Particles */}
       <div className="absolute inset-0 pointer-events-none opacity-35">
         <Particles
@@ -35,13 +35,13 @@ export function SiteFooter() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         {/* Top CTA Strip */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-14 border-b border-[#C0C0C0]/15">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-14 border-b border-[var(--border)]/15">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#C9A66B] mb-3">
+            <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[var(--accent)] mb-3">
               {MUJIZA_BRAND.operatingHeadline}
             </p>
             <h2
-              className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-[#F8F9FA]"
+              className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-[var(--foreground)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               <ShinyText
@@ -68,7 +68,7 @@ export function SiteFooter() {
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 <span>Start a Consultation</span>
-                <ArrowUpRight className="w-4 h-4 text-[#C9A66B]" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--accent)]" />
               </StarBorder>
             </Link>
           </div>
@@ -78,7 +78,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 py-14">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B]">
+            <Link href="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
               <Image
                 src="/images/mujiza-logo.jpg"
                 alt="Mu'jiza Engineering Designs"
@@ -89,7 +89,7 @@ export function SiteFooter() {
               />
             </Link>
 
-            <p className="text-sm text-[#C0C0C0]/80 leading-relaxed max-w-sm">
+            <p className="text-sm text-[var(--muted)]/80 leading-relaxed max-w-sm">
               {MUJIZA_BRAND.tagline}. {MUJIZA_BRAND.pillars.join(" • ")}.{" "}
               {MUJIZA_BRAND.manufacturingNote}
             </p>
@@ -99,7 +99,7 @@ export function SiteFooter() {
                 href={MUJIZA_BRAND.contact.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 text-xs font-mono border border-[#C0C0C0]/20 text-[#C0C0C0] hover:border-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+                className="px-3.5 py-2 text-xs font-mono border border-[var(--border)]/20 text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--foreground)] transition-colors"
               >
                 LinkedIn
               </a>
@@ -107,7 +107,7 @@ export function SiteFooter() {
                 href={MUJIZA_BRAND.contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 text-xs font-mono border border-[#C0C0C0]/20 text-[#C0C0C0] hover:border-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+                className="px-3.5 py-2 text-xs font-mono border border-[var(--border)]/20 text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--foreground)] transition-colors"
               >
                 {MUJIZA_BRAND.contact.instagramHandle}
               </a>
@@ -116,10 +116,10 @@ export function SiteFooter() {
 
           {/* Navigation */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A66B]">
+            <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
               Navigation
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#C0C0C0]/85">
+            <ul className="space-y-2.5 text-sm text-[var(--muted)]/85">
               {[
                 { href: "/", label: "Home" },
                 { href: "/services", label: "Services" },
@@ -133,7 +133,7 @@ export function SiteFooter() {
                 { href: "/contact", label: "Contact Us" },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-[#C9A66B] transition-colors">
+                  <Link href={link.href} className="hover:text-[var(--accent)] transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -143,17 +143,17 @@ export function SiteFooter() {
 
           {/* Disciplines */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A66B]">
+            <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
               Engineering Disciplines
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#C0C0C0]/85">
+            <ul className="space-y-2.5 text-sm text-[var(--muted)]/85">
               {SERVICES.map((svc) => (
                 <li key={svc.slug}>
                   <Link
                     href={`/services/${svc.slug}`}
-                    className="hover:text-[#C9A66B] transition-colors inline-flex items-center gap-2"
+                    className="hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2"
                   >
-                    <span className="font-mono text-[11px] text-[#C9A66B]/75">{svc.code}</span>
+                    <span className="font-mono text-[11px] text-[var(--accent)]/75">{svc.code}</span>
                     <span>{svc.shortTitle}</span>
                   </Link>
                 </li>
@@ -163,49 +163,49 @@ export function SiteFooter() {
 
           {/* Verified Contact */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A66B]">
+            <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
               Verified Channels
             </h3>
-            <ul className="space-y-3 text-sm text-[#C0C0C0]/85">
+            <ul className="space-y-3 text-sm text-[var(--muted)]/85">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#C9A66B] mt-0.5 shrink-0" />
+                <MapPin className="w-4 h-4 text-[var(--accent)] mt-0.5 shrink-0" />
                 <span>
                   {MUJIZA_BRAND.contact.locationsLabel}
-                  <span className="block text-xs text-[#C0C0C0]/60">
+                  <span className="block text-xs text-[var(--muted)]/60">
                     UAE Front-End • India Engineering Back-End
                   </span>
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C9A66B] shrink-0" />
-                <a href={`tel:${MUJIZA_BRAND.contact.phoneRaw}`} className="hover:text-[#F8F9FA]">
+                <Phone className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                <a href={`tel:${MUJIZA_BRAND.contact.phoneRaw}`} className="hover:text-[var(--foreground)]">
                   {MUJIZA_BRAND.contact.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-[#C9A66B] mt-0.5 shrink-0" />
+                <Mail className="w-4 h-4 text-[var(--accent)] mt-0.5 shrink-0" />
                 <div className="space-y-1">
                   <a
                     href={`mailto:${MUJIZA_BRAND.contact.primaryEmail}`}
-                    className="block hover:text-[#F8F9FA]"
+                    className="block hover:text-[var(--foreground)]"
                   >
                     {MUJIZA_BRAND.contact.primaryEmail}
                   </a>
                   <a
                     href={`mailto:${MUJIZA_BRAND.contact.secondaryEmail}`}
-                    className="block text-xs text-[#C0C0C0]/70 hover:text-[#F8F9FA]"
+                    className="block text-xs text-[var(--muted)]/70 hover:text-[var(--foreground)]"
                   >
                     {MUJIZA_BRAND.contact.secondaryEmail}
                   </a>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <Globe2 className="w-4 h-4 text-[#C9A66B] shrink-0" />
+                <Globe2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
                 <a
                   href={MUJIZA_BRAND.contact.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#F8F9FA]"
+                  className="hover:text-[var(--foreground)]"
                 >
                   mujizadesigns.ae
                 </a>
@@ -215,18 +215,18 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-[#C0C0C0]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#C0C0C0]/65">
+        <div className="pt-8 border-t border-[var(--border)]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--muted)]/65">
           <p>
             © 2026 {MUJIZA_BRAND.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/policies" className="hover:text-[#F8F9FA] transition-colors">
+            <Link href="/policies" className="hover:text-[var(--foreground)] transition-colors">
               Privacy & Engineering Policies
             </Link>
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 text-[#C0C0C0] hover:text-[#C9A66B] transition-colors font-mono uppercase tracking-wider"
+              className="inline-flex items-center gap-1.5 text-[var(--muted)] hover:text-[var(--accent)] transition-colors font-mono uppercase tracking-wider"
             >
               <span>Back to top</span>
               <ArrowUp className="w-3.5 h-3.5" />

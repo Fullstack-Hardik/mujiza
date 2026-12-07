@@ -18,7 +18,7 @@ export default function BlogsPage() {
   return (
     <>
       <SiteNavbar transparentOnTop={false} />
-      <main className="bg-[#080808] text-[#F8F9FA]">
+      <main className="bg-[var(--background)] text-[var(--foreground)]">
         <PageHero
           eyebrow="Technical Journal"
           title="Engineering Insights & Briefs"
@@ -31,9 +31,9 @@ export default function BlogsPage() {
             {BLOG_ARTICLES.map((post) => (
               <article
                 key={post.slug}
-                className="bg-[#111114] border border-[#C0C0C0]/15 flex flex-col overflow-hidden"
+                className="bg-[var(--card)] border border-[var(--border)]/15 flex flex-col overflow-hidden"
               >
-                <div className="relative h-52 border-b border-[#C0C0C0]/15">
+                <div className="relative h-52 border-b border-[var(--border)]/15">
                   <Image
                     src={post.image}
                     alt={post.imageAlt}
@@ -41,38 +41,38 @@ export default function BlogsPage() {
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover opacity-85"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#080808]/85 border border-[#C0C0C0]/20 text-[10px] font-mono uppercase tracking-wider text-[#C9A66B]">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[var(--background)]/85 border border-[var(--border)]/20 text-[10px] font-mono uppercase tracking-wider text-[var(--accent)]">
                     {post.category}
                   </span>
                 </div>
                 <div className="p-7 flex-1 flex flex-col justify-between space-y-5">
                   <div>
-                    <div className="text-[11px] font-mono text-[#C0C0C0]/60 mb-2">
+                    <div className="text-[11px] font-mono text-[var(--muted)]/60 mb-2">
                       {post.readTime}
                     </div>
                     <h2
-                      className="text-xl font-medium text-[#F8F9FA] mb-3 leading-snug"
+                      className="text-xl font-medium text-[var(--foreground)] mb-3 leading-snug"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
                       {post.title}
                     </h2>
-                    <p className="text-sm text-[#C0C0C0]/80 leading-relaxed mb-4">
+                    <p className="text-sm text-[var(--muted)]/80 leading-relaxed mb-4">
                       {post.excerpt}
                     </p>
-                    <ul className="space-y-2 pt-3 border-t border-[#C0C0C0]/12">
+                    <ul className="space-y-2 pt-3 border-t border-[var(--border)]/12">
                       {post.keyPoints.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2 text-xs text-[#F8F9FA]/85">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A66B] shrink-0 mt-0.5" />
+                        <li key={pt} className="flex items-start gap-2 text-xs text-[var(--foreground)]/85">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0 mt-0.5" />
                           <span>{pt}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="pt-4 border-t border-[#C0C0C0]/12">
+                  <div className="pt-4 border-t border-[var(--border)]/12">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[var(--accent)] hover:text-[var(--foreground)] transition-colors"
                     >
                       <span>Discuss With Engineers</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />

@@ -97,11 +97,11 @@ export function HomeSections() {
   const currentSector = INDUSTRIES[activeSector];
 
   return (
-    <main className="bg-[#080808] text-[#F8F9FA]">
+    <main className="bg-[var(--background)] text-[var(--foreground)]">
       {/* 1. CINEMATIC HERO SECTION */}
-      <section className="relative min-h-[94vh] flex items-end pb-16 sm:pb-24 pt-28 overflow-hidden border-b border-[#C0C0C0]/15">
+      <section className="theme-media-hero relative min-h-[94vh] flex items-end pb-16 sm:pb-24 pt-28 overflow-hidden border-b border-[var(--border)]/15">
         {/* The optimized poster paints immediately; the 6.6 MB reel waits for browser idle time. */}
-        <div className="absolute inset-0 z-0 bg-[#080808]">
+        <div className="absolute inset-0 z-0 bg-[var(--background)]">
           <Image
             src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=60"
             alt=""
@@ -135,7 +135,7 @@ export function HomeSections() {
         {/* Subtle Engineering Blueprint SVG Accents */}
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute right-6 top-28 hidden xl:block w-[440px] h-[440px] text-[#C0C0C0]/12"
+          className="pointer-events-none absolute right-6 top-28 hidden xl:block w-[440px] h-[440px] text-[var(--muted)]/12"
           viewBox="0 0 400 400"
           fill="none"
         >
@@ -149,13 +149,13 @@ export function HomeSections() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-4xl space-y-6">
             {/* Eyebrow */}
-            <div className="inline-flex flex-wrap items-center gap-3 px-3.5 py-1.5 border border-[#C0C0C0]/25 bg-[#121214]/80 backdrop-blur-md">
-              <span className="w-2 h-2 bg-[#C9A66B]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#C0C0C0]">
+            <div className="inline-flex flex-wrap items-center gap-3 px-3.5 py-1.5 border border-[var(--border)]/25 bg-[var(--surface-raised)]/80 backdrop-blur-md">
+              <span className="w-2 h-2 bg-[var(--accent)]" />
+              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                 {MUJIZA_BRAND.contact.locationsLabel}
               </span>
-              <span className="text-[#C0C0C0]/40">|</span>
-              <span className="text-xs text-[#C9A66B] font-medium">{MUJIZA_BRAND.arabicName}</span>
+              <span className="text-[var(--muted)]/40">|</span>
+              <span className="text-xs text-[var(--accent)] font-medium">{MUJIZA_BRAND.arabicName}</span>
             </div>
 
             {/* Headline */}
@@ -166,7 +166,7 @@ export function HomeSections() {
                 splitType="words"
                 delay={45}
                 duration={0.8}
-                className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium tracking-tight text-[#F8F9FA] leading-[1.06]"
+                className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium tracking-tight text-[var(--foreground)] leading-[1.06]"
                 textAlign="left"
               />
               <div className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-medium tracking-tight leading-[1.1]">
@@ -184,7 +184,7 @@ export function HomeSections() {
               text={`${MUJIZA_BRAND.pillars.join(" • ")} — ${MUJIZA_BRAND.operatingSubline} Delivering BIM, MEP, structural, and manufacturing-ready documentation.`}
               delay={35}
               animateBy="words"
-              className="text-base sm:text-lg text-[#C0C0C0] max-w-2xl leading-relaxed"
+              className="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed"
             />
 
             {/* CTAs */}
@@ -192,7 +192,7 @@ export function HomeSections() {
               <Magnet padding={50} magnetStrength={4}>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-3 px-7 py-4 bg-[#C9A66B] text-[#080808] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#d8b882] transition-all metallic-shine"
+                  className="inline-flex items-center gap-3 px-7 py-4 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[var(--accent-hover)] transition-all metallic-shine"
                 >
                   <span>Explore Disciplines</span>
                   <ArrowRight className="w-4 h-4" />
@@ -201,7 +201,7 @@ export function HomeSections() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 px-7 py-4 border border-[#C0C0C0]/30 bg-[#121214]/75 backdrop-blur-md text-[#F8F9FA] text-xs font-semibold uppercase tracking-[0.18em] hover:border-[#C9A66B] hover:text-[#C9A66B] transition-colors"
+                className="inline-flex items-center gap-3 px-7 py-4 border border-[var(--border)]/30 bg-[var(--surface-raised)]/75 backdrop-blur-md text-[var(--foreground)] text-xs font-semibold uppercase tracking-[0.18em] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
                 <span>Request Consultation</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -210,10 +210,10 @@ export function HomeSections() {
           </div>
 
           {/* Bottom Scroll & Video Control */}
-          <div className="mt-14 pt-6 border-t border-[#C0C0C0]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[#C0C0C0]/75">
+          <div className="mt-14 pt-6 border-t border-[var(--border)]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[var(--muted)]/75">
               <span>UAE FRONT-END: CLIENT &amp; SITE COORDINATION</span>
-              <span className="hidden sm:inline text-[#C9A66B]">•</span>
+              <span className="hidden sm:inline text-[var(--accent)]">•</span>
               <span>INDIA BACK-END: 3D CAD, BIM &amp; MANUFACTURING</span>
             </div>
             <div className="flex items-center gap-5">
@@ -221,14 +221,14 @@ export function HomeSections() {
                 type="button"
                 onClick={toggleHeroVideo}
                 aria-label={videoPlaying ? "Pause background video" : "Play background video"}
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-[#C0C0C0]/80 hover:text-[#C9A66B] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-[var(--muted)]/80 hover:text-[var(--accent)] transition-colors"
               >
                 {videoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 <span>{videoPlaying ? "Pause Reel" : "Play Reel"}</span>
               </button>
               <a
                 href="#metrics"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)] hover:text-[var(--foreground)] transition-colors"
               >
                 <span>Scroll to Explore</span>
                 <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
@@ -239,23 +239,23 @@ export function HomeSections() {
       </section>
 
       {/* 2. VERIFIED OPERATIONAL STRUCTURE STRIP */}
-      <section id="metrics" className="border-b border-[#C0C0C0]/15 bg-[#0C0C0E]">
+      <section id="metrics" className="border-b border-[var(--border)]/15 bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {VERIFIED_METRICS.map((item, idx) => (
               <AnimatedContent key={item.label} delay={idx * 0.08} distance={24}>
-                <div className="border-l border-[#C9A66B]/45 pl-5">
+                <div className="border-l border-[var(--accent)]/45 pl-5">
                   <div
-                    className="text-3xl sm:text-4xl font-medium text-[#F8F9FA] tracking-tight"
+                    className="text-3xl sm:text-4xl font-medium text-[var(--foreground)] tracking-tight"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     <CountUp to={item.value} duration={1.4} />
                     {item.suffix}
                   </div>
-                  <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C9A66B] mt-1">
+                  <div className="text-xs font-mono uppercase tracking-[0.16em] text-[var(--accent)] mt-1">
                     {item.label}
                   </div>
-                  <p className="text-xs text-[#C0C0C0]/75 mt-1.5 leading-relaxed">
+                  <p className="text-xs text-[var(--muted)]/75 mt-1.5 leading-relaxed">
                     {item.sublabel}
                   </p>
                 </div>
@@ -266,15 +266,15 @@ export function HomeSections() {
       </section>
 
       {/* 3. CORE ENGINEERING DISCIPLINES */}
-      <section className="py-20 sm:py-28 border-b border-[#C0C0C0]/15 noise">
+      <section className="py-20 sm:py-28 border-b border-[var(--border)]/15 noise">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-3">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)] mb-3">
                 Core Capabilities
               </p>
               <h2
-                className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#F8F9FA]"
+                className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[var(--foreground)]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Multidisciplinary Engineering &amp; Documentation
@@ -282,7 +282,7 @@ export function HomeSections() {
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C0C0C0] hover:text-[#C9A66B] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
             >
               <span>View Full Scope</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -299,7 +299,7 @@ export function HomeSections() {
               >
                 <SpotlightCard
                   spotlightColor="rgba(201, 166, 107, 0.16)"
-                  className="h-full bg-[#111114] border border-[#C0C0C0]/15 p-0 rounded-none hover:border-[#C9A66B]/55 transition-colors"
+                  className="h-full bg-[var(--card)] border border-[var(--border)]/15 p-0 rounded-none hover:border-[var(--accent)]/55 transition-colors"
                 >
                   <GlareHover
                     width="100%"
@@ -313,7 +313,7 @@ export function HomeSections() {
                   >
                     <Link href={`/services/${svc.slug}`} className="flex flex-col justify-between h-full w-full group">
                       {/* Card Image Header */}
-                      <div className={`relative w-full overflow-hidden border-b border-[#C0C0C0]/15 bg-[#080808] ${idx === 0 ? "h-56 sm:h-64" : "h-48 sm:h-52"}`}>
+                      <div className={`relative w-full overflow-hidden border-b border-[var(--border)]/15 bg-[var(--background)] ${idx === 0 ? "h-56 sm:h-64" : "h-48 sm:h-52"}`}>
                         <Image
                           src={svc.image}
                           alt={svc.imageAlt}
@@ -323,10 +323,10 @@ export function HomeSections() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/35 to-transparent" />
                         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
-                          <span className="px-3 py-1 bg-[#080808]/85 backdrop-blur-md border border-[#C0C0C0]/20 text-[11px] font-mono uppercase tracking-[0.18em] text-[#C9A66B]">
+                          <span className="px-3 py-1 bg-[var(--background)]/85 backdrop-blur-md border border-[var(--border)]/20 text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
                             {svc.code} — {svc.discipline}
                           </span>
-                          <span className="w-8 h-8 bg-[#080808]/85 backdrop-blur-md border border-[#C0C0C0]/25 flex items-center justify-center text-[#F8F9FA] group-hover:border-[#C9A66B] group-hover:text-[#C9A66B] transition-colors">
+                          <span className="w-8 h-8 bg-[var(--background)]/85 backdrop-blur-md border border-[var(--border)]/25 flex items-center justify-center text-[var(--foreground)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors">
                             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                           </span>
                         </div>
@@ -336,24 +336,24 @@ export function HomeSections() {
                       <div className="flex flex-col justify-between flex-1 p-6 sm:p-8">
                         <div>
                           <h3
-                            className="text-xl sm:text-2xl font-medium text-[#F8F9FA] group-hover:text-[#C9A66B] transition-colors mb-2.5"
+                            className="text-xl sm:text-2xl font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mb-2.5"
                             style={{ fontFamily: "var(--font-display)" }}
                           >
                             {svc.title}
                           </h3>
 
-                          <p className="text-sm text-[#C0C0C0]/80 leading-relaxed mb-6">
+                          <p className="text-sm text-[var(--muted)]/80 leading-relaxed mb-6">
                             {svc.summary}
                           </p>
                         </div>
 
-                        <div className="pt-5 border-t border-[#C0C0C0]/12 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div className="pt-5 border-t border-[var(--border)]/12 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {svc.deliverables.slice(0, 4).map((del) => (
                             <div
                               key={del}
-                              className="flex items-start gap-2 text-xs text-[#C0C0C0]/85"
+                              className="flex items-start gap-2 text-xs text-[var(--muted)]/85"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A66B] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0 mt-0.5" />
                               <span>{del}</span>
                             </div>
                           ))}
@@ -369,20 +369,20 @@ export function HomeSections() {
       </section>
 
       {/* 4. UAE FRONT-END + INDIA BACK-END DUAL-HUB MODEL */}
-      <section className="py-20 sm:py-28 bg-[#0C0C0E] border-b border-[#C0C0C0]/15">
+      <section className="py-20 sm:py-28 bg-[var(--surface)] border-b border-[var(--border)]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeContent duration={700}>
             <div className="max-w-3xl mb-14">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-3">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)] mb-3">
                 {MUJIZA_BRAND.operatingHeadline}
               </p>
               <h2
-                className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#F8F9FA] mb-4"
+                className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[var(--foreground)] mb-4"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 UAE Front-End. India Engineering Back-End.
               </h2>
-              <p className="text-base text-[#C0C0C0]/85 leading-relaxed">
+              <p className="text-base text-[var(--muted)]/85 leading-relaxed">
                 {MUJIZA_BRAND.manufacturingNote}
               </p>
             </div>
@@ -393,29 +393,29 @@ export function HomeSections() {
             <AnimatedContent distance={30} delay={0.05}>
               <div className="h-full metallic-surface p-8 sm:p-10 space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 text-[11px] font-mono uppercase tracking-[0.2em] bg-[#C9A66B]/15 text-[#C9A66B] border border-[#C9A66B]/30">
+                  <span className="px-3 py-1 text-[11px] font-mono uppercase tracking-[0.2em] bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30">
                     {UAE_INDIA_MODEL.uae.badge}
                   </span>
-                  <MapPin className="w-5 h-5 text-[#C9A66B]" />
+                  <MapPin className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <div>
                   <h3
-                    className="text-2xl font-medium text-[#F8F9FA]"
+                    className="text-2xl font-medium text-[var(--foreground)]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {UAE_INDIA_MODEL.uae.title}
                   </h3>
-                  <p className="text-xs font-mono text-[#C0C0C0]/70 mt-1">
+                  <p className="text-xs font-mono text-[var(--muted)]/70 mt-1">
                     {UAE_INDIA_MODEL.uae.location}
                   </p>
                 </div>
-                <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">
+                <p className="text-sm text-[var(--muted)]/85 leading-relaxed">
                   {UAE_INDIA_MODEL.uae.summary}
                 </p>
-                <ul className="space-y-3 pt-2 border-t border-[#C0C0C0]/12">
+                <ul className="space-y-3 pt-2 border-t border-[var(--border)]/12">
                   {UAE_INDIA_MODEL.uae.capabilities.map((cap) => (
-                    <li key={cap} className="flex items-center gap-3 text-sm text-[#F8F9FA]/90">
-                      <span className="w-1.5 h-1.5 bg-[#C9A66B]" />
+                    <li key={cap} className="flex items-center gap-3 text-sm text-[var(--foreground)]/90">
+                      <span className="w-1.5 h-1.5 bg-[var(--accent)]" />
                       <span>{cap}</span>
                     </li>
                   ))}
@@ -427,28 +427,28 @@ export function HomeSections() {
             <AnimatedContent distance={30} delay={0.14}>
               <div className="h-full metallic-surface p-8 sm:p-10 space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 text-[11px] font-mono uppercase tracking-[0.2em] bg-[#C0C0C0]/10 text-[#C0C0C0] border border-[#C0C0C0]/25">
+                  <span className="px-3 py-1 text-[11px] font-mono uppercase tracking-[0.2em] bg-[#C0C0C0]/10 text-[var(--muted)] border border-[var(--border)]/25">
                     {UAE_INDIA_MODEL.india.badge}
                   </span>
-                  <Factory className="w-5 h-5 text-[#C0C0C0]" />
+                  <Factory className="w-5 h-5 text-[var(--muted)]" />
                 </div>
                 <div>
                   <h3
-                    className="text-2xl font-medium text-[#F8F9FA]"
+                    className="text-2xl font-medium text-[var(--foreground)]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {UAE_INDIA_MODEL.india.title}
                   </h3>
-                  <p className="text-xs font-mono text-[#C0C0C0]/70 mt-1">
+                  <p className="text-xs font-mono text-[var(--muted)]/70 mt-1">
                     {UAE_INDIA_MODEL.india.location}
                   </p>
                 </div>
-                <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">
+                <p className="text-sm text-[var(--muted)]/85 leading-relaxed">
                   {UAE_INDIA_MODEL.india.summary}
                 </p>
-                <ul className="space-y-3 pt-2 border-t border-[#C0C0C0]/12">
+                <ul className="space-y-3 pt-2 border-t border-[var(--border)]/12">
                   {UAE_INDIA_MODEL.india.capabilities.map((cap) => (
-                    <li key={cap} className="flex items-center gap-3 text-sm text-[#F8F9FA]/90">
+                    <li key={cap} className="flex items-center gap-3 text-sm text-[var(--foreground)]/90">
                       <span className="w-1.5 h-1.5 bg-[#C0C0C0]" />
                       <span>{cap}</span>
                     </li>
@@ -461,27 +461,27 @@ export function HomeSections() {
       </section>
 
       {/* 4B. TECHNICAL DISCIPLINE BREAKDOWN & PROJECT SCOPE MATRIX (SEO + PDF DEPTH) */}
-      <section className="py-20 sm:py-28 border-b border-[#C0C0C0]/15 noise">
+      <section className="py-20 sm:py-28 border-b border-[var(--border)]/15 noise">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <AnimatedContent distance={24}>
               <article className="h-full metallic-surface p-8 sm:p-10 space-y-5">
-                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A66B]">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
                   {DISCIPLINE_BREAKDOWN.civil.eyebrow}
                 </p>
                 <h2
-                  className="text-2xl sm:text-3xl font-medium text-[#F8F9FA]"
+                  className="text-2xl sm:text-3xl font-medium text-[var(--foreground)]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {DISCIPLINE_BREAKDOWN.civil.title}
                 </h2>
-                <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">
+                <p className="text-sm text-[var(--muted)]/85 leading-relaxed">
                   {DISCIPLINE_BREAKDOWN.civil.description}
                 </p>
-                <ul className="space-y-2.5 pt-3 border-t border-[#C0C0C0]/12">
+                <ul className="space-y-2.5 pt-3 border-t border-[var(--border)]/12">
                   {DISCIPLINE_BREAKDOWN.civil.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F8F9FA]/90">
-                      <CheckCircle2 className="w-4 h-4 text-[#C9A66B] shrink-0 mt-0.5" />
+                    <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--foreground)]/90">
+                      <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -491,22 +491,22 @@ export function HomeSections() {
 
             <AnimatedContent distance={24} delay={0.08}>
               <article className="h-full metallic-surface p-8 sm:p-10 space-y-5">
-                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C0C0C0]">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted)]">
                   {DISCIPLINE_BREAKDOWN.mechanical.eyebrow}
                 </p>
                 <h2
-                  className="text-2xl sm:text-3xl font-medium text-[#F8F9FA]"
+                  className="text-2xl sm:text-3xl font-medium text-[var(--foreground)]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {DISCIPLINE_BREAKDOWN.mechanical.title}
                 </h2>
-                <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">
+                <p className="text-sm text-[var(--muted)]/85 leading-relaxed">
                   {DISCIPLINE_BREAKDOWN.mechanical.description}
                 </p>
-                <ul className="space-y-2.5 pt-3 border-t border-[#C0C0C0]/12">
+                <ul className="space-y-2.5 pt-3 border-t border-[var(--border)]/12">
                   {DISCIPLINE_BREAKDOWN.mechanical.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F8F9FA]/90">
-                      <CheckCircle2 className="w-4 h-4 text-[#C0C0C0] shrink-0 mt-0.5" />
+                    <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--foreground)]/90">
+                      <CheckCircle2 className="w-4 h-4 text-[var(--muted)] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -518,11 +518,11 @@ export function HomeSections() {
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-2">
+                <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)] mb-2">
                   Standard Engineering Package
                 </p>
                 <h2
-                  className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#F8F9FA]"
+                  className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[var(--foreground)]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   End-to-End Project Documentation &amp; Control
@@ -530,7 +530,7 @@ export function HomeSections() {
               </div>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)] hover:text-[var(--foreground)] transition-colors"
               >
                 <span>Request Sample Scope</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -541,14 +541,14 @@ export function HomeSections() {
               {ENGINEERING_SCOPE_PACK.map((doc) => (
                 <div
                   key={doc.code}
-                  className="p-5 bg-[#111114] border border-[#C0C0C0]/15 hover:border-[#C9A66B]/45 transition-colors space-y-2"
+                  className="p-5 bg-[var(--card)] border border-[var(--border)]/15 hover:border-[var(--accent)]/45 transition-colors space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono text-[#C9A66B]">{doc.code}</span>
-                    <FileCheck2 className="w-4 h-4 text-[#C0C0C0]/45" />
+                    <span className="text-xs font-mono text-[var(--accent)]">{doc.code}</span>
+                    <FileCheck2 className="w-4 h-4 text-[var(--muted)]/45" />
                   </div>
-                  <h3 className="text-sm font-medium text-[#F8F9FA]">{doc.title}</h3>
-                  <p className="text-xs text-[#C0C0C0]/75 leading-relaxed">{doc.description}</p>
+                  <h3 className="text-sm font-medium text-[var(--foreground)]">{doc.title}</h3>
+                  <p className="text-xs text-[var(--muted)]/75 leading-relaxed">{doc.description}</p>
                 </div>
               ))}
             </div>
@@ -557,15 +557,15 @@ export function HomeSections() {
       </section>
 
       {/* 5. 5-STEP ENGINEERING DESIGN PROCESS */}
-      <section className="py-20 sm:py-28 border-b border-[#C0C0C0]/15">
+      <section className="py-20 sm:py-28 border-b border-[var(--border)]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-3">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)] mb-3">
                 Structured Delivery
               </p>
               <h2
-                className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#F8F9FA]"
+                className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[var(--foreground)]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 5-Phase Engineering Workflow
@@ -573,7 +573,7 @@ export function HomeSections() {
             </div>
             <Link
               href="/vision"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C0C0C0] hover:text-[#C9A66B] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
             >
               <span>Vision &amp; Methodology</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -583,24 +583,24 @@ export function HomeSections() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
             {ENGINEERING_PROCESS.map((item, idx) => (
               <AnimatedContent key={item.step} delay={idx * 0.08} distance={28}>
-                <div className="h-full bg-[#111114] border border-[#C0C0C0]/15 p-6 flex flex-col justify-between hover:border-[#C9A66B]/60 transition-colors">
+                <div className="h-full bg-[var(--card)] border border-[var(--border)]/15 p-6 flex flex-col justify-between hover:border-[var(--accent)]/60 transition-colors">
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <span className="text-2xl font-mono text-[#C9A66B]">{item.step}</span>
-                      <Compass className="w-4 h-4 text-[#C0C0C0]/45" />
+                      <span className="text-2xl font-mono text-[var(--accent)]">{item.step}</span>
+                      <Compass className="w-4 h-4 text-[var(--muted)]/45" />
                     </div>
                     <h3
-                      className="text-lg font-medium text-[#F8F9FA] mb-3"
+                      className="text-lg font-medium text-[var(--foreground)] mb-3"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
                       {item.title}
                     </h3>
-                    <p className="text-xs text-[#C0C0C0]/80 leading-relaxed">
+                    <p className="text-xs text-[var(--muted)]/80 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-[#C0C0C0]/12">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C9A66B]">
+                  <div className="mt-6 pt-4 border-t border-[var(--border)]/12">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[var(--accent)]">
                       Output: {item.deliverable}
                     </span>
                   </div>
@@ -613,7 +613,7 @@ export function HomeSections() {
 
       {/* 6. INDUSTRIES SERVED — QUICK AUTO-SLIDE SHOWCASE */}
       <section
-        className="py-20 sm:py-28 bg-[#0C0C0E] border-b border-[#C0C0C0]/15"
+        className="py-20 sm:py-28 bg-[var(--surface)] border-b border-[var(--border)]/15"
         onMouseEnter={() => setSectorPaused(true)}
         onMouseLeave={() => setSectorPaused(false)}
       >
@@ -621,20 +621,20 @@ export function HomeSections() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5 space-y-6">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B]">
+                <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)]">
                   Industries Served
                 </p>
-                <span className="text-[11px] font-mono text-[#C0C0C0]/65">
+                <span className="text-[11px] font-mono text-[var(--muted)]/65">
                   0{activeSector + 1} / 0{INDUSTRIES.length}
                 </span>
               </div>
               <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#F8F9FA]"
+                className="text-3xl sm:text-4xl font-medium tracking-tight text-[var(--foreground)]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Engineered Across Six Core Sectors
               </h2>
-              <p className="text-sm sm:text-base text-[#C0C0C0]/85 leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--muted)]/85 leading-relaxed">
                 From residential and commercial developments to heavy industrial plants, sheet metal
                 manufacturing, and consultancy outsourcing, every package is built for constructability.
               </p>
@@ -648,8 +648,8 @@ export function HomeSections() {
                       onClick={() => setActiveSector(idx)}
                       className={`text-left px-3.5 py-2.5 border text-xs transition-all relative overflow-hidden ${
                         isActive
-                          ? "border-[#C9A66B] bg-[#181612] text-[#F8F9FA]"
-                          : "border-[#C0C0C0]/15 bg-[#111114] text-[#C0C0C0]/85 hover:border-[#C0C0C0]/40 hover:text-[#F8F9FA]"
+                          ? "border-[var(--accent)] bg-[#181612] text-[var(--foreground)]"
+                          : "border-[var(--border)]/15 bg-[var(--card)] text-[var(--muted)]/85 hover:border-[var(--border)]/40 hover:text-[var(--foreground)]"
                       }`}
                     >
                       <span className="relative z-10 block truncate">{ind.title}</span>
@@ -659,7 +659,7 @@ export function HomeSections() {
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{ duration: 2.4, ease: "linear" }}
-                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C9A66B] origin-left"
+                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--accent)] origin-left"
                         />
                       )}
                     </button>
@@ -669,7 +669,7 @@ export function HomeSections() {
               <div className="pt-2">
                 <Link
                   href="/work"
-                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)] hover:text-[var(--foreground)] transition-colors"
                 >
                   <span>Explore Sector Scopes</span>
                   <ArrowRight className="w-4 h-4" />
@@ -678,7 +678,7 @@ export function HomeSections() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative overflow-hidden border border-[#C0C0C0]/20 bg-[#111114]">
+              <div className="relative overflow-hidden border border-[var(--border)]/20 bg-[var(--card)]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentSector.id}
@@ -687,7 +687,7 @@ export function HomeSections() {
                     exit={{ opacity: 0, x: -32 }}
                     transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <div className="relative h-72 sm:h-88 w-full overflow-hidden border-b border-[#C0C0C0]/15">
+                    <div className="relative h-72 sm:h-88 w-full overflow-hidden border-b border-[var(--border)]/15">
                       <Image
                         src={currentSector.image}
                         alt={currentSector.imageAlt}
@@ -696,26 +696,26 @@ export function HomeSections() {
                         className="object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/35 to-transparent" />
-                      <div className="absolute top-4 left-4 px-3 py-1 bg-[#080808]/85 backdrop-blur-md border border-[#C0C0C0]/25 text-[11px] font-mono uppercase tracking-[0.18em] text-[#C9A66B]">
+                      <div className="absolute top-4 left-4 px-3 py-1 bg-[var(--background)]/85 backdrop-blur-md border border-[var(--border)]/25 text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
                         {currentSector.code}
                       </div>
                     </div>
 
                     <div className="p-7 sm:p-8 space-y-4">
                       <h3
-                        className="text-2xl sm:text-3xl font-medium text-[#F8F9FA]"
+                        className="text-2xl sm:text-3xl font-medium text-[var(--foreground)]"
                         style={{ fontFamily: "var(--font-display)" }}
                       >
                         {currentSector.title}
                       </h3>
-                      <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">
+                      <p className="text-sm text-[var(--muted)]/85 leading-relaxed">
                         {currentSector.description}
                       </p>
-                      <div className="pt-3 border-t border-[#C0C0C0]/12 flex flex-wrap gap-2">
+                      <div className="pt-3 border-t border-[var(--border)]/12 flex flex-wrap gap-2">
                         {currentSector.scopeHighlights.map((hl) => (
                           <span
                             key={hl}
-                            className="px-3 py-1 text-xs font-mono border border-[#C9A66B]/30 bg-[#C9A66B]/10 text-[#C9A66B]"
+                            className="px-3 py-1 text-xs font-mono border border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]"
                           >
                             {hl}
                           </span>
@@ -731,15 +731,15 @@ export function HomeSections() {
       </section>
 
       {/* 7. CLIENT BENEFITS & WHY CHOOSE MU'JIZA */}
-      <section className="py-20 sm:py-28 border-b border-[#C0C0C0]/15">
+      <section className="py-20 sm:py-28 border-b border-[var(--border)]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B]">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)]">
                 Client Outcomes
               </p>
               <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#F8F9FA]"
+                className="text-3xl sm:text-4xl font-medium tracking-tight text-[var(--foreground)]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Five Measurable Engineering Guarantees
@@ -748,12 +748,12 @@ export function HomeSections() {
                 {CLIENT_BENEFITS.map((benefit) => (
                   <div
                     key={benefit.number}
-                    className="flex items-start gap-4 p-4 border border-[#C0C0C0]/12 bg-[#101012]"
+                    className="flex items-start gap-4 p-4 border border-[var(--border)]/12 bg-[#101012]"
                   >
-                    <span className="font-mono text-xs text-[#C9A66B] mt-1">{benefit.number}</span>
+                    <span className="font-mono text-xs text-[var(--accent)] mt-1">{benefit.number}</span>
                     <div>
-                      <h3 className="text-sm font-medium text-[#F8F9FA]">{benefit.title}</h3>
-                      <p className="text-xs text-[#C0C0C0]/75 mt-1 leading-relaxed">
+                      <h3 className="text-sm font-medium text-[var(--foreground)]">{benefit.title}</h3>
+                      <p className="text-xs text-[var(--muted)]/75 mt-1 leading-relaxed">
                         {benefit.description}
                       </p>
                     </div>
@@ -763,29 +763,29 @@ export function HomeSections() {
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C0C0C0]">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                 Why Choose Mu&apos;jiza
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {WHY_CHOOSE_MUJIZA.map((item, idx) => (
                   <AnimatedContent key={item.title} delay={idx * 0.05} distance={20}>
                     <div className="h-full metallic-surface p-6 space-y-3">
-                      <div className="w-9 h-9 border border-[#C9A66B]/35 bg-[#C9A66B]/10 flex items-center justify-center">
+                      <div className="w-9 h-9 border border-[var(--accent)]/35 bg-[var(--accent)]/10 flex items-center justify-center">
                         {idx % 3 === 0 ? (
-                          <ShieldCheck className="w-4 h-4 text-[#C9A66B]" />
+                          <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
                         ) : idx % 3 === 1 ? (
-                          <Layers className="w-4 h-4 text-[#C9A66B]" />
+                          <Layers className="w-4 h-4 text-[var(--accent)]" />
                         ) : (
-                          <Cog className="w-4 h-4 text-[#C9A66B]" />
+                          <Cog className="w-4 h-4 text-[var(--accent)]" />
                         )}
                       </div>
                       <h3
-                        className="text-base font-medium text-[#F8F9FA]"
+                        className="text-base font-medium text-[var(--foreground)]"
                         style={{ fontFamily: "var(--font-display)" }}
                       >
                         {item.title}
                       </h3>
-                      <p className="text-xs text-[#C0C0C0]/80 leading-relaxed">
+                      <p className="text-xs text-[var(--muted)]/80 leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -798,14 +798,14 @@ export function HomeSections() {
       </section>
 
       {/* 8. FAQS & DIRECT CONSULTATION */}
-      <section className="py-20 sm:py-28 bg-[#0C0C0E]">
+      <section className="py-20 sm:py-28 bg-[var(--surface)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-3">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)] mb-3">
               Technical Clarifications
             </p>
             <h2
-              className="text-3xl sm:text-4xl font-medium tracking-tight text-[#F8F9FA]"
+              className="text-3xl sm:text-4xl font-medium tracking-tight text-[var(--foreground)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Frequently Asked Questions
@@ -818,7 +818,7 @@ export function HomeSections() {
               return (
                 <div
                   key={faq.question}
-                  className="border border-[#C0C0C0]/15 bg-[#111114] transition-colors"
+                  className="border border-[var(--border)]/15 bg-[var(--card)] transition-colors"
                 >
                   <button
                     type="button"
@@ -826,17 +826,17 @@ export function HomeSections() {
                     className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-sm sm:text-base font-medium text-[#F8F9FA]">
+                    <span className="text-sm sm:text-base font-medium text-[var(--foreground)]">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#C9A66B] shrink-0 transition-transform duration-200 ${
+                      className={`w-4 h-4 text-[var(--accent)] shrink-0 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 text-sm text-[#C0C0C0]/85 leading-relaxed border-t border-[#C0C0C0]/10 pt-4">
+                    <div className="px-6 pb-5 text-sm text-[var(--muted)]/85 leading-relaxed border-t border-[var(--border)]/10 pt-4">
                       {faq.answer}
                     </div>
                   )}
@@ -848,7 +848,7 @@ export function HomeSections() {
           <div className="mt-10 text-center">
             <Link
               href="/faqs"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)] hover:text-[var(--foreground)] transition-colors"
             >
               <span>View All FAQs</span>
               <ArrowRight className="w-4 h-4" />

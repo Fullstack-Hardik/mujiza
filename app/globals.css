@@ -14,30 +14,105 @@
 }
 
 :root {
-  --mujiza-black: #080808;
-  --mujiza-graphite: #242424;
-  --mujiza-silver: #C0C0C0;
-  --mujiza-gold: #C9A66B;
-  --mujiza-white: #F8F9FA;
+  --background: #080808;
+  --surface: #0c0c0e;
+  --surface-raised: #121214;
+  --surface-muted: #242424;
+  --card: #111114;
+  --foreground: #f8f9fa;
+  --heading: #f8f9fa;
+  --muted: #c0c0c0;
+  --accent: #c9a66b;
+  --accent-hover: #d8b882;
+  --accent-contrast: #080808;
+  --border: #c0c0c0;
+  --overlay: rgba(8, 8, 8, 0.74);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  --mujiza-black: var(--background);
+  --mujiza-graphite: var(--surface-muted);
+  --mujiza-silver: var(--muted);
+  --mujiza-gold: var(--accent);
+  --mujiza-white: var(--foreground);
+}
+
+:root[data-theme="light"] {
+  --background: #fafaf8;
+  --surface: #f1f2f4;
+  --surface-raised: #ffffff;
+  --surface-muted: #e7e9ed;
+  --card: #ffffff;
+  --foreground: #15171a;
+  --heading: #15171a;
+  --muted: #555b65;
+  --accent: #a98648;
+  --accent-hover: #8c6e3b;
+  --accent-contrast: #ffffff;
+  --border: #d5d9df;
+  --overlay: rgba(21, 23, 26, 0.68);
+  --shadow: 0 12px 36px rgba(24, 30, 38, 0.09);
+}
+
+:root[data-theme="light"] .theme-media-hero {
+  --foreground: #f8f9fa;
+  --muted: #d9dde3;
+  --border: #c0c0c0;
+}
+
+:root[data-theme="light"] .page-hero > .bg-gradient-to-b {
+  opacity: 0;
+}
+
+html,
+body,
+main,
+header,
+footer,
+section,
+article,
+input,
+textarea,
+select,
+button {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 260ms;
+  transition-timing-function: ease;
+}
+
+.theme-sun,
+.theme-moon {
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+:root[data-theme="dark"] .theme-sun,
+:root[data-theme="light"] .theme-moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+:root[data-theme="dark"] .theme-moon,
+:root[data-theme="light"] .theme-sun {
+  opacity: 0;
+  transform: rotate(55deg) scale(0.6);
 }
 
 .noise {
   background-image:
-    linear-gradient(rgba(192, 192, 192, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(192, 192, 192, 0.025) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--border) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 12%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(192, 192, 192, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(192, 192, 192, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--border) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 22%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .metallic-surface {
-  background: linear-gradient(135deg, rgba(36, 36, 36, 0.72) 0%, rgba(14, 14, 14, 0.94) 100%);
-  border: 1px solid rgba(192, 192, 192, 0.14);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--surface-muted) 72%, transparent) 0%, var(--card) 100%);
+  border: 1px solid color-mix(in srgb, var(--border) 24%, transparent);
+  box-shadow: var(--shadow);
 }
 
 .metallic-shine {
@@ -53,7 +128,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(248, 249, 250, 0.16) 50%,
+    color-mix(in srgb, var(--foreground) 16%, transparent) 50%,
     transparent 100%
   );
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -81,6 +156,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
   .hero-motion-active {
     animation: none !important;
   }
