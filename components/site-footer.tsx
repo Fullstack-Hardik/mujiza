@@ -58,13 +58,13 @@ export function SiteFooter() {
             <Link href="/contact">
               <StarBorder
                 as="span"
-                color="#C9A66B"
-                trailColor="#C0C0C0"
+                color="var(--accent)"
+                trailColor="var(--muted)"
                 duration={5}
                 radius={2}
-                backgroundColor="#121214"
-                textColor="#F8F9FA"
-                borderColor="rgba(192,192,192,0.22)"
+                backgroundColor="var(--surface-raised)"
+                textColor="var(--foreground)"
+                borderColor="var(--border)"
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 <span>Start a Consultation</span>

@@ -109,7 +109,7 @@ export function HomeSections() {
             sizes="100vw"
             quality={60}
             preload
-            className="object-cover object-center opacity-55"
+            className="object-cover object-center opacity-65"
           />
           {shouldLoadHeroVideo && (
             <video
@@ -119,7 +119,7 @@ export function HomeSections() {
               muted
               playsInline
               preload="metadata"
-              className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
+              className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
               aria-hidden="true"
               onPlaying={() => setVideoPlaying(true)}
               onPause={() => setVideoPlaying(false)}
@@ -127,9 +127,9 @@ export function HomeSections() {
               <source src="/videos/hero-video.mp4" type="video/mp4" />
             </video>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/68 to-[#080808]/45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/60 to-transparent" />
-          <div className="absolute inset-0 blueprint-grid opacity-35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/92 via-[#080808]/32 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/78 via-[#080808]/25 to-transparent" />
+          <div className="absolute inset-0 blueprint-grid opacity-20" />
         </div>
 
         {/* Subtle Engineering Blueprint SVG Accents */}
@@ -149,7 +149,7 @@ export function HomeSections() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-4xl space-y-6">
             {/* Eyebrow */}
-            <div className="inline-flex flex-wrap items-center gap-3 px-3.5 py-1.5 border border-[var(--border)]/25 bg-[var(--surface-raised)]/80 backdrop-blur-md">
+            <div className="inline-flex flex-wrap items-center gap-3 px-3.5 py-1.5 border border-[#C0C0C0]/30 bg-[#0C0C0E]/75 backdrop-blur-md">
               <span className="w-2 h-2 bg-[var(--accent)]" />
               <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                 {MUJIZA_BRAND.contact.locationsLabel}
@@ -201,7 +201,7 @@ export function HomeSections() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 px-7 py-4 border border-[var(--border)]/30 bg-[var(--surface-raised)]/75 backdrop-blur-md text-[var(--foreground)] text-xs font-semibold uppercase tracking-[0.18em] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                className="inline-flex items-center gap-3 px-7 py-4 border border-[#C0C0C0]/35 bg-[#0C0C0E]/75 backdrop-blur-md text-[#F8F9FA] text-xs font-semibold uppercase tracking-[0.18em] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
                 <span>Request Consultation</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -321,7 +321,7 @@ export function HomeSections() {
                           sizes={idx === 0 ? "(max-width: 1024px) 100vw, 66vw" : "(max-width: 1024px) 100vw, 33vw"}
                           className="object-cover opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-700 ease-out"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/35 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--card)] via-[var(--card)]/35 to-transparent" />
                         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
                           <span className="px-3 py-1 bg-[var(--background)]/85 backdrop-blur-md border border-[var(--border)]/20 text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
                             {svc.code} — {svc.discipline}
@@ -648,7 +648,7 @@ export function HomeSections() {
                       onClick={() => setActiveSector(idx)}
                       className={`text-left px-3.5 py-2.5 border text-xs transition-all relative overflow-hidden ${
                         isActive
-                          ? "border-[var(--accent)] bg-[#181612] text-[var(--foreground)]"
+                          ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--foreground)]"
                           : "border-[var(--border)]/15 bg-[var(--card)] text-[var(--muted)]/85 hover:border-[var(--border)]/40 hover:text-[var(--foreground)]"
                       }`}
                     >
@@ -695,7 +695,7 @@ export function HomeSections() {
                         sizes="(max-width: 1024px) 100vw, 58vw"
                         className="object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/35 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--card)] via-[var(--card)]/35 to-transparent" />
                       <div className="absolute top-4 left-4 px-3 py-1 bg-[var(--background)]/85 backdrop-blur-md border border-[var(--border)]/25 text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
                         {currentSector.code}
                       </div>
@@ -748,7 +748,7 @@ export function HomeSections() {
                 {CLIENT_BENEFITS.map((benefit) => (
                   <div
                     key={benefit.number}
-                    className="flex items-start gap-4 p-4 border border-[var(--border)]/12 bg-[#101012]"
+                    className="flex items-start gap-4 p-4 border border-[var(--border)]/25 bg-[var(--card)]"
                   >
                     <span className="font-mono text-xs text-[var(--accent)] mt-1">{benefit.number}</span>
                     <div>

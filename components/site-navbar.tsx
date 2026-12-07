@@ -182,7 +182,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                           className="absolute left-0 top-full pt-3 w-[340px]"
                         >
-                          <div className="bg-[#0F0F10]/95 backdrop-blur-2xl border border-[var(--border)]/20 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+                          <div className="bg-[var(--card)]/95 backdrop-blur-2xl border border-[var(--border)]/25 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
                             {dropdownKey === "services" ? (
                               <div className="space-y-1">
                                 <Link
@@ -283,7 +283,11 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[var(--border)]/25 bg-[#121212]/90 text-[var(--foreground)] hover:border-[var(--accent)] transition-colors"
+              className={`lg:hidden inline-flex items-center justify-center w-10 h-10 border transition-colors ${
+                isSolid
+                  ? "border-[var(--border)]/40 bg-[var(--card)]/95 text-[var(--foreground)] hover:border-[var(--accent)]"
+                  : "border-[#C0C0C0]/35 bg-[#080808]/65 text-[#F8F9FA] backdrop-blur-md hover:border-[#C9A66B]"
+              }`}
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
