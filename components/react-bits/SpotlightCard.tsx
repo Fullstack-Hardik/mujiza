@@ -1,6 +1,6 @@
-﻿'use client';
+'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export type SpotlightShape = 'circle' | 'beam';
 
@@ -95,15 +95,30 @@ const SpotlightCard = ({
   ambient = false,
   flare = true,
   grain = 0,
-  theme = 'dark',
+  theme,
   ...rest
 }: SpotlightCardProps) => {
+  const [detectedTheme, setDetectedTheme] = useState<'dark' | 'light'>('dark');
+
+  useEffect(() => {
+    if (theme) return;
+    const syncTheme = () => {
+      const attr = document.documentElement.getAttribute('data-theme');
+      setDetectedTheme(attr === 'light' ? 'light' : 'dark');
+    };
+    syncTheme();
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
+  }, [theme]);
+
+  const resolvedTheme = theme ?? detectedTheme;
   const rootRef = useRef<HTMLDivElement>(null);
   const lightRef = useRef<HTMLSpanElement>(null);
   const grainRef = useRef<HTMLSpanElement>(null);
   const edgeRef = useRef<HTMLSpanElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
-  const palette = THEMES[theme] ?? THEMES.dark;
+  const palette = THEMES[resolvedTheme] ?? THEMES.dark;
   const color = spotlightColor ?? palette.light;
   const form = SHAPES.includes(shape) ? shape : 'circle';
   const settings: Settings = {

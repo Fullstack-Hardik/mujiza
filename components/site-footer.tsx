@@ -7,9 +7,13 @@ import { ArrowUp, ArrowUpRight, Globe2, Mail, MapPin, Phone } from "lucide-react
 import Particles from "@/components/react-bits/Particles";
 import ShinyText from "@/components/react-bits/ShinyText";
 import StarBorder from "@/components/react-bits/StarBorder";
+import { useTheme } from "@/components/theme-provider";
 import { MUJIZA_BRAND, SERVICES } from "@/lib/mujiza-data";
 
 export function SiteFooter() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -22,7 +26,7 @@ export function SiteFooter() {
           particleCount={55}
           particleSpread={12}
           speed={0.05}
-          particleColors={["#C0C0C0", "#C9A66B", "#F8F9FA"]}
+          particleColors={isLight ? ["#555b65", "#a98648", "#15171a"] : ["#C0C0C0", "#C9A66B", "#F8F9FA"]}
           alphaParticles
           particleBaseSize={45}
           disableRotation={false}
@@ -46,8 +50,8 @@ export function SiteFooter() {
             >
               <ShinyText
                 text="Powering UAE Projects with Smart Design from India."
-                color="#F8F9FA"
-                shineColor="#C9A66B"
+                color={isLight ? "#15171a" : "#F8F9FA"}
+                shineColor={isLight ? "#a98648" : "#C9A66B"}
                 speed={3.2}
                 shineWidth={30}
               />

@@ -154,20 +154,30 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                     <Link
                       href={item.href}
                       className={`relative px-3.5 py-2 text-[13px] font-medium tracking-wide inline-flex items-center gap-1.5 transition-colors ${
-                        active ? "text-[var(--foreground)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                        !isSolid
+                          ? active
+                            ? "text-[#F8F9FA]"
+                            : "text-[#D9DDE3] hover:text-[#F8F9FA]"
+                          : active
+                            ? "text-[var(--foreground)]"
+                            : "text-[var(--muted)] hover:text-[var(--foreground)]"
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5 text-[var(--accent)]/85" />
+                      <Icon className={`w-3.5 h-3.5 ${!isSolid ? "text-[#C9A66B]" : "text-[var(--accent)]/85"}`} />
                       <span>{item.label}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-[var(--accent)]" : "text-[var(--muted)]/70"
+                          isOpen
+                            ? "rotate-180 text-[var(--accent)]"
+                            : !isSolid
+                              ? "text-[#D9DDE3]/75"
+                              : "text-[var(--muted)]/70"
                         }`}
                       />
                       {active && (
                         <motion.span
                           layoutId="navbar-active-indicator"
-                          className="absolute bottom-0.5 inset-x-3 h-[1.5px] bg-gradient-to-r from-[#C9A66B] via-[#F8F9FA] to-[#C9A66B]"
+                          className="absolute bottom-0.5 inset-x-3 h-[1.5px] bg-gradient-to-r from-[var(--accent)] via-[var(--foreground)] to-[var(--accent)]"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         />
                       )}
@@ -182,12 +192,12 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                           className="absolute left-0 top-full pt-3 w-[340px]"
                         >
-                          <div className="bg-[var(--card)]/95 backdrop-blur-2xl border border-[var(--border)]/25 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+                          <div className="bg-[var(--card)] border border-[var(--border)] p-2 shadow-[var(--shadow)]">
                             {dropdownKey === "services" ? (
                               <div className="space-y-1">
                                 <Link
                                   href="/services"
-                                  className="flex items-center justify-between px-3 py-2 text-xs uppercase tracking-[0.16em] text-[var(--accent)] border-b border-[var(--border)]/10 mb-1 hover:bg-[var(--surface-muted)]/60 transition-colors"
+                                  className="flex items-center justify-between px-3 py-2 text-xs uppercase tracking-[0.16em] text-[var(--accent)] border-b border-[var(--border)]/40 mb-1 hover:bg-[var(--surface-muted)] transition-colors"
                                 >
                                   <span className="inline-flex items-center gap-2">
                                     <Layers className="w-3.5 h-3.5" />
@@ -199,15 +209,15 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                                   <Link
                                     key={svc.slug}
                                     href={`/services/${svc.slug}`}
-                                    className="block px-3 py-2.5 hover:bg-[var(--surface-muted)]/75 transition-colors group"
+                                    className="block px-3 py-2.5 hover:bg-[var(--surface-muted)] transition-colors group"
                                   >
                                     <div className="flex items-center justify-between">
                                       <span className="text-xs font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
                                         {svc.code} — {svc.shortTitle}
                                       </span>
-                                      <ArrowUpRight className="w-3 h-3 text-[var(--muted)]/50 group-hover:text-[var(--accent)] transition-colors" />
+                                      <ArrowUpRight className="w-3 h-3 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors" />
                                     </div>
-                                    <p className="text-[11px] text-[var(--muted)]/70 line-clamp-1 mt-0.5">
+                                    <p className="text-[11px] text-[var(--muted)] line-clamp-1 mt-0.5">
                                       {svc.discipline}
                                     </p>
                                   </Link>
@@ -221,14 +231,14 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                                     <Link
                                       key={sub.href}
                                       href={sub.href}
-                                      className="flex items-start gap-3 px-3 py-2.5 hover:bg-[var(--surface-muted)]/75 transition-colors group"
+                                      className="flex items-start gap-3 px-3 py-2.5 hover:bg-[var(--surface-muted)] transition-colors group"
                                     >
                                       <SubIcon className="w-4 h-4 text-[var(--accent)] mt-0.5 shrink-0" />
                                       <div>
                                         <div className="text-xs font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
                                           {sub.label}
                                         </div>
-                                        <div className="text-[11px] text-[var(--muted)]/70 mt-0.5">
+                                        <div className="text-[11px] text-[var(--muted)] mt-0.5">
                                           {sub.desc}
                                         </div>
                                       </div>
@@ -250,15 +260,21 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                   key={item.href}
                   href={item.href}
                   className={`relative px-3.5 py-2 text-[13px] font-medium tracking-wide inline-flex items-center gap-1.5 transition-colors ${
-                    active ? "text-[var(--foreground)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                    !isSolid
+                      ? active
+                        ? "text-[#F8F9FA]"
+                        : "text-[#D9DDE3] hover:text-[#F8F9FA]"
+                      : active
+                        ? "text-[var(--foreground)]"
+                        : "text-[var(--muted)] hover:text-[var(--foreground)]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5 text-[var(--accent)]/85" />
+                  <Icon className={`w-3.5 h-3.5 ${!isSolid ? "text-[#C9A66B]" : "text-[var(--accent)]/85"}`} />
                   <span>{item.label}</span>
                   {active && (
                     <motion.span
                       layoutId="navbar-active-indicator"
-                      className="absolute bottom-0.5 inset-x-3 h-[1.5px] bg-gradient-to-r from-[#C9A66B] via-[#F8F9FA] to-[#C9A66B]"
+                      className="absolute bottom-0.5 inset-x-3 h-[1.5px] bg-gradient-to-r from-[var(--accent)] via-[var(--foreground)] to-[var(--accent)]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}

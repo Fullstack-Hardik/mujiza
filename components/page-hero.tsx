@@ -13,7 +13,7 @@ export function PageHero({ eyebrow, title, subtitle, breadcrumb }: PageHeroProps
   return (
     <section className="page-hero relative pt-32 pb-16 sm:pt-36 sm:pb-20 bg-[var(--background)] border-b border-[var(--border)]/15 overflow-hidden">
       <div className="absolute inset-0 blueprint-grid opacity-45 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/40 via-transparent to-[#080808] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[var(--background)]/40 via-transparent to-[var(--background)] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {breadcrumb && breadcrumb.length > 0 && (
