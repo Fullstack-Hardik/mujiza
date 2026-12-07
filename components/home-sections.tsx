@@ -130,7 +130,7 @@ export function HomeSections() {
               }}
               onPause={() => setVideoPlaying(false)}
             >
-              <source src="/videos/hero-video.mp4" type="video/mp4" />
+              <source src="/videos/home-video.mp4" type="video/mp4" />
             </video>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/92 via-[#080808]/32 to-transparent" />
