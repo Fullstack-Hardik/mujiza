@@ -121,7 +121,13 @@ export function HomeSections() {
               preload="metadata"
               className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
               aria-hidden="true"
-              onPlaying={() => setVideoPlaying(true)}
+              onLoadedMetadata={() => {
+                if (heroVideoRef.current) heroVideoRef.current.playbackRate = 0.7;
+              }}
+              onPlaying={() => {
+                if (heroVideoRef.current) heroVideoRef.current.playbackRate = 0.7;
+                setVideoPlaying(true);
+              }}
               onPause={() => setVideoPlaying(false)}
             >
               <source src="/videos/hero-video.mp4" type="video/mp4" />
@@ -161,7 +167,7 @@ export function HomeSections() {
             {/* Headline */}
             <div className="space-y-2">
               <SplitText
-                text="Civil & Mechanical Engineering"
+                text="Mujiza Engineering Design"
                 tag="h1"
                 splitType="words"
                 delay={45}
