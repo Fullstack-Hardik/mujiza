@@ -14,6 +14,8 @@ interface ContactPayload {
   website?: string; // honeypot
 }
 
+const RESEND_ENDPOINT = "https://api.resend.com/emails";
+
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 5;
 const ipRequests = new Map<string, { count: number; resetAt: number }>();
@@ -37,6 +39,13 @@ function checkRateLimit(ip: string): boolean {
   if (entry.count >= RATE_LIMIT_MAX) return false;
   entry.count += 1;
   return true;
+}
+
+function buildEnquiryText(enquiry: Record<string, string>): string {
+  return Object.entries(enquiry)
+    .filter(([, value]) => value)
+    .map(([label, value]) => `${label}: ${value}`)
+    .join("\n");
 }
 
 export async function POST(req: NextRequest) {
@@ -100,26 +109,61 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const referenceId = `MJZ-${Date.now().toString(36).toUpperCase()}`;
+    const resendApiKey = process.env.RESEND_API_KEY;
+    const enquiryRecipient = process.env.CONTACT_RECIPIENT_EMAIL;
+    const enquirySender = process.env.CONTACT_FROM_EMAIL;
+    if (!resendApiKey || !enquiryRecipient || !enquirySender) {
+      return NextResponse.json(
+        {
+          error:
+            "Online enquiry delivery is not configured yet. Please email info@mujizadesigns.ae, call +971 56 454 9460, or use WhatsApp.",
+        },
+        { status: 503 }
+      );
+    }
 
-    // Structured server log for verified intake (ready to connect SMTP / CRM webhook via env vars)
-    console.info("[MUJIZA_CONTACT_ENQUIRY]", {
-      referenceId,
-      fullName,
-      companyName,
-      email,
-      phone: `${countryCode} ${phone}`,
-      service,
-      projectLocation,
-      requirements,
-      receivedAt: new Date().toISOString(),
+    const referenceId = `MJZ-${Date.now().toString(36).toUpperCase()}`;
+    const emailResponse = await fetch(RESEND_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: enquirySender,
+        to: [enquiryRecipient],
+        reply_to: email,
+        subject: `[${referenceId}] ${service} enquiry from ${fullName}`,
+        text: buildEnquiryText({
+          "Reference ID": referenceId,
+          Name: fullName,
+          Company: companyName,
+          Email: email,
+          Phone: `${countryCode} ${phone}`,
+          Service: service,
+          "Project location": projectLocation,
+          "Deliverables / stage": requirements,
+          "Project brief": message,
+        }),
+      }),
     });
+
+    if (!emailResponse.ok) {
+      console.error("[MUJIZA_CONTACT_DELIVERY_FAILED]", {
+        referenceId,
+        status: emailResponse.status,
+      });
+      return NextResponse.json(
+        { error: "We could not deliver your enquiry. Please email info@mujizadesigns.ae directly." },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({
       ok: true,
       referenceId,
       message:
-        "Thank you. Your engineering enquiry has been validated and logged. Our UAE front-end team will respond via email or phone.",
+        "Thank you. Your engineering enquiry has been delivered to our team. We will respond via email or phone.",
     });
   } catch {
     return NextResponse.json(

@@ -117,30 +117,18 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="group flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B]"
+            className="group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B]"
             aria-label="Mu'jiza Engineering Designs Home"
           >
-            <div className="relative w-10 h-10 overflow-hidden border border-[#C0C0C0]/25 bg-[#121212] transition-colors group-hover:border-[#C9A66B]/70">
-              <Image
-                src="/images/mujiza-logo.jpg"
-                alt="Mu'jiza Engineering Designs Logo"
-                fill
-                sizes="40px"
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span
-                className="text-sm sm:text-base font-semibold tracking-[0.22em] text-[#F8F9FA] group-hover:text-[#C9A66B] transition-colors"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {MUJIZA_BRAND.shortName}
-              </span>
-              <span className="text-[10px] tracking-[0.18em] uppercase text-[#C0C0C0]/75 mt-1">
-                Engineering Designs
-              </span>
-            </div>
+            <Image
+              src="/images/mujiza-logo.jpg"
+              alt="Mu'jiza Engineering Designs"
+              width={152}
+              height={56}
+              sizes="(max-width: 640px) 112px, 152px"
+              className="h-10 sm:h-12 w-auto object-contain transition-opacity group-hover:opacity-85"
+              priority
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -325,15 +313,15 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
             >
               <div>
                 <div className="flex items-center justify-between px-6 h-18 border-b border-[#C0C0C0]/15">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className="text-sm font-semibold tracking-[0.2em] text-[#F8F9FA]"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {MUJIZA_BRAND.shortName}
-                    </span>
-                    <span className="text-[11px] text-[#C9A66B] font-mono">UAE | INDIA</span>
-                  </div>
+                  <Link href="/" onClick={() => setMobileOpen(false)} aria-label="Mu'jiza Engineering Designs Home">
+                    <Image
+                      src="/images/mujiza-logo.jpg"
+                      alt="Mu'jiza Engineering Designs"
+                      width={132}
+                      height={48}
+                      className="h-10 w-auto object-contain"
+                    />
+                  </Link>
                   <button
                     type="button"
                     onClick={() => setMobileOpen(false)}

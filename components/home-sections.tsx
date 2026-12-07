@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -13,8 +13,11 @@ import {
   Cog,
   Compass,
   Factory,
+  FileCheck2,
   Layers,
   MapPin,
+  Pause,
+  Play,
   ShieldCheck,
 } from "lucide-react";
 import AnimatedContent from "@/components/react-bits/AnimatedContent";
@@ -28,7 +31,9 @@ import SplitText from "@/components/react-bits/SplitText";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import {
   CLIENT_BENEFITS,
+  DISCIPLINE_BREAKDOWN,
   ENGINEERING_PROCESS,
+  ENGINEERING_SCOPE_PACK,
   FAQS,
   INDUSTRIES,
   MUJIZA_BRAND,
@@ -42,6 +47,20 @@ export function HomeSections() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeSector, setActiveSector] = useState(0);
   const [sectorPaused, setSectorPaused] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(true);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const toggleHeroVideo = () => {
+    const vid = heroVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      void vid.play();
+      setVideoPlaying(true);
+    } else {
+      vid.pause();
+      setVideoPlaying(false);
+    }
+  };
 
   useEffect(() => {
     if (sectorPaused) return;
@@ -57,19 +76,24 @@ export function HomeSections() {
     <main className="bg-[#080808] text-[#F8F9FA]">
       {/* 1. CINEMATIC HERO SECTION */}
       <section className="relative min-h-[94vh] flex items-end pb-16 sm:pb-24 pt-28 overflow-hidden border-b border-[#C0C0C0]/15">
-        {/* Background Media */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85"
-            alt="Dubai architectural skyline — UAE engineering operations"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center hero-motion-active opacity-45"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-[#080808]/55" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/65 to-transparent" />
-          <div className="absolute inset-0 blueprint-grid opacity-45" />
+        {/* Background Video + Fallback Poster */}
+        <div className="absolute inset-0 z-0 bg-[#080808]">
+          <video
+            ref={heroVideoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85"
+            className="w-full h-full object-cover object-center opacity-55"
+            aria-hidden="true"
+          >
+            <source src="/videos/hero-video.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/68 to-[#080808]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/60 to-transparent" />
+          <div className="absolute inset-0 blueprint-grid opacity-35" />
         </div>
 
         {/* Subtle Engineering Blueprint SVG Accents */}
@@ -149,20 +173,31 @@ export function HomeSections() {
             </div>
           </div>
 
-          {/* Bottom Scroll Indicator */}
+          {/* Bottom Scroll & Video Control */}
           <div className="mt-14 pt-6 border-t border-[#C0C0C0]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[#C0C0C0]/75">
-              <span>UAE FRONT-END: CLIENT & SITE COORDINATION</span>
+              <span>UAE FRONT-END: CLIENT &amp; SITE COORDINATION</span>
               <span className="hidden sm:inline text-[#C9A66B]">•</span>
-              <span>INDIA BACK-END: 3D CAD, BIM & MANUFACTURING</span>
+              <span>INDIA BACK-END: 3D CAD, BIM &amp; MANUFACTURING</span>
             </div>
-            <a
-              href="#metrics"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
-            >
-              <span>Scroll to Explore</span>
-              <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
-            </a>
+            <div className="flex items-center gap-5">
+              <button
+                type="button"
+                onClick={toggleHeroVideo}
+                aria-label={videoPlaying ? "Pause background video" : "Play background video"}
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-[#C0C0C0]/80 hover:text-[#C9A66B] transition-colors"
+              >
+                {videoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                <span>{videoPlaying ? "Pause Reel" : "Play Reel"}</span>
+              </button>
+              <a
+                href="#metrics"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+              >
+                <span>Scroll to Explore</span>
+                <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -385,6 +420,102 @@ export function HomeSections() {
                 </ul>
               </div>
             </AnimatedContent>
+          </div>
+        </div>
+      </section>
+
+      {/* 4B. TECHNICAL DISCIPLINE BREAKDOWN & PROJECT SCOPE MATRIX (SEO + PDF DEPTH) */}
+      <section className="py-20 sm:py-28 border-b border-[#C0C0C0]/15 noise">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <AnimatedContent distance={24}>
+              <article className="h-full metallic-surface p-8 sm:p-10 space-y-5">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A66B]">
+                  {DISCIPLINE_BREAKDOWN.civil.eyebrow}
+                </p>
+                <h2
+                  className="text-2xl sm:text-3xl font-medium text-[#F8F9FA]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {DISCIPLINE_BREAKDOWN.civil.title}
+                </h2>
+                <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">
+                  {DISCIPLINE_BREAKDOWN.civil.description}
+                </p>
+                <ul className="space-y-2.5 pt-3 border-t border-[#C0C0C0]/12">
+                  {DISCIPLINE_BREAKDOWN.civil.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F8F9FA]/90">
+                      <CheckCircle2 className="w-4 h-4 text-[#C9A66B] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </AnimatedContent>
+
+            <AnimatedContent distance={24} delay={0.08}>
+              <article className="h-full metallic-surface p-8 sm:p-10 space-y-5">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C0C0C0]">
+                  {DISCIPLINE_BREAKDOWN.mechanical.eyebrow}
+                </p>
+                <h2
+                  className="text-2xl sm:text-3xl font-medium text-[#F8F9FA]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {DISCIPLINE_BREAKDOWN.mechanical.title}
+                </h2>
+                <p className="text-sm text-[#C0C0C0]/85 leading-relaxed">
+                  {DISCIPLINE_BREAKDOWN.mechanical.description}
+                </p>
+                <ul className="space-y-2.5 pt-3 border-t border-[#C0C0C0]/12">
+                  {DISCIPLINE_BREAKDOWN.mechanical.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F8F9FA]/90">
+                      <CheckCircle2 className="w-4 h-4 text-[#C0C0C0] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </AnimatedContent>
+          </div>
+
+          <div className="space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A66B] mb-2">
+                  Standard Engineering Package
+                </p>
+                <h2
+                  className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#F8F9FA]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  End-to-End Project Documentation &amp; Control
+                </h2>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C9A66B] hover:text-[#F8F9FA] transition-colors"
+              >
+                <span>Request Sample Scope</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {ENGINEERING_SCOPE_PACK.map((doc) => (
+                <div
+                  key={doc.code}
+                  className="p-5 bg-[#111114] border border-[#C0C0C0]/15 hover:border-[#C9A66B]/45 transition-colors space-y-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono text-[#C9A66B]">{doc.code}</span>
+                    <FileCheck2 className="w-4 h-4 text-[#C0C0C0]/45" />
+                  </div>
+                  <h3 className="text-sm font-medium text-[#F8F9FA]">{doc.title}</h3>
+                  <p className="text-xs text-[#C0C0C0]/75 leading-relaxed">{doc.description}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -607,3 +607,88 @@ export const UNRESOLVED_CLIENT_ITEMS = [
   "Exact team headcount, years in operation, and leadership biographies (not present in Mujiza design.pdf).",
   "Custom client-owned project photography or rendered 3D BIM portfolio imagery (currently using clearly labeled representative sector visuals).",
 ] as const;
+
+export const ENGINEERING_SCOPE_PACK = [
+  {
+    code: "01",
+    title: "MEP Incorporation in Architectural Planning",
+    description: "Integrating HVAC, electrical, and plumbing corridors early in spatial master planning.",
+  },
+  {
+    code: "02",
+    title: "MEP Incorporation in Structural Design",
+    description: "Coordinating structural sleeves, slab penetrations, and load allowances before casting.",
+  },
+  {
+    code: "03",
+    title: "Design Brief Report (DBR)",
+    description: "Formal technical basis of design covering project criteria, codes, and system assumptions.",
+  },
+  {
+    code: "04",
+    title: "Preliminary Budgetary Estimate",
+    description: "Early-stage cost benchmarking to align design ambition with commercial feasibility.",
+  },
+  {
+    code: "05",
+    title: "Detailed Engineering Services Layouts",
+    description: "Authority- and construction-ready 2D/3D engineering layouts across all disciplines.",
+  },
+  {
+    code: "06",
+    title: "Detailed Estimate with Supporting Documents",
+    description: "Itemized Bill of Quantities (BOQ) and take-off schedules backed by model quantities.",
+  },
+  {
+    code: "07",
+    title: "Technical Specifications with Datasheets",
+    description: "Material, equipment, and performance specifications with vendor-ready datasheets.",
+  },
+  {
+    code: "08",
+    title: "Construction Management",
+    description: "UAE-based site coordination, technical RFI resolution, and execution oversight.",
+  },
+  {
+    code: "09",
+    title: "Quality Control Management",
+    description: "Multi-stage design verification, revision tracking, and installation QA/QC audits.",
+  },
+] as const;
+
+export const DISCIPLINE_BREAKDOWN = {
+  civil: {
+    eyebrow: "Civil, Structural & Infrastructure — UAE & India",
+    title: "Civil & Infrastructure Engineering Scope",
+    description:
+      "End-to-end civil design, surveying integration, structural engineering, architectural planning, and 3D BIM coordination for residential, commercial, healthcare, and industrial developments.",
+    items: [
+      "Site Development, Grading, Stormwater Drainage & Water Distribution",
+      "Pavement & Roadway Design",
+      "Topographical, Boundary, Engineering & Construction Layout Surveys",
+      "Reinforced Concrete, Steel Structures, Foundation Engineering & Seismic Analysis",
+      "Architectural & Master Planning (including Healthcare / Hospital Architecture)",
+      "3D / 4D BIM Modeling, Clash Detection & Virtual Design Construction",
+      "MEP Engineering (HVAC, EHT/HT/LT Power Distribution, Public Health Engineering)",
+      "Shop & As-Built Drawings, Quantity Estimation & BOQ Services",
+      "CAD Drafting, 3D Modelling & Rendering, Value Engineering & Energy Audits",
+    ],
+  },
+  mechanical: {
+    eyebrow: "Mechanical, CAD & India Manufacturing Support",
+    title: "Mechanical Design & Fabrication Scope",
+    description:
+      "Precision mechanical engineering, FEA validation, piping layouts, and manufacturing-focused documentation backed by Mu'jiza's India sourcing and sheet metal production ecosystem.",
+    items: [
+      "HVAC & MEP BIM Coordination & Mechanical / Piping Layouts",
+      "Machine Component Design & Parametric Product Engineering",
+      "Fabrication Engineering & Production Line Documentation Support",
+      "FEA, Engineering & Structural Stress Analysis",
+      "Sheet Metal Production Support (India) & Manufacturing-Focused Interior Design",
+      "Bill of Materials (BOM) & Revision-Controlled Production Documentation",
+      "Design for Manufacturability (DFM) & Design for Assembly (DFA)",
+      "CNC / CAM Programming Support & Complete Manufacturing Support",
+      "Dedicated Mechanical CAD Drafting & Engineering Outsourcing",
+    ],
+  },
+} as const;

@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     title: "MUJIZA — Civil & Mechanical Engineering Designs",
     description: "Powering UAE Projects with Smart Design from India.",
   },
+  robots: { index: true, follow: true },
 };
 
 const organizationSchema = {
@@ -61,6 +62,13 @@ const organizationSchema = {
     "Civil, structural, BIM/MEP, and mechanical engineering design consultancy with UAE front-end project delivery and India engineering & manufacturing back-end.",
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: MUJIZA_BRAND.name,
+  url: MUJIZA_BRAND.contact.website,
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -72,10 +80,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="min-h-screen flex flex-col bg-[#080808] text-[#F8F9FA] selection:bg-[#C9A66B] selection:text-[#080808] overflow-x-hidden"
         style={{ fontFamily: "var(--font-body), sans-serif" }}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+        {[organizationSchema, websiteSchema].map((schema) => (
+          <script
+            key={schema["@type"]}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          />
+        ))}
         {children}
       </body>
     </html>

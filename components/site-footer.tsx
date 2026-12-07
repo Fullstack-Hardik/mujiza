@@ -78,27 +78,15 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 py-14">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="relative w-11 h-11 border border-[#C0C0C0]/25 overflow-hidden bg-[#121212]">
-                <Image
-                  src="/images/mujiza-logo.jpg"
-                  alt="Mu'jiza Engineering Designs"
-                  fill
-                  sizes="44px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <div
-                  className="text-base font-semibold tracking-[0.22em] text-[#F8F9FA]"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {MUJIZA_BRAND.shortName}
-                </div>
-                <div className="text-[11px] text-[#C9A66B] tracking-[0.14em]">
-                  {MUJIZA_BRAND.arabicName}
-                </div>
-              </div>
+            <Link href="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B]">
+              <Image
+                src="/images/mujiza-logo.jpg"
+                alt="Mu'jiza Engineering Designs"
+                width={220}
+                height={82}
+                sizes="220px"
+                className="h-16 w-auto object-contain"
+              />
             </Link>
 
             <p className="text-sm text-[#C0C0C0]/80 leading-relaxed max-w-sm">
