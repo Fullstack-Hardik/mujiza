@@ -47,12 +47,16 @@ export function HomeSections() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeSector, setActiveSector] = useState(0);
   const [sectorPaused, setSectorPaused] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [shouldLoadHeroVideo, setShouldLoadHeroVideo] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
 
   const toggleHeroVideo = () => {
     const vid = heroVideoRef.current;
-    if (!vid) return;
+    if (!vid) {
+      setShouldLoadHeroVideo(true);
+      return;
+    }
     if (vid.paused) {
       void vid.play();
       setVideoPlaying(true);
@@ -70,27 +74,59 @@ export function HomeSections() {
     return () => clearInterval(timer);
   }, [sectorPaused]);
 
+  useEffect(() => {
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    if (connection?.saveData || connection?.effectiveType === "2g") return;
+
+    const loadVideo = () => setShouldLoadHeroVideo(true);
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const idleId = idleWindow.requestIdleCallback?.(loadVideo, { timeout: 2500 });
+    const timeoutId = idleId === undefined ? window.setTimeout(loadVideo, 1500) : undefined;
+
+    return () => {
+      if (idleId !== undefined) idleWindow.cancelIdleCallback?.(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, []);
+
   const currentSector = INDUSTRIES[activeSector];
 
   return (
     <main className="bg-[#080808] text-[#F8F9FA]">
       {/* 1. CINEMATIC HERO SECTION */}
       <section className="relative min-h-[94vh] flex items-end pb-16 sm:pb-24 pt-28 overflow-hidden border-b border-[#C0C0C0]/15">
-        {/* Background Video + Fallback Poster */}
+        {/* The optimized poster paints immediately; the 6.6 MB reel waits for browser idle time. */}
         <div className="absolute inset-0 z-0 bg-[#080808]">
-          <video
-            ref={heroVideoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85"
-            className="w-full h-full object-cover object-center opacity-55"
-            aria-hidden="true"
-          >
-            <source src="/videos/hero-video.mp4" type="video/mp4" />
-          </video>
+          <Image
+            src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=60"
+            alt=""
+            fill
+            sizes="100vw"
+            quality={60}
+            preload
+            className="object-cover object-center opacity-55"
+          />
+          {shouldLoadHeroVideo && (
+            <video
+              ref={heroVideoRef}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
+              aria-hidden="true"
+              onPlaying={() => setVideoPlaying(true)}
+              onPause={() => setVideoPlaying(false)}
+            >
+              <source src="/videos/hero-video.mp4" type="video/mp4" />
+            </video>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/68 to-[#080808]/45" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/60 to-transparent" />
           <div className="absolute inset-0 blueprint-grid opacity-35" />
