@@ -10,9 +10,9 @@ import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { SERVICES } from "@/lib/mujiza-data";
 
 export const metadata: Metadata = {
-  title: "Engineering Services",
+  title: "Civil & Mechanical Engineering Services in UAE",
   description:
-    "Explore Mu'jiza's Civil & Structural, Architectural, 3D BIM & MEP, Mechanical & Fabrication, and Quantity Estimation / BOQ engineering services across UAE & India.",
+    "Explore Mu'jiza's Civil & Structural, Architectural, 3D BIM & MEP, Mechanical & Fabrication, and Quantity Estimation / BOQ engineering services in Dubai, UAE backed by India delivery.",
   alternates: { canonical: "/services" },
 };
 

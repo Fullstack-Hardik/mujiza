@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
+  ExternalLink,
   Factory,
   Globe2,
   Loader2,
@@ -44,13 +45,60 @@ export function ContactView() {
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [successData, setSuccessData] = useState<{ referenceId: string; message: string } | null>(
-    null
-  );
+  const [whatsappPending, setWhatsappPending] = useState<{
+    whatsappUrl: string;
+    referenceId: string;
+  } | null>(null);
+
+  const buildWhatsappUrl = () => {
+    const combinedRequirements = [requirements.trim(), message.trim()]
+      .filter(Boolean)
+      .join(" — ");
+
+    const text = [
+      "Hello Mujiza Team,",
+      "",
+      "I would like to enquire about your services.",
+      "",
+      `Name: ${fullName.trim()}`,
+      `Company: ${companyName.trim() || "Not specified"}`,
+      `Email: ${email.trim()}`,
+      `Phone: ${countryCode} ${phone.trim()}`,
+      `Required Service: ${service}`,
+      `Project Location: ${projectLocation.trim() || "Not specified"}`,
+      `Project Requirements: ${combinedRequirements}`,
+      "",
+      "Please contact me regarding further details.",
+    ].join("\n");
+
+    return `${MUJIZA_BRAND.contact.whatsappUrl}?text=${encodeURIComponent(text)}`;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+
+    if (fullName.trim().length < 2) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
+    if (phone.replace(/\D/g, "").length < 7) {
+      setErrorMsg("Please enter a valid phone number.");
+      return;
+    }
+    if (message.trim().length < 10) {
+      setErrorMsg("Please outline your project requirements (at least 10 characters).");
+      return;
+    }
+    if (!consent) {
+      setErrorMsg("Please accept the privacy & confidentiality terms to proceed to WhatsApp.");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -75,7 +123,6 @@ export function ContactView() {
       const data = (await res.json()) as {
         ok?: boolean;
         referenceId?: string;
-        message?: string;
         error?: string;
       };
 
@@ -84,17 +131,12 @@ export function ContactView() {
         return;
       }
 
-      setSuccessData({
-        referenceId: data.referenceId || "MJZ-CONFIRMED",
-        message: data.message || "Your engineering enquiry has been submitted.",
+      const whatsappUrl = buildWhatsappUrl();
+      setWhatsappPending({
+        whatsappUrl,
+        referenceId: data.referenceId || "MJZ-WHATSAPP",
       });
-      setFullName("");
-      setCompanyName("");
-      setEmail("");
-      setPhone("");
-      setRequirements("");
-      setMessage("");
-      setConsent(false);
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     } catch {
       setErrorMsg("Network error. Please email info@mujizadesigns.ae or call +971 56 454 9460.");
     } finally {
@@ -235,25 +277,47 @@ export function ContactView() {
             >
               Project &amp; Engineering Enquiry Form
             </h2>
+            <p className="mt-2 text-xs text-[var(--muted)]">
+              After validation, you will be redirected to WhatsApp ({MUJIZA_BRAND.contact.phoneDisplay}) with your formatted enquiry ready to send.
+            </p>
           </div>
 
-          {successData ? (
-            <div className="p-8 border border-[var(--accent)]/50 bg-[var(--surface)] space-y-4">
+          {whatsappPending ? (
+            <div className="p-8 border border-[var(--accent)]/50 bg-[var(--surface)] space-y-5">
               <div className="flex items-center gap-3 text-[var(--accent)]">
                 <CheckCircle2 className="w-6 h-6" />
-                <span className="text-sm font-mono uppercase tracking-wider">
-                  Reference: {successData.referenceId}
+                <span className="text-xs font-mono uppercase tracking-wider">
+                  Ready for WhatsApp • Ref {whatsappPending.referenceId}
                 </span>
               </div>
-              <h3 className="text-xl font-medium text-[var(--foreground)]">Enquiry Submitted</h3>
-              <p className="text-sm text-[var(--muted)]/85 leading-relaxed">{successData.message}</p>
-              <button
-                type="button"
-                onClick={() => setSuccessData(null)}
-                className="px-5 py-2.5 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.16em]"
-              >
-                Submit Another Enquiry
-              </button>
+              <h3 className="text-xl font-medium text-[var(--foreground)]">
+                Redirecting to WhatsApp to Complete Your Enquiry
+              </h3>
+              <p className="text-sm text-[var(--muted)] leading-relaxed">
+                Your enquiry message has been formatted for{" "}
+                <strong className="text-[var(--foreground)]">
+                  {MUJIZA_BRAND.contact.phoneDisplay}
+                </strong>
+                . Please review and tap <strong>Send</strong> inside WhatsApp to deliver your message to our team.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={whatsappPending.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[var(--accent-hover)] transition-colors"
+                >
+                  <span>Open WhatsApp Enquiry</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setWhatsappPending(null)}
+                  className="px-5 py-3 border border-[var(--border)]/30 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors"
+                >
+                  Edit Enquiry
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -283,7 +347,7 @@ export function ContactView() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g., Ahmed Al Mansoori"
-                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/25 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -296,7 +360,7 @@ export function ContactView() {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Organization / Consultancy"
-                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/25 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
@@ -313,7 +377,7 @@ export function ContactView() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.ae"
-                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/25 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -325,7 +389,7 @@ export function ContactView() {
                       aria-label="Country Code"
                       value={countryCode}
                       onChange={(e) => setCountryCode(e.target.value)}
-                      className="px-2.5 py-3 bg-[var(--card)] border border-r-0 border-[var(--border)]/20 text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                      className="px-2.5 py-3 bg-[var(--card)] border border-r-0 border-[var(--border)]/25 text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                     >
                       {COUNTRY_CODES.map((c) => (
                         <option key={c.code} value={c.code}>
@@ -340,7 +404,7 @@ export function ContactView() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="56 454 9460"
-                      className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                      className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/25 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                     />
                   </div>
                 </div>
@@ -355,7 +419,7 @@ export function ContactView() {
                     id="service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/25 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   >
                     {SERVICES.map((s) => (
                       <option key={s.slug} value={s.shortTitle}>
@@ -376,7 +440,7 @@ export function ContactView() {
                     value={projectLocation}
                     onChange={(e) => setProjectLocation(e.target.value)}
                     placeholder="e.g., Dubai, Abu Dhabi, India"
-                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/25 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
@@ -391,7 +455,7 @@ export function ContactView() {
                   value={requirements}
                   onChange={(e) => setRequirements(e.target.value)}
                   placeholder="e.g., 3D BIM LOD 350, Shop Drawings, BOQ, DFM/CNC Package"
-                  className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/25 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -406,19 +470,19 @@ export function ContactView() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Outline your scope, timeline, and engineering requirements..."
-                  className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/20 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)]/25 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
-              <label className="flex items-start gap-3 text-xs text-[var(--muted)]/85 cursor-pointer">
+              <label className="flex items-start gap-3 text-xs text-[var(--muted)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 accent-[var(--accent)]"
+                  className="mt-0.5 accent-[#C9A66B]"
                 />
                 <span>
-                  I agree to Mu&apos;jiza Engineering Designs processing this enquiry in accordance with the{" "}
+                  I agree to Mu&apos;jiza Engineering Designs processing this enquiry and redirecting me to WhatsApp ({MUJIZA_BRAND.contact.phoneDisplay}) in accordance with the{" "}
                   <Link href="/policies" className="text-[var(--accent)] underline">
                     Privacy &amp; Confidentiality Policy
                   </Link>
@@ -427,7 +491,7 @@ export function ContactView() {
               </label>
 
               {errorMsg && (
-                <div className="p-3.5 border border-red-500/50 bg-red-950/30 text-xs text-red-200">
+                <div className="p-3.5 border border-red-500/50 bg-red-950/30 text-xs text-red-500 dark:text-red-200">
                   {errorMsg}
                 </div>
               )}
@@ -440,11 +504,11 @@ export function ContactView() {
                 {submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Submitting Enquiry...</span>
+                    <span>Preparing WhatsApp...</span>
                   </>
                 ) : (
                   <>
-                    <span>Submit Technical Enquiry</span>
+                    <span>Continue to WhatsApp</span>
                     <Send className="w-4 h-4" />
                   </>
                 )}

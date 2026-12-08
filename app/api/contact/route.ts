@@ -109,61 +109,51 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const referenceId = `MJZ-${Date.now().toString(36).toUpperCase()}`;
     const resendApiKey = process.env.RESEND_API_KEY;
     const enquiryRecipient = process.env.CONTACT_RECIPIENT_EMAIL;
     const enquirySender = process.env.CONTACT_FROM_EMAIL;
-    if (!resendApiKey || !enquiryRecipient || !enquirySender) {
-      return NextResponse.json(
-        {
-          error:
-            "Online enquiry delivery is not configured yet. Please email info@mujizadesigns.ae, call +971 56 454 9460, or use WhatsApp.",
+
+    let emailDelivered = false;
+    if (resendApiKey && enquiryRecipient && enquirySender) {
+      const emailResponse = await fetch(RESEND_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
         },
-        { status: 503 }
-      );
-    }
-
-    const referenceId = `MJZ-${Date.now().toString(36).toUpperCase()}`;
-    const emailResponse = await fetch(RESEND_ENDPOINT, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: enquirySender,
-        to: [enquiryRecipient],
-        reply_to: email,
-        subject: `[${referenceId}] ${service} enquiry from ${fullName}`,
-        text: buildEnquiryText({
-          "Reference ID": referenceId,
-          Name: fullName,
-          Company: companyName,
-          Email: email,
-          Phone: `${countryCode} ${phone}`,
-          Service: service,
-          "Project location": projectLocation,
-          "Deliverables / stage": requirements,
-          "Project brief": message,
+        body: JSON.stringify({
+          from: enquirySender,
+          to: [enquiryRecipient],
+          reply_to: email,
+          subject: `[${referenceId}] ${service} enquiry from ${fullName}`,
+          text: buildEnquiryText({
+            "Reference ID": referenceId,
+            Name: fullName,
+            Company: companyName,
+            Email: email,
+            Phone: `${countryCode} ${phone}`,
+            Service: service,
+            "Project location": projectLocation,
+            "Deliverables / stage": requirements,
+            "Project brief": message,
+          }),
         }),
-      }),
-    });
-
-    if (!emailResponse.ok) {
-      console.error("[MUJIZA_CONTACT_DELIVERY_FAILED]", {
-        referenceId,
-        status: emailResponse.status,
       });
-      return NextResponse.json(
-        { error: "We could not deliver your enquiry. Please email info@mujizadesigns.ae directly." },
-        { status: 502 }
-      );
+      emailDelivered = emailResponse.ok;
+      if (!emailResponse.ok) {
+        console.warn("[MUJIZA_CONTACT_EMAIL_SKIPPED]", {
+          referenceId,
+          status: emailResponse.status,
+        });
+      }
     }
 
     return NextResponse.json({
       ok: true,
       referenceId,
-      message:
-        "Thank you. Your engineering enquiry has been delivered to our team. We will respond via email or phone.",
+      emailDelivered,
+      message: "Enquiry validated. Ready to send via WhatsApp.",
     });
   } catch {
     return NextResponse.json(

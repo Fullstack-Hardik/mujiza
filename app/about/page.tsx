@@ -8,9 +8,9 @@ import AnimatedContent from "@/components/react-bits/AnimatedContent";
 import { MUJIZA_BRAND, UAE_INDIA_MODEL, WHY_CHOOSE_MUJIZA } from "@/lib/mujiza-data";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Mu'jiza Engineering | UAE Front-End & India Back-End",
   description:
-    "About Mu'jiza Engineering Designs: Dubai-based client-facing engineering coordination backed by India design, detailing, and manufacturing excellence.",
+    "About Mu'jiza Engineering Designs: Dubai-based client-facing civil and mechanical engineering coordination backed by India 3D CAD, BIM, and manufacturing excellence.",
   alternates: { canonical: "/about" },
 };
 

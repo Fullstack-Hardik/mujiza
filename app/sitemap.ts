@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SERVICES } from "@/lib/mujiza-data";
+import { BLOG_ARTICLES, SERVICES } from "@/lib/mujiza-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://mujizadesigns.ae";
@@ -27,6 +27,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/services/${svc.slug}`,
       changeFrequency: "monthly",
       priority: 0.75,
+    });
+  }
+
+  for (const post of BLOG_ARTICLES) {
+    entries.push({
+      url: `${baseUrl}/blogs/${post.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.7,
     });
   }
 

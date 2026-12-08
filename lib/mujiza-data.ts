@@ -53,9 +53,14 @@ export interface BlogArticle {
   slug: string;
   category: string;
   readTime: string;
+  publishedAt: string;
+  author: string;
   title: string;
+  seoDescription: string;
   excerpt: string;
   keyPoints: string[];
+  sections: { heading: string; body: string }[];
+  relatedServiceSlugs: string[];
   image: string;
   imageAlt: string;
 }
@@ -515,7 +520,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "uae-india-dual-hub-engineering-model",
     category: "Operating Model",
     readTime: "4 min read",
+    publishedAt: "2026-11-12",
+    author: "Mu'jiza Engineering Editorial Team",
     title: "How a UAE Front-End & India Engineering Back-End Accelerates Project Delivery",
+    seoDescription:
+      "Learn how combining UAE on-site client coordination and authority approvals with an India 3D CAD, BIM, and BOM engineering back-end improves delivery speed and cost control.",
     excerpt:
       "Combining on-site UAE client coordination and authority approvals with dedicated India 3D modeling, shop drawings, and BOM production.",
     keyPoints: [
@@ -523,15 +532,34 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Dedicated India back-end handles 3D CAD/BIM, DFM/DFA, and revision-controlled documentation.",
       "Seamless handoff between design calculations and manufacturing execution.",
     ],
+    sections: [
+      {
+        heading: "Why Distributed Civil & Mechanical Delivery Fits UAE Developments",
+        body: "Construction and industrial schedules in Dubai and across the UAE demand immediate on-site responsiveness alongside deep drafting, 3D BIM, and calculation capacity. When requirements are captured locally in the UAE and executed by a dedicated engineering production team in India, project owners gain continuous engineering momentum without sacrificing consultant coordination.",
+      },
+      {
+        heading: "Clear Responsibility Split Across Both Hubs",
+        body: "Mu'jiza's UAE front-end manages client meetings, site measurements, consultant coordination, authority approvals, project management, and installation or site support. In parallel, our India engineering back-end executes 3D modelling, 2D production and shop drawings, Bills of Materials (BOM), design calculations, DFM/DFA validation, CNC/CAM programming, and revision-controlled documentation.",
+      },
+      {
+        heading: "Measurable Impact on Cost, Schedule, and Quality Control",
+        body: "By pairing UAE client-facing agility with India-based engineering and manufacturing efficiency, contractors and consultancies achieve fewer design errors, clearer 3D visualization prior to mobilization, and predictable construction planning backed by Design Brief Reports (DBR) and detailed BOQs.",
+      },
+    ],
+    relatedServiceSlugs: ["civil-infrastructure-structural", "quantity-surveying-project-assurance"],
     image:
       "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Dubai skyline representing UAE project operations",
+    imageAlt: "Dubai skyline representing UAE front-end civil and mechanical engineering operations",
   },
   {
     slug: "reducing-site-rework-with-3d-bim-clash-detection",
     category: "BIM & MEP",
     readTime: "5 min read",
+    publishedAt: "2026-11-24",
+    author: "Mu'jiza Engineering Editorial Team",
     title: "Reducing Site Rework Through Early MEP Incorporation & 3D BIM Clash Detection",
+    seoDescription:
+      "Discover how integrating HVAC, EHT/HT/LT power distribution, and public health engineering into 3D BIM models reduces site clashes on UAE commercial and industrial projects.",
     excerpt:
       "Why integrating HVAC, EHT/HT/LT power, and public health systems during architectural and structural planning prevents costly site delays.",
     keyPoints: [
@@ -539,15 +567,34 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Generate coordinated shop drawings and accurate BOQ take-offs directly from verified models.",
       "Maintain strict revision control across multi-consultant teams.",
     ],
+    sections: [
+      {
+        heading: "Integrating MEP Into Architectural & Structural Planning Early",
+        body: "Many costly site variations begin when HVAC ductwork, chilled-water risers, EHT/HT/LT electrical rooms, and public health piping are coordinated too late. Incorporating MEP service corridors during architectural spatial planning and structural slab design prevents structural coring conflicts and ceiling height compromises.",
+      },
+      {
+        heading: "Virtual Design Construction (VDC) & Multi-Discipline Clash Detection",
+        body: "Using 3D and 4D BIM workflows, structural frames, architectural partitions, and mechanical/electrical routes are federated and checked for hard and soft clearances before shop drawings are issued. This ensures consultants, main contractors, and MEP subcontractors work from a single coordinated baseline.",
+      },
+      {
+        heading: "From Coordinated Models to Shop Drawings, As-Builts & BOQs",
+        body: "Once clashes are resolved in the Review & Modification phase, the verified model directly drives shop drawings, as-built documentation, and quantity estimation / BOQ schedules—eliminating manual take-off discrepancies and keeping site execution predictable.",
+      },
+    ],
+    relatedServiceSlugs: ["bim-mep-coordination", "architecture-master-planning"],
     image:
       "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "MEP systems coordination and plant infrastructure",
+    imageAlt: "Industrial MEP piping, HVAC ductwork, and 3D BIM coordination infrastructure",
   },
   {
     slug: "dfm-dfa-sheet-metal-manufacturing-documentation",
     category: "Mechanical & Manufacturing",
     readTime: "4 min read",
+    publishedAt: "2026-12-01",
+    author: "Mu'jiza Engineering Editorial Team",
     title: "Bridging Design and Shop Floor: DFM/DFA, CNC/CAM & Production BOM Discipline",
+    seoDescription:
+      "How FEA structural validation, DFM/DFA mechanical engineering, CNC/CAM programming, and India sheet metal production support streamline manufacturing delivery.",
     excerpt:
       "How rigorous mechanical drafting, FEA validation, and manufacturing-focused documentation streamline sheet metal and product fabrication.",
     keyPoints: [
@@ -555,9 +602,24 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Complete 2D production drawings, BOMs, and CNC/CAM files ensure first-pass shop-floor accuracy.",
       "Supported by Mu'jiza's India sourcing and manufacturing ecosystem.",
     ],
+    sections: [
+      {
+        heading: "Why Manufacturing-Focused Engineering Prevents Shop-Floor Bottlenecks",
+        body: "A 3D CAD concept only becomes manufacturable when bend allowances, welding clearances, fastener access, and material stock dimensions are engineered upfront. Design for Manufacturability (DFM) and Design for Assembly (DFA) remove ambiguity before sheet metal cutting or machining begins.",
+      },
+      {
+        heading: "FEA Validation, Tolerance Stack-Up & BOM Control",
+        body: "Mechanical assemblies, piping supports, and custom machine components undergo Finite Element Analysis (FEA) and engineering calculations to verify structural integrity under operational loads. Every approved revision is paired with an itemized Bill of Materials (BOM) and technical datasheets.",
+      },
+      {
+        heading: "Connected India Sourcing, Fabrication & UAE Site Installation Support",
+        body: "Because Mu'jiza sources and manufactures precision products in India while supporting client installations in the UAE, our CNC/CAM programming and 2D fabrication packages stay tightly aligned with real shop-floor tooling and on-site commissioning schedules.",
+      },
+    ],
+    relatedServiceSlugs: ["mechanical-piping-fabrication", "quantity-surveying-project-assurance"],
     image:
       "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Precision CNC and sheet metal manufacturing",
+    imageAlt: "Precision CNC machining and sheet metal manufacturing documentation",
   },
 ];
 

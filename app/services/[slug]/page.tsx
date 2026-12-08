@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, Factory, MapPin } from "lucide-r
 import { SiteNavbar } from "@/components/site-navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { PageHero } from "@/components/page-hero";
-import { SERVICES } from "@/lib/mujiza-data";
+import { MUJIZA_BRAND, SERVICES } from "@/lib/mujiza-data";
 
 export function generateStaticParams() {
   return SERVICES.map((svc) => ({ slug: svc.slug }));
@@ -22,9 +22,14 @@ export async function generateMetadata({
   if (!service) return { title: "Service Not Found" };
 
   return {
-    title: service.title,
+    title: `${service.title} | UAE & India`,
     description: service.summary,
     alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: service.title,
+      description: service.summary,
+      images: [{ url: service.image, alt: service.imageAlt }],
+    },
   };
 }
 
@@ -37,10 +42,46 @@ export default async function ServiceDetailPage({
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) notFound();
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    serviceType: service.discipline,
+    description: service.description,
+    provider: {
+      "@type": "Organization",
+      name: MUJIZA_BRAND.name,
+      url: MUJIZA_BRAND.contact.website,
+    },
+    areaServed: ["United Arab Emirates", "Dubai", "India"],
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://mujizadesigns.ae/" },
+      { "@type": "ListItem", position: 2, name: "Services", item: "https://mujizadesigns.ae/services" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: service.shortTitle,
+        item: `https://mujizadesigns.ae/services/${service.slug}`,
+      },
+    ],
+  };
+
   return (
     <>
       <SiteNavbar transparentOnTop={false} />
       <main className="bg-[var(--background)] text-[var(--foreground)]">
+        {[serviceSchema, breadcrumbSchema].map((schema, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          />
+        ))}
         <PageHero
           eyebrow={`${service.code} • ${service.discipline}`}
           title={service.title}
