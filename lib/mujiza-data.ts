@@ -71,6 +71,8 @@ export interface FaqItem {
   answer: string;
 }
 
+export const SITE_URL = "https://mujizaengineeringdesigns.ae";
+
 export const MUJIZA_BRAND = {
   name: "Mu'jiza Engineering Designs",
   shortName: "MUJIZA",
@@ -88,7 +90,7 @@ export const MUJIZA_BRAND = {
     whatsappUrl: "https://wa.me/971564549460",
     primaryEmail: "info@mujizadesigns.ae",
     secondaryEmail: "mujizadesigns@gmail.com",
-    website: "https://mujizadesigns.ae/",
+    website: `${SITE_URL}/`,
     instagramHandle: "@Designs.mujiza",
     instagramUrl: "https://instagram.com/Designs.mujiza",
     linkedinHandle: "/company/mujiza-designs",
@@ -621,6 +623,76 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Precision CNC machining and sheet metal manufacturing documentation",
   },
+  {
+    slug: "dubai-authority-approvals-engineering-submission-guide",
+    category: "UAE Approvals & Codes",
+    readTime: "5 min read",
+    publishedAt: "2026-12-10",
+    author: "Mu'jiza Engineering Editorial Team",
+    title: "Preparing Engineering Drawings for Dubai Approvals: DM, Trakhees, DDA & DEWA Checklist",
+    seoDescription:
+      "Practical checklist for structuring civil, architectural, structural, and MEP engineering packages for Dubai Municipality, Trakhees, DDA, and DEWA submission reviews.",
+    excerpt:
+      "Why clean drawing discipline, coordinated MEP corridors, and complete calculation books reduce resubmission cycles across Dubai authorities.",
+    keyPoints: [
+      "Identify the governing authority early (Dubai Municipality, Trakhees, DDA, or JAFZA/free zone).",
+      "Cross-check structural slab penetrations, HVAC loads, and EHT/HT/LT power schematics before lodging.",
+      "Maintain a clear revision log and Design Brief Report (DBR) to answer authority comments faster.",
+    ],
+    sections: [
+      {
+        heading: "Matching the Drawing Package to the Right Dubai Authority",
+        body: "Projects in Dubai fall under different regulatory bodies depending on plot jurisdiction—such as Dubai Municipality (DM) for mainland developments, Trakhees for specific free zones, and Dubai Development Authority (DDA) for designated clusters, alongside DEWA for power and water connections. Confirming the exact submission matrix during the Concept Development stage prevents costly redrafting later.",
+      },
+      {
+        heading: "Common Causes of Resubmission Delays",
+        body: "Most approval comments stem from mismatches between disciplines rather than major design flaws: missing structural load notes, uncoordinated MEP risers conflicting with beams, incomplete public health drainage gradients, or discrepancies between architectural areas and BOQ schedules. Running a 3D BIM clash check and internal QA/QC review prior to submission clears these issues before the file leaves your desk.",
+      },
+      {
+        heading: "How Dual-Hub Coordination Keeps Submissions Moving",
+        body: "Our UAE front-end team attends authority and consultant reviews directly in Dubai, capturing comments accurately and clarifying local code expectations. Our India engineering back-end then turns around updated CAD/BIM sheets, calculation revisions, and response matrices quickly—shortening the time between comment receipt and resubmission.",
+      },
+    ],
+    relatedServiceSlugs: ["civil-infrastructure-structural", "bim-mep-coordination"],
+    image:
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Dubai skyline illustrating commercial and residential engineering approvals",
+  },
+  {
+    slug: "boq-estimation-cost-control-dubai-construction",
+    category: "BOQ & Cost Control",
+    readTime: "4 min read",
+    publishedAt: "2026-12-18",
+    author: "Mu'jiza Engineering Editorial Team",
+    title: "BOQ Estimation & Value Engineering for Dubai Villas, Towers & Industrial Projects",
+    seoDescription:
+      "How accurate quantity surveying, model-based BOQ take-offs, and value engineering protect budgets on Dubai residential, commercial, and industrial tenders.",
+    excerpt:
+      "Practical ways to tighten preliminary and detailed Bills of Quantities (BOQ) before tender so contractors and developers avoid mid-project variations.",
+    keyPoints: [
+      "Separate preliminary budgetary estimates from tender-ready detailed BOQs with supporting take-offs.",
+      "Tie quantity schedules directly to coordinated 3D BIM models to eliminate double counting.",
+      "Use value engineering during Detailed Design to trim material waste without weakening performance.",
+    ],
+    sections: [
+      {
+        heading: "Why Tender Variations Start With Weak Take-Offs",
+        body: "When tender drawings are rushed or uncoordinated, quantity surveyors are forced to rely on allowances and provisional sums. On competitive Dubai tenders, those gaps quickly turn into variation claims once reinforcement, ductwork, or piping hits the site. Clear supporting measurement sheets protect both the client and the contractor.",
+      },
+      {
+        heading: "Pairing Model-Based Quantities With Local Specifications",
+        body: "By extracting concrete volumes, steel tonnages, duct areas, and piping lengths directly from verified 3D models—and cross-checking them against technical specifications and datasheets—project teams get an auditable baseline for procurement, rate comparison, and interim payment certification.",
+      },
+      {
+        heading: "Targeted Value Engineering Without Cutting Quality",
+        body: "Effective value engineering looks at constructability: standardizing steel sections, optimizing sheet metal fabrication bends for India-based production, simplifying congested MEP routing, and reducing non-standard site joints. These adjustments lower total installed cost while keeping structural safety and maintenance access intact.",
+      },
+    ],
+    relatedServiceSlugs: ["quantity-surveying-project-assurance", "mechanical-piping-fabrication"],
+    image:
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Engineering blueprints and BOQ estimation review for Dubai construction projects",
+  },
 ];
 
 export const FAQS: FaqItem[] = [
@@ -653,6 +725,18 @@ export const FAQS: FaqItem[] = [
     question: "Can engineering consultancies and contractors outsource CAD/BIM or BOQ packages to Mu'jiza?",
     answer:
       "Yes. We serve residential, commercial, industrial, manufacturing, product development, and engineering consultancy clients—providing dedicated engineering outsourcing, CAD drafting, 3D BIM modeling, shop drawings, and quantity surveying.",
+  },
+  {
+    category: "UAE Coverage",
+    question: "Which areas in Dubai and the UAE do you serve?",
+    answer:
+      "Our UAE front-end team supports clients across Dubai—including Business Bay, Downtown Dubai, JLT, Dubai Silicon Oasis, and JAFZA—as well as projects in Abu Dhabi, Sharjah, and the wider UAE, backed by our engineering and manufacturing hub in India.",
+  },
+  {
+    category: "Approvals",
+    question: "Do you prepare drawing packages for Dubai authority approvals?",
+    answer:
+      "Yes. Our front-end team coordinates local submission requirements and consultant reviews aligned with Dubai Municipality (DM), Trakhees, DDA, and DEWA workflows, while our back-end engineering team produces coordinated drawings, calculations, and revision response packages.",
   },
   {
     category: "Contact",

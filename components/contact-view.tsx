@@ -240,7 +240,7 @@ export function ContactView() {
           <div className="flex items-center justify-between pt-2 text-xs font-mono text-[var(--muted)]/75">
             <span className="inline-flex items-center gap-1.5">
               <Globe2 className="w-3.5 h-3.5 text-[var(--accent)]" />
-              mujizadesigns.ae
+              mujizaengineeringdesigns.ae
             </span>
             <div className="flex gap-4">
               <a

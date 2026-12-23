@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
-import { MUJIZA_BRAND } from "@/lib/mujiza-data";
+import { MUJIZA_BRAND, SITE_URL } from "@/lib/mujiza-data";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const spaceGrotesk = Space_Grotesk({
@@ -28,13 +28,33 @@ const spaceMono = Space_Mono({
 const isPreview = process.env.VERCEL_ENV === "preview";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mujizadesigns.ae"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "MUJIZA — Civil & Mechanical Engineering Services | Dubai, UAE",
+    default: "MUJIZA — Civil & Mechanical Engineering Designs | Dubai, UAE",
     template: "%s | MUJIZA Engineering Designs",
   },
   description:
-    "Mu'jiza Engineering Designs provides civil, structural, 3D BIM/MEP, and mechanical & manufacturing engineering services in Dubai, UAE backed by India engineering delivery.",
+    "Mu'jiza Engineering Designs provides civil, structural, architectural, 3D BIM/MEP, and mechanical & manufacturing engineering services in Dubai, UAE backed by India engineering delivery.",
+  keywords: [
+    "engineering design consultants Dubai",
+    "civil engineering consultants Dubai",
+    "structural engineering Dubai UAE",
+    "MEP engineering consultants Dubai",
+    "3D BIM clash detection UAE",
+    "mechanical engineering design Dubai",
+    "BOQ estimation quantity surveying Dubai",
+    "Dubai Municipality approval drawings",
+    "sheet metal production support India UAE",
+    "DFM DFA CNC CAM engineering",
+    "CAD drafting outsourcing UAE",
+    "Mu'jiza Engineering Designs",
+  ],
+  other: {
+    "geo.region": "AE-DU",
+    "geo.placename": "Dubai, United Arab Emirates",
+    "geo.position": "25.2048;55.2708",
+    ICBM: "25.2048, 55.2708",
+  },
   icons: {
     icon: [{ url: "/images/mujiza-logo.jpg", type: "image/jpeg" }],
     shortcut: "/images/mujiza-logo.jpg",
@@ -44,6 +64,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_AE",
     siteName: MUJIZA_BRAND.name,
+    url: SITE_URL,
     title: "MUJIZA — Civil & Mechanical Engineering Designs | UAE & India",
     description:
       "The Art of Building Wonders — Consult, Plan, Design, Execute. UAE Front-End client coordination paired with India Engineering & Manufacturing Excellence.",
@@ -73,17 +94,52 @@ const organizationSchema = {
   name: MUJIZA_BRAND.name,
   alternateName: MUJIZA_BRAND.arabicName,
   url: MUJIZA_BRAND.contact.website,
-  logo: "https://mujizadesigns.ae/images/mujiza-logo.jpg",
-  image: "https://mujizadesigns.ae/images/mujiza-logo.jpg",
+  logo: `${SITE_URL}/images/mujiza-logo.jpg`,
+  image: `${SITE_URL}/images/mujiza-logo.jpg`,
   email: MUJIZA_BRAND.contact.primaryEmail,
   telephone: MUJIZA_BRAND.contact.phoneRaw,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dubai",
+    addressRegion: "Dubai",
+    addressCountry: "AE",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 25.2048,
+    longitude: 55.2708,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: MUJIZA_BRAND.contact.phoneRaw,
+    email: MUJIZA_BRAND.contact.primaryEmail,
+    contactType: "customer service",
+    areaServed: ["AE", "IN"],
+    availableLanguage: ["English"],
+  },
   areaServed: [
+    { "@type": "City", name: "Dubai" },
+    { "@type": "City", name: "Abu Dhabi" },
+    { "@type": "City", name: "Sharjah" },
     { "@type": "Country", name: "United Arab Emirates" },
     { "@type": "Country", name: "India" },
   ],
+  knowsAbout: [
+    "Civil Engineering",
+    "Structural Engineering",
+    "Architectural Planning",
+    "3D BIM Modeling",
+    "MEP Engineering",
+    "Clash Detection",
+    "Mechanical Engineering",
+    "Sheet Metal Manufacturing Support",
+    "DFM/DFA",
+    "CNC/CAM Programming",
+    "Quantity Surveying and BOQ Estimation",
+  ],
   sameAs: [MUJIZA_BRAND.contact.instagramUrl, MUJIZA_BRAND.contact.linkedinUrl],
   description:
-    "Civil, structural, BIM/MEP, and mechanical engineering design consultancy with UAE front-end project delivery and India engineering & manufacturing back-end.",
+    "Civil, structural, BIM/MEP, and mechanical engineering design consultancy with UAE front-end project delivery in Dubai and India engineering & manufacturing back-end.",
 };
 
 const websiteSchema = {

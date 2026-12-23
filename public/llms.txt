@@ -1,0 +1,29 @@
+# Mu'jiza Engineering Designs (MUJIZA)
+
+> Civil, structural, architectural, 3D BIM/MEP, mechanical, piping, and manufacturing engineering consultancy with a UAE front-end (Dubai) and India engineering & manufacturing back-end.
+
+## Core Information
+- Website: https://mujizaengineeringdesigns.ae
+- Arabic Name: معجزة التصاميم الهندسية
+- Operating Model: UAE Front-End (Client meetings, site measurements, consultant coordination, authority approval support, site oversight) + India Back-End (3D CAD/BIM, 2D production & shop drawings, BOMs, design calculations, DFM/DFA, CNC/CAM programming)
+- Phone / WhatsApp: +971 56 454 9460
+- Email: info@mujizadesigns.ae
+
+## Key Services
+- Civil, Infrastructure & Structural Engineering: https://mujizaengineeringdesigns.ae/services/civil-infrastructure-structural
+- Architectural & Master Planning: https://mujizaengineeringdesigns.ae/services/architecture-master-planning
+- 3D BIM, Clash Detection & MEP Engineering: https://mujizaengineeringdesigns.ae/services/bim-mep-coordination
+- Mechanical, Piping & Fabrication Engineering: https://mujizaengineeringdesigns.ae/services/mechanical-piping-fabrication
+- Quantity Estimation, BOQ & Project Assurance: https://mujizaengineeringdesigns.ae/services/quantity-surveying-project-assurance
+
+## Key Pages
+- Services: https://mujizaengineeringdesigns.ae/services
+- Work & Sectors: https://mujizaengineeringdesigns.ae/work
+- Vision: https://mujizaengineeringdesigns.ae/vision
+- About: https://mujizaengineeringdesigns.ae/about
+- Insights / Blog: https://mujizaengineeringdesigns.ae/blogs
+- FAQs: https://mujizaengineeringdesigns.ae/faqs
+- Contact: https://mujizaengineeringdesigns.ae/contact
+
+## Service Areas
+Dubai (Business Bay, Downtown Dubai, JLT, Dubai Silicon Oasis, JAFZA), Abu Dhabi, Sharjah, United Arab Emirates, and India.

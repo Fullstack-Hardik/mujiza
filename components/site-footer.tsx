@@ -211,7 +211,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="hover:text-[var(--foreground)]"
                 >
-                  mujizadesigns.ae
+                  mujizaengineeringdesigns.ae
                 </a>
               </li>
             </ul>

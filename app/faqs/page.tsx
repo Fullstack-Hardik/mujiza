@@ -5,7 +5,7 @@ import { SiteNavbar } from "@/components/site-navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { PageHero } from "@/components/page-hero";
 import { FaqsView } from "@/components/faqs-view";
-import { FAQS } from "@/lib/mujiza-data";
+import { FAQS, SITE_URL } from "@/lib/mujiza-data";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | UAE & India Engineering",
@@ -31,8 +31,8 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://mujizadesigns.ae/" },
-    { "@type": "ListItem", position: 2, name: "FAQs", item: "https://mujizadesigns.ae/faqs" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "FAQs", item: `${SITE_URL}/faqs` },
   ],
 };
 

@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, Factory, MapPin } from "lucide-r
 import { SiteNavbar } from "@/components/site-navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { PageHero } from "@/components/page-hero";
-import { MUJIZA_BRAND, SERVICES } from "@/lib/mujiza-data";
+import { MUJIZA_BRAND, SERVICES, SITE_URL } from "@/lib/mujiza-data";
 
 export function generateStaticParams() {
   return SERVICES.map((svc) => ({ slug: svc.slug }));
@@ -60,13 +60,13 @@ export default async function ServiceDetailPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://mujizadesigns.ae/" },
-      { "@type": "ListItem", position: 2, name: "Services", item: "https://mujizadesigns.ae/services" },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
       {
         "@type": "ListItem",
         position: 3,
         name: service.shortTitle,
-        item: `https://mujizadesigns.ae/services/${service.slug}`,
+        item: `${SITE_URL}/services/${service.slug}`,
       },
     ],
   };

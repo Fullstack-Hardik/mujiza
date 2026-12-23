@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowUpRight, Calendar, CheckCircle2, Clock } from "lucide-r
 import { SiteNavbar } from "@/components/site-navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { PageHero } from "@/components/page-hero";
-import { BLOG_ARTICLES, MUJIZA_BRAND, SERVICES } from "@/lib/mujiza-data";
+import { BLOG_ARTICLES, MUJIZA_BRAND, SERVICES, SITE_URL } from "@/lib/mujiza-data";
 
 export function generateStaticParams() {
   return BLOG_ARTICLES.map((post) => ({ slug: post.slug }));
@@ -62,24 +62,24 @@ export default async function BlogDetailPage({
       name: MUJIZA_BRAND.name,
       logo: {
         "@type": "ImageObject",
-        url: "https://mujizadesigns.ae/images/mujiza-logo.jpg",
+        url: `${SITE_URL}/images/mujiza-logo.jpg`,
       },
     },
     image: post.image,
-    mainEntityOfPage: `https://mujizadesigns.ae/blogs/${post.slug}`,
+    mainEntityOfPage: `${SITE_URL}/blogs/${post.slug}`,
   };
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://mujizadesigns.ae/" },
-      { "@type": "ListItem", position: 2, name: "Insights", item: "https://mujizadesigns.ae/blogs" },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Insights", item: `${SITE_URL}/blogs` },
       {
         "@type": "ListItem",
         position: 3,
         name: post.title,
-        item: `https://mujizadesigns.ae/blogs/${post.slug}`,
+        item: `${SITE_URL}/blogs/${post.slug}`,
       },
     ],
   };
