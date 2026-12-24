@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { MUJIZA_BRAND, SITE_URL } from "@/lib/mujiza-data";
@@ -184,6 +185,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           />
         ))}
         <ThemeProvider>{children}</ThemeProvider>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5R8VWHRS"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
       </body>
     </html>
   );
