@@ -99,7 +99,7 @@ export function HomeSections() {
   return (
     <main className="bg-[var(--background)] text-[var(--foreground)]">
       {/* 1. CINEMATIC HERO SECTION */}
-      <section className="theme-media-hero relative min-h-[94vh] flex items-end pb-16 sm:pb-24 pt-28 overflow-hidden border-b border-[var(--border)]/15">
+      <section className="theme-media-hero relative min-h-[90vh] flex items-center pb-14 sm:pb-16 pt-28 sm:pt-32 overflow-hidden border-b border-[var(--border)]/15">
         {/* The optimized poster paints immediately; the 6.6 MB reel waits for browser idle time. */}
         <div className="absolute inset-0 z-0 bg-[var(--background)]">
           <Image
@@ -194,23 +194,23 @@ export function HomeSections() {
             />
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Magnet padding={50} magnetStrength={4}>
+            <div className="flex flex-wrap items-center gap-4 pt-3">
+              <Magnet padding={40} magnetStrength={3}>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-3 px-7 py-4 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[var(--accent-hover)] transition-all metallic-shine"
+                  className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-[2px] bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.18em] shadow-[0_8px_28px_rgba(201,166,107,0.28)] hover:bg-[var(--accent-hover)] hover:shadow-[0_12px_34px_rgba(201,166,107,0.4)] transition-all duration-300 metallic-shine"
                 >
                   <span>Explore Disciplines</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </Magnet>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 px-7 py-4 border border-[#C0C0C0]/35 bg-[#0C0C0E]/75 backdrop-blur-md text-[#F8F9FA] text-xs font-semibold uppercase tracking-[0.18em] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-[2px] border border-[#C0C0C0]/40 bg-[#0C0C0E]/65 backdrop-blur-md text-[#F8F9FA] text-xs font-semibold uppercase tracking-[0.18em] shadow-[0_8px_24px_rgba(0,0,0,0.22)] hover:border-[var(--accent)] hover:bg-[#0C0C0E]/85 hover:text-[var(--accent)] transition-all duration-300"
               >
                 <span>Request Consultation</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>

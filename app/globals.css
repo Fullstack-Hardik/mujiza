@@ -70,6 +70,38 @@
   filter: invert(1) contrast(1.15);
 }
 
+@keyframes footer-aurora-shift {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.55;
+  }
+}
+
+.footer-aurora {
+  background:
+    radial-gradient(48% 58% at 18% 22%, rgba(201, 166, 107, 0.16), transparent 70%),
+    radial-gradient(42% 52% at 82% 76%, rgba(192, 192, 192, 0.12), transparent 70%),
+    radial-gradient(38% 48% at 54% 48%, rgba(56, 114, 148, 0.12), transparent 72%);
+  filter: blur(44px);
+  animation: footer-aurora-shift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+:root[data-theme="light"] .footer-aurora {
+  background:
+    radial-gradient(48% 58% at 18% 22%, rgba(169, 134, 72, 0.16), transparent 70%),
+    radial-gradient(42% 52% at 82% 76%, rgba(100, 116, 139, 0.12), transparent 70%),
+    radial-gradient(38% 48% at 54% 48%, rgba(56, 114, 148, 0.08), transparent 72%);
+}
+
 html,
 body,
 main,

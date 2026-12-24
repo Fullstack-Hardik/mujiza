@@ -460,7 +460,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Structural Steel & High-Rise Framing",
     discipline: "Civil",
     caption: "Structural steel connection detailing, foundation engineering, and seismic load verification.",
-    note: "Representative Sector Visual — Civil & Structural Capability",
+    note: "Civil & Structural Engineering",
     image:
       "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Representative structural steel construction frame",
@@ -470,7 +470,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "MEP & HVAC Plant Room Systems",
     discipline: "BIM & MEP",
     caption: "Clash-free 3D BIM coordination for HVAC ductwork, chilled water piping, and EHT/HT/LT power.",
-    note: "Representative Sector Visual — BIM & MEP Capability",
+    note: "BIM & MEP Coordination",
     image:
       "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Representative MEP piping and HVAC systems",
@@ -480,7 +480,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Precision CNC & Sheet Metal Fabrication",
     discipline: "Manufacturing",
     caption: "DFM/DFA engineering, CNC/CAM programming, and production-ready BOM documentation in India.",
-    note: "Representative Sector Visual — Manufacturing Support Capability",
+    note: "Manufacturing Support",
     image:
       "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Representative CNC metal fabrication workshop",
@@ -490,7 +490,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Commercial Architecture & Facade Planning",
     discipline: "Civil",
     caption: "Spatial master planning with early MEP incorporation and authority-ready architectural packages.",
-    note: "Representative Sector Visual — Architectural Planning Capability",
+    note: "Architectural Planning",
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Representative modern commercial architecture facade",
@@ -500,7 +500,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Mechanical Component & FEA Validation",
     discipline: "Mechanical",
     caption: "Parametric 3D assemblies, tolerance stack-up, and structural FEA validation for industrial equipment.",
-    note: "Representative Sector Visual — Mechanical Product Capability",
+    note: "Mechanical Product Engineering",
     image:
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Representative mechanical engineering component inspection",
@@ -510,7 +510,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Engineering Blueprints & BOQ Control",
     discipline: "BIM & MEP",
     caption: "Detailed engineering layouts, Design Brief Reports (DBR), and quantity estimation packages.",
-    note: "Representative Sector Visual — Documentation & BOQ Capability",
+    note: "Documentation & BOQ Control",
     image:
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Representative engineering blueprints and technical review",

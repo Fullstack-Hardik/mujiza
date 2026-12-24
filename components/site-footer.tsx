@@ -20,6 +20,9 @@ export function SiteFooter() {
 
   return (
     <footer className="relative bg-[var(--background)] text-[var(--foreground)] border-t border-[var(--border)]/15 overflow-hidden">
+      {/* Subtle Moving Aurora Background */}
+      <div className="footer-aurora absolute -inset-16 pointer-events-none" aria-hidden="true" />
+
       {/* Subtle Ambient Metallic Particles */}
       <div className="absolute inset-0 pointer-events-none opacity-35">
         <Particles

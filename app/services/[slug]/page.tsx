@@ -96,18 +96,15 @@ export default async function ServiceDetailPage({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             {/* Visual + Deliverables */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-6 relative aspect-[16/10] border border-[var(--border)]/20 overflow-hidden bg-[var(--card)]">
+              <div className="lg:col-span-6 relative aspect-[16/10] border border-[var(--border)]/20 overflow-hidden bg-[var(--card)] group">
                 <Image
                   src={service.image}
                   alt={service.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   priority
                 />
-                <div className="absolute bottom-3 left-3 px-3 py-1 bg-[var(--background)]/85 border border-[var(--border)]/20 text-[11px] font-mono text-[var(--muted)]">
-                  Representative Sector Visual
-                </div>
               </div>
 
               <div className="lg:col-span-6 space-y-6">
