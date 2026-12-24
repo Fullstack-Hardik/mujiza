@@ -1,0 +1,11 @@
+/* TEAM */
+  Brand: Mu'jiza Engineering Designs (MUJIZA)
+  Site: https://mujizaengineeringdesigns.ae
+  Email: mujizadesigns@gmail.com
+  Phone / WhatsApp: +971 56 454 9460
+  Location: Sharjah Media City, Sharjah, UAE & India
+
+/* SITE */
+  Language: English
+  Standards: HTML5, CSS3, Schema.org JSON-LD, OpenGraph, XML Sitemap, llms.txt
+  Software: Next.js, React, Tailwind CSS, TypeScript

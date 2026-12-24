@@ -84,10 +84,10 @@ export const MUJIZA_BRAND = {
   manufacturingNote:
     "Mu'jiza Designs proudly sources and manufactures precision products in India while delivering client-facing engineering coordination in the UAE.",
   contact: {
-    phoneDisplay: "+91 755 892 6204",
-    phoneRaw: "+917558926204",
-    localPhone: "07558926204",
-    whatsappUrl: "https://wa.me/917558926204",
+    phoneDisplay: "+971 56 454 9460",
+    phoneRaw: "+971564549460",
+    localPhone: "0564549460",
+    whatsappUrl: "https://wa.me/971564549460",
     primaryEmail: "mujizadesigns@gmail.com",
     secondaryEmail: "mujizadesigns@gmail.com",
     website: `${SITE_URL}/`,
@@ -742,7 +742,7 @@ export const FAQS: FaqItem[] = [
     category: "Contact",
     question: "How can we request a technical consultation or quotation?",
     answer:
-      "You can submit your project requirements through our Contact page, email mujizadesigns@gmail.com, or reach us directly on +91 755 892 6204 (WhatsApp).",
+      "You can submit your project requirements through our Contact page, email mujizadesigns@gmail.com, or reach us directly on +971 56 454 9460 (WhatsApp).",
   },
 ];
 

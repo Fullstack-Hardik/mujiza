@@ -29,6 +29,9 @@ const isPreview = process.env.VERCEL_ENV === "preview";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: {
+    google: "IJVCw3JSPH_QhxhgHFkIlCkHYRmmPSO_7velH3NLuuE",
+  },
   title: {
     default: "MUJIZA — Civil & Mechanical Engineering Designs | Dubai, UAE",
     template: "%s | MUJIZA Engineering Designs",
