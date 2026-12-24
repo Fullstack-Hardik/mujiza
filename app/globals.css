@@ -62,6 +62,14 @@
   opacity: 0;
 }
 
+.brand-logo {
+  transition: filter 260ms ease, opacity 200ms ease;
+}
+
+:root[data-theme="light"] .brand-logo {
+  filter: invert(1) contrast(1.15);
+}
+
 html,
 body,
 main,

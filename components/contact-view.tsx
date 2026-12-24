@@ -138,7 +138,7 @@ export function ContactView() {
       });
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     } catch {
-      setErrorMsg("Network error. Please email info@mujizadesigns.ae or call +971 56 454 9460.");
+      setErrorMsg("Network error. Please email mujizadesigns@gmail.com or WhatsApp +91 755 892 6204.");
     } finally {
       setSubmitting(false);
     }

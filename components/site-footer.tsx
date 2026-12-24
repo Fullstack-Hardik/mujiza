@@ -84,12 +84,12 @@ export function SiteFooter() {
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
               <Image
-                src="/images/mujiza-logo.jpg"
+                src="/images/mujiza-logo.png"
                 alt="Mu'jiza Engineering Designs"
-                width={220}
-                height={82}
-                sizes="220px"
-                className="h-16 w-auto object-contain"
+                width={240}
+                height={60}
+                sizes="240px"
+                className="brand-logo h-14 w-auto object-contain"
               />
             </Link>
 

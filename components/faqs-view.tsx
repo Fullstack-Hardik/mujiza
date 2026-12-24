@@ -16,11 +16,11 @@ export function FaqsView() {
             <div className="flex items-start gap-3.5">
               <div className="relative w-7 h-7 mt-0.5 shrink-0 border border-[var(--border)]/25 overflow-hidden bg-[var(--surface-raised)]">
                 <Image
-                  src="/images/mujiza-logo.jpg"
+                  src="/images/mujiza-logo.png"
                   alt=""
                   fill
                   sizes="28px"
-                  className="object-cover"
+                  className="brand-logo object-contain p-0.5"
                 />
               </div>
               <div>

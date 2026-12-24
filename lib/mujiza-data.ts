@@ -84,18 +84,18 @@ export const MUJIZA_BRAND = {
   manufacturingNote:
     "Mu'jiza Designs proudly sources and manufactures precision products in India while delivering client-facing engineering coordination in the UAE.",
   contact: {
-    phoneDisplay: "+971 56 454 9460",
-    phoneRaw: "+971564549460",
-    localPhone: "0564549460",
-    whatsappUrl: "https://wa.me/971564549460",
-    primaryEmail: "info@mujizadesigns.ae",
+    phoneDisplay: "+91 755 892 6204",
+    phoneRaw: "+917558926204",
+    localPhone: "07558926204",
+    whatsappUrl: "https://wa.me/917558926204",
+    primaryEmail: "mujizadesigns@gmail.com",
     secondaryEmail: "mujizadesigns@gmail.com",
     website: `${SITE_URL}/`,
     instagramHandle: "@Designs.mujiza",
     instagramUrl: "https://instagram.com/Designs.mujiza",
     linkedinHandle: "/company/mujiza-designs",
     linkedinUrl: "https://www.linkedin.com/company/mujiza-designs",
-    locationsLabel: "UAE | INDIA",
+    locationsLabel: "SHARJAH, UAE | INDIA",
   },
 } as const;
 
@@ -103,7 +103,7 @@ export const UAE_INDIA_MODEL = {
   uae: {
     badge: "UAE Front-End",
     title: "Client & Project Facing Hub",
-    location: "United Arab Emirates (Dubai)",
+    location: "Sharjah Media City, Sharjah, UAE",
     summary:
       "Direct local engagement for requirement capture, site verification, authority submissions, and on-site engineering coordination.",
     capabilities: [
@@ -742,7 +742,7 @@ export const FAQS: FaqItem[] = [
     category: "Contact",
     question: "How can we request a technical consultation or quotation?",
     answer:
-      "You can submit your project requirements through our Contact page, email info@mujizadesigns.ae or mujizadesigns@gmail.com, or reach us directly on +971 56 454 9460 (Phone & WhatsApp).",
+      "You can submit your project requirements through our Contact page, email mujizadesigns@gmail.com, or reach us directly on +91 755 892 6204 (WhatsApp).",
   },
 ];
 

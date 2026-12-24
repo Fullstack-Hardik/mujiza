@@ -122,12 +122,12 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
             aria-label="Mu'jiza Engineering Designs Home"
           >
             <Image
-              src="/images/mujiza-logo.jpg"
+              src="/images/mujiza-logo.png"
               alt="Mu'jiza Engineering Designs"
-              width={152}
-              height={56}
-              sizes="(max-width: 640px) 112px, 152px"
-              className="h-10 sm:h-12 w-auto object-contain transition-opacity group-hover:opacity-85"
+              width={180}
+              height={45}
+              sizes="(max-width: 640px) 132px, 180px"
+              className="brand-logo h-9 sm:h-11 w-auto object-contain transition-opacity group-hover:opacity-85"
               priority
             />
           </Link>
@@ -337,11 +337,11 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                 <div className="flex items-center justify-between px-6 h-18 border-b border-[var(--border)]/15">
                   <Link href="/" onClick={() => setMobileOpen(false)} aria-label="Mu'jiza Engineering Designs Home">
                     <Image
-                      src="/images/mujiza-logo.jpg"
+                      src="/images/mujiza-logo.png"
                       alt="Mu'jiza Engineering Designs"
-                      width={132}
-                      height={48}
-                      className="h-10 w-auto object-contain"
+                      width={156}
+                      height={39}
+                      className="brand-logo h-9 w-auto object-contain"
                     />
                   </Link>
                   <button

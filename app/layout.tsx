@@ -100,8 +100,9 @@ const organizationSchema = {
   telephone: MUJIZA_BRAND.contact.phoneRaw,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Dubai",
-    addressRegion: "Dubai",
+    streetAddress: "Sharjah Media City",
+    addressLocality: "Sharjah",
+    addressRegion: "Sharjah",
     addressCountry: "AE",
   },
   geo: {
