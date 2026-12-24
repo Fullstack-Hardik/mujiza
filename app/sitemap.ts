@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { BLOG_ARTICLES, SERVICES, SITE_URL } from "@/lib/mujiza-data";
 
+const SITE_LAST_MODIFIED = "2026-12-24";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const staticRoutes: { path: string; changeFrequency: "weekly" | "monthly"; priority: number }[] = [
     { path: "", changeFrequency: "weekly", priority: 1.0 },
     { path: "/services", changeFrequency: "monthly", priority: 0.9 },
@@ -18,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified: now,
+    lastModified: SITE_LAST_MODIFIED,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const svc of SERVICES) {
     entries.push({
       url: `${SITE_URL}/services/${svc.slug}`,
-      lastModified: now,
+      lastModified: SITE_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.85,
     });
@@ -35,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const post of BLOG_ARTICLES) {
     entries.push({
       url: `${SITE_URL}/blogs/${post.slug}`,
-      lastModified: new Date(post.publishedAt),
+      lastModified: post.publishedAt,
       changeFrequency: "monthly",
       priority: 0.75,
     });

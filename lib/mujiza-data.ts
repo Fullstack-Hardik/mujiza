@@ -71,7 +71,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export const SITE_URL = "https://mujizaengineeringdesigns.ae";
+export const SITE_URL = "https://www.mujizaengineeringdesigns.ae";
 
 export const MUJIZA_BRAND = {
   name: "Mu'jiza Engineering Designs",
