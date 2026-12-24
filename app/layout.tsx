@@ -59,9 +59,12 @@ export const metadata: Metadata = {
     ICBM: "25.2048, 55.2708",
   },
   icons: {
-    icon: [{ url: "/images/mujiza-logo.jpg", type: "image/jpeg" }],
-    shortcut: "/images/mujiza-logo.jpg",
-    apple: "/images/mujiza-logo.jpg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/images/mujiza-icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/images/mujiza-icon.png", sizes: "512x512", type: "image/png" }],
   },
   openGraph: {
     type: "website",
