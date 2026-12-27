@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, Download, FileDown, Phone, X } from "lucide-react";
+import React, { useEffect } from "react";
+import { FileDown, Phone } from "lucide-react";
 import { MUJIZA_BRAND } from "@/lib/mujiza-data";
 
 const BROCHURE_URL = "/brochures/mujiza-engineering-brochure.pdf";
@@ -25,124 +24,34 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 export function FloatingActions() {
-  const [brochureOpen, setBrochureOpen] = useState(false);
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [company, setCompany] = useState("");
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
   useEffect(() => {
     const handleOpen = () => {
-      setSubmitted(false);
-      setError("");
-      setBrochureOpen(true);
+      const link = document.createElement("a");
+      link.href = BROCHURE_URL;
+      link.download = BROCHURE_FILENAME;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     };
     window.addEventListener("mujiza:open-brochure", handleOpen);
     return () => window.removeEventListener("mujiza:open-brochure", handleOpen);
   }, []);
 
-  useEffect(() => {
-    if (!brochureOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setBrochureOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [brochureOpen]);
-
-  const triggerPdfDownload = () => {
-    const link = document.createElement("a");
-    link.href = BROCHURE_URL;
-    link.download = BROCHURE_FILENAME;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-
-    const trimmedName = fullName.trim();
-    const trimmedEmail = email.trim();
-    const trimmedPhone = phone.trim();
-    const trimmedCompany = company.trim();
-
-    if (trimmedName.length < 2) {
-      setError("Please enter your full name.");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    if (trimmedPhone.replace(/\D/g, "").length < 7) {
-      setError("Please enter a valid phone number.");
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: trimmedName,
-          companyName: trimmedCompany,
-          email: trimmedEmail,
-          countryCode: "",
-          phone: trimmedPhone,
-          service: "Brochure Download",
-          projectLocation: "",
-          requirements: "Company Profile Brochure PDF",
-          message: `Brochure download request submitted by ${trimmedName}${trimmedCompany ? ` (${trimmedCompany})` : ""}.`,
-          consent: true,
-        }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setError(data.error || "Please check your details and try again.");
-        setSubmitting(false);
-        return;
-      }
-
-      setSubmitted(true);
-      triggerPdfDownload();
-    } catch {
-      setError("Unable to submit right now. Please check your connection and try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <>
-      {/* Bottom-Left: Brochure Download Trigger */}
+      {/* Bottom-Left: Direct Brochure PDF Download */}
       <div className="fixed bottom-5 left-5 z-40">
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setError("");
-            setBrochureOpen(true);
-          }}
-          aria-label="Download Company Brochure"
+        <a
+          href={BROCHURE_URL}
+          download={BROCHURE_FILENAME}
+          aria-label="Download Company Brochure PDF"
           className="group inline-flex items-center gap-2.5 px-4 py-3 rounded-full border border-[var(--accent)]/55 bg-[var(--surface-raised)]/95 backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.35)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] transition-all duration-300"
         >
           <FileDown className="w-4 h-4 text-[var(--accent)] group-hover:text-[var(--accent-contrast)] transition-colors" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap">
-            Brochure
+            Download Brochure
           </span>
-        </button>
+        </a>
       </div>
 
       {/* Bottom-Right: Mobile Call Icon + WhatsApp Chat Logo */}
@@ -168,164 +77,6 @@ export function FloatingActions() {
           <WhatsAppIcon className="relative w-7 h-7" />
         </a>
       </div>
-
-      {/* Brochure Download Popup Modal */}
-      <AnimatePresence>
-        {brochureOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="brochure-modal-title"
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setBrochureOpen(false)}
-              className="fixed inset-0 bg-[#080808]/80 backdrop-blur-sm"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 14 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-md border border-[var(--accent)]/40 bg-[var(--surface)] shadow-[0_24px_64px_rgba(0,0,0,0.55)] overflow-hidden"
-            >
-              <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent" />
-
-              <div className="p-6 sm:p-8 space-y-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--accent)] mb-1">
-                      Company Profile PDF
-                    </p>
-                    <h2
-                      id="brochure-modal-title"
-                      className="text-xl sm:text-2xl font-medium text-[var(--foreground)]"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      Download Brochure
-                    </h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setBrochureOpen(false)}
-                    aria-label="Close brochure download dialog"
-                    className="w-8 h-8 inline-flex items-center justify-center border border-[var(--border)]/25 text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--foreground)] transition-colors"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {submitted ? (
-                  <div className="py-4 space-y-5 text-center">
-                    <CheckCircle2 className="w-11 h-11 text-[var(--accent)] mx-auto" />
-                    <div className="space-y-1.5">
-                      <h3 className="text-base font-medium text-[var(--foreground)]">
-                        Thank you, {fullName.trim()}!
-                      </h3>
-                      <p className="text-sm text-[var(--muted)]">
-                        Your brochure download has started automatically.
-                      </p>
-                    </div>
-                    <a
-                      href={BROCHURE_URL}
-                      download={BROCHURE_FILENAME}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[var(--accent-hover)] transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download PDF Again</span>
-                    </a>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <p className="text-xs text-[var(--muted)] leading-relaxed">
-                      Enter your details below to receive the Mu&apos;jiza Engineering Designs capability brochure (Civil, Structural, BIM/MEP &amp; Mechanical).
-                    </p>
-
-                    <div className="space-y-1.5">
-                      <label htmlFor="brochure-name" className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--muted)]">
-                        Full Name *
-                      </label>
-                      <input
-                        id="brochure-name"
-                        type="text"
-                        required
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Your name"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[var(--background)] border border-[var(--border)]/25 text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none focus:border-[var(--accent)]"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label htmlFor="brochure-email" className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--muted)]">
-                        Email Address *
-                      </label>
-                      <input
-                        id="brochure-email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="name@company.com"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[var(--background)] border border-[var(--border)]/25 text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none focus:border-[var(--accent)]"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label htmlFor="brochure-phone" className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--muted)]">
-                        Phone / WhatsApp *
-                      </label>
-                      <input
-                        id="brochure-phone"
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+971 5X XXX XXXX"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[var(--background)] border border-[var(--border)]/25 text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none focus:border-[var(--accent)]"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label htmlFor="brochure-company" className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--muted)]">
-                        Company (Optional)
-                      </label>
-                      <input
-                        id="brochure-company"
-                        type="text"
-                        value={company}
-                        onChange={(e) => setCompany(e.target.value)}
-                        placeholder="Company or consultancy name"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[var(--background)] border border-[var(--border)]/25 text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none focus:border-[var(--accent)]"
-                      />
-                    </div>
-
-                    {error && (
-                      <p className="text-xs text-red-400 border border-red-400/30 bg-red-500/10 px-3 py-2">
-                        {error}
-                      </p>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[var(--accent-hover)] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>{submitting ? "Submitting..." : "Submit & Download Brochure"}</span>
-                    </button>
-                  </form>
-                )}
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </>
   );
 }
