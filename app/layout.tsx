@@ -4,6 +4,7 @@ import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { MUJIZA_BRAND, SITE_URL } from "@/lib/mujiza-data";
 import { ThemeProvider } from "@/components/theme-provider";
+import { FloatingActions } from "@/components/floating-actions";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -184,7 +185,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
         ))}
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <FloatingActions />
+        </ThemeProvider>
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-5R8VWHRS"
           strategy="afterInteractive"

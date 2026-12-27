@@ -64,6 +64,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<"services" | "company" | null>(null);
   const dropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -358,6 +359,84 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                   {MOBILE_LINKS.map((item, idx) => {
                     const Icon = item.icon;
                     const active = isLinkActive(item.href);
+
+                    if (item.href === "/services") {
+                      return (
+                        <motion.div
+                          key={item.href}
+                          initial={{ opacity: 0, x: 24 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.04 * idx, duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                          className="space-y-1"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setMobileServicesOpen((prev) => !prev)}
+                            aria-expanded={mobileServicesOpen}
+                            className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium transition-colors border ${
+                              active || mobileServicesOpen
+                                ? "bg-[var(--surface-muted)]/80 border-[var(--accent)]/60 text-[var(--foreground)]"
+                                : "border-transparent text-[var(--muted)] hover:bg-[var(--surface-muted)]/40 hover:text-[var(--foreground)]"
+                            }`}
+                          >
+                            <span className="inline-flex items-center gap-3">
+                              <Icon className="w-4 h-4 text-[var(--accent)]" />
+                              <span>{item.label}</span>
+                            </span>
+                            <ChevronDown
+                              className={`w-4 h-4 text-[var(--accent)] transition-transform duration-200 ${
+                                mobileServicesOpen ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
+
+                          <AnimatePresence initial={false}>
+                            {mobileServicesOpen && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                                className="overflow-hidden border border-[var(--border)]/20 bg-[var(--background)]/90"
+                              >
+                                <div className="p-2 divide-y divide-[var(--border)]/15">
+                                  <Link
+                                    href="/services"
+                                    onClick={() => setMobileOpen(false)}
+                                    className="flex items-center justify-between px-3 py-2.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--accent)] hover:bg-[var(--surface-muted)]/40 transition-colors"
+                                  >
+                                    <span className="inline-flex items-center gap-2">
+                                      <Layers className="w-3.5 h-3.5" />
+                                      <span>All Engineering Disciplines</span>
+                                    </span>
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                  </Link>
+                                  {SERVICES.map((svc) => (
+                                    <Link
+                                      key={svc.slug}
+                                      href={`/services/${svc.slug}`}
+                                      onClick={() => setMobileOpen(false)}
+                                      className="flex items-center justify-between gap-3 px-3 py-2.5 hover:bg-[var(--surface-muted)]/40 transition-colors group"
+                                    >
+                                      <div>
+                                        <span className="block text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                                          {svc.code} — {svc.shortTitle}
+                                        </span>
+                                        <span className="block text-xs text-[var(--muted)]">
+                                          {svc.discipline}
+                                        </span>
+                                      </div>
+                                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--muted)] group-hover:text-[var(--accent)] shrink-0" />
+                                    </Link>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </motion.div>
+                      );
+                    }
+
                     return (
                       <motion.div
                         key={item.href}
