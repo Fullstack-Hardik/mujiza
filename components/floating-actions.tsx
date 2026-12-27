@@ -31,6 +31,7 @@ export function FloatingActions() {
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -66,25 +67,61 @@ export function FloatingActions() {
     document.body.removeChild(link);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
-    if (fullName.trim().length < 2) {
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedCompany = company.trim();
+
+    if (trimmedName.length < 2) {
       setError("Please enter your full name.");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setError("Please enter a valid email address.");
       return;
     }
-    if (phone.replace(/\D/g, "").length < 7) {
+    if (trimmedPhone.replace(/\D/g, "").length < 7) {
       setError("Please enter a valid phone number.");
       return;
     }
 
-    setSubmitted(true);
-    triggerPdfDownload();
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: trimmedName,
+          companyName: trimmedCompany,
+          email: trimmedEmail,
+          countryCode: "",
+          phone: trimmedPhone,
+          service: "Brochure Download",
+          projectLocation: "",
+          requirements: "Company Profile Brochure PDF",
+          message: `Brochure download request submitted by ${trimmedName}${trimmedCompany ? ` (${trimmedCompany})` : ""}.`,
+          consent: true,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || "Please check your details and try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      setSubmitted(true);
+      triggerPdfDownload();
+    } catch {
+      setError("Unable to submit right now. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -276,10 +313,11 @@ export function FloatingActions() {
 
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[var(--accent-hover)] transition-colors"
+                      disabled={submitting}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[var(--accent-hover)] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                     >
                       <Download className="w-4 h-4" />
-                      <span>Download Brochure PDF</span>
+                      <span>{submitting ? "Submitting..." : "Submit & Download Brochure"}</span>
                     </button>
                   </form>
                 )}
