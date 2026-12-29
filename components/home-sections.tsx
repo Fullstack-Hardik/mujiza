@@ -187,7 +187,7 @@ export function HomeSections() {
             </div>
 
             <BlurText
-              text={`${MUJIZA_BRAND.pillars.join(" • ")} — ${MUJIZA_BRAND.operatingSubline} Delivering BIM, MEP, structural, and manufacturing-ready documentation.`}
+              text="Local UAE coordination paired with dedicated engineering teams in India—delivering accurate civil, BIM/MEP, and fabrication-ready designs."
               delay={35}
               animateBy="words"
               className="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed"

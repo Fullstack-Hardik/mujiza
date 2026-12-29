@@ -168,9 +168,9 @@ export const SERVICES: ServiceDetail[] = [
     title: "Civil, Infrastructure & Structural Engineering",
     shortTitle: "Civil & Structural",
     summary:
-      "Site development, grading, stormwater drainage, pavement design, reinforced concrete, steel structures, and foundation engineering.",
+      "We deliver safe, code-compliant structural and site engineering packages built to keep UAE construction moving from survey to approval.",
     description:
-      "Comprehensive civil and structural engineering packages covering pre-design feasibility, surveying integration, structural analysis, and authority-ready construction documentation.",
+      "From early feasibility studies to authority-ready drawings, our civil team helps developers and contractors across Dubai and Sharjah build durable foundations, roads, drainage networks, and steel or concrete frames.",
     deliverables: [
       "Site Development, Grading & Earthworks",
       "Stormwater Drainage & Water Distribution",
@@ -186,7 +186,7 @@ export const SERVICES: ServiceDetail[] = [
     standards: ["Design Brief Report (DBR)", "Preliminary & Detailed BOQ", "Quality Control Documentation"],
     image:
       "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Illustrative structural engineering steel framework and commercial tower construction",
+    imageAlt: "Structural steel framework and commercial tower construction in the UAE",
   },
   {
     slug: "architecture-master-planning",
@@ -195,9 +195,9 @@ export const SERVICES: ServiceDetail[] = [
     title: "Architectural & Master Planning",
     shortTitle: "Architecture & Planning",
     summary:
-      "Conceptual architectural design, spatial planning, healthcare and commercial layouts, and coordinated MEP incorporation.",
+      "Practical spatial planning that aligns architecture, structure, and building services early so your project avoids costly redesigns later.",
     description:
-      "Architectural planning grounded in constructability—integrating structural grids and MEP corridors early to eliminate downstream site conflicts.",
+      "We design functional residential, commercial, and healthcare spaces shaped around real buildability, local municipality rules, and clear visual presentations for faster stakeholder sign-off.",
     deliverables: [
       "Pre-Design & Master Spatial Planning",
       "Conceptual Architectural Design",
@@ -213,7 +213,7 @@ export const SERVICES: ServiceDetail[] = [
     standards: ["Spatial Efficiency Review", "MEP Coordination Matrix", "Material & Technical Datasheets"],
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Illustrative modern glass and steel commercial architecture",
+    imageAlt: "Modern glass and steel commercial architecture",
   },
   {
     slug: "bim-mep-coordination",
@@ -222,9 +222,9 @@ export const SERVICES: ServiceDetail[] = [
     title: "3D BIM, Clash Detection & MEP Engineering",
     shortTitle: "BIM & MEP Services",
     summary:
-      "3D/4D BIM modeling, clash detection, HVAC, EHT/HT/LT power distribution, public health engineering, and virtual design construction.",
+      "Coordinated 3D building models that resolve service conflicts before site work begins, keeping contractors on schedule and within budget.",
     description:
-      "Multidisciplinary BIM and MEP engineering that unifies HVAC, electrical, and public health systems inside clash-free 3D models before site mobilization.",
+      "Our engineers bring mechanical, electrical, and plumbing systems into one accurate digital model so your teams can verify clearances, reduce rework, and issue clear shop drawings on the first pass.",
     deliverables: [
       "3D / 4D BIM Modeling & Virtual Design Construction",
       "Multi-Discipline Clash Detection & Resolution",
@@ -240,7 +240,7 @@ export const SERVICES: ServiceDetail[] = [
     standards: ["Clash-Free Coordination Report", "Design Brief Report (DBR)", "Detailed Engineering Layouts"],
     image:
       "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Illustrative MEP piping and industrial HVAC engineering installation",
+    imageAlt: "MEP piping and industrial HVAC engineering installation",
   },
   {
     slug: "mechanical-piping-fabrication",
@@ -249,9 +249,9 @@ export const SERVICES: ServiceDetail[] = [
     title: "Mechanical, Piping & Fabrication Engineering",
     shortTitle: "Mechanical & Fabrication",
     summary:
-      "Mechanical drafting, piping layouts, sheet metal production support, machine component design, and complete manufacturing documentation.",
+      "Shop-floor-ready mechanical designs backed by Indian fabrication expertise, turning complex specs into accurate, buildable assemblies.",
     description:
-      "Production-grade mechanical engineering linking design calculations, FEA structural validation, and shop-floor fabrication drawings with India-based manufacturing support.",
+      "We bridge concept design and real production by pairing structural stress checks with practical tolerances, clear bills of materials, and CNC-ready files that cut waste and speed up manufacturing.",
     deliverables: [
       "Mechanical & Piping Engineering",
       "Machine Component & Product Design",
@@ -267,7 +267,7 @@ export const SERVICES: ServiceDetail[] = [
     standards: ["DFM / DFA Compliance", "Revision-Controlled BOM", "Technical Datasheets"],
     image:
       "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Illustrative precision CNC machining and mechanical fabrication",
+    imageAlt: "Precision CNC machining and mechanical fabrication",
   },
   {
     slug: "quantity-surveying-project-assurance",
@@ -276,9 +276,9 @@ export const SERVICES: ServiceDetail[] = [
     title: "Quantity Estimation, BOQ & Project Assurance",
     shortTitle: "BOQ & Project Management",
     summary:
-      "Quantity surveying, preliminary and detailed BOQ estimation, value engineering, design verification, energy audits, and construction management.",
+      "Reliable cost control and independent quality checks that protect your budget from initial tender through final handover.",
     description:
-      "Commercial and technical control across the project lifecycle—combining accurate BOQ take-offs with value engineering and quality control management.",
+      "By combining model-based quantity take-offs with practical value engineering, we help UAE developers and consultants submit sharper tenders, prevent cost surprises, and track site quality closely.",
     deliverables: [
       "Quantity Estimation & BOQ Services",
       "Preliminary Budgetary & Detailed Estimates",
@@ -294,7 +294,7 @@ export const SERVICES: ServiceDetail[] = [
     standards: ["Detailed Estimate + Supporting Docs", "Quality Control Checklists", "Timely Milestone Tracking"],
     image:
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Illustrative engineering blueprints, technical drawings, and project planning",
+    imageAlt: "Engineering blueprints, technical drawings, and project planning",
   },
 ];
 
@@ -303,35 +303,35 @@ export const ENGINEERING_PROCESS: ProcessStep[] = [
     step: "01",
     title: "Understanding Requirements",
     description:
-      "Capture client objectives, site conditions, authority standards, and manufacturing constraints through direct UAE coordination.",
+      "We meet with your team in the UAE to confirm site conditions, project goals, and local authority expectations.",
     deliverable: "Design Brief Report (DBR)",
   },
   {
     step: "02",
     title: "Planning & Concept Development",
     description:
-      "Establish preliminary architectural, civil, or mechanical concepts with early MEP incorporation and budgetary estimates.",
+      "We shape practical early layouts alongside realistic budget estimates so everyone aligns before detailed drafting begins.",
     deliverable: "Concept Layouts & Budgetary Estimate",
   },
   {
     step: "03",
     title: "Detailed Design",
     description:
-      "Develop 3D BIM models, structural/FEA calculations, coordinated MEP services, shop drawings, and production BOMs.",
+      "Our engineers build coordinated 3D models, run structural and mechanical checks, and prepare clear drawings ready for site or factory use.",
     deliverable: "3D Models, Calculations & Shop Drawings",
   },
   {
     step: "04",
     title: "Review & Modification",
     description:
-      "Execute multi-discipline clash detection, design verification, value engineering, and revision-controlled client updates.",
+      "We check every discipline for conflicts, refine details for cost efficiency, and track every revision cleanly.",
     deliverable: "Verified & Clash-Free Revisions",
   },
   {
     step: "05",
     title: "Final Delivery",
     description:
-      "Issue stamped/approved construction packages, CNC/fabrication documentation, datasheets, and ongoing site support.",
+      "You receive complete construction or fabrication packages plus ongoing technical support through installation and handover.",
     deliverable: "As-Built, BOM & Execution Support",
   },
 ];
@@ -396,61 +396,61 @@ export const INDUSTRIES: IndustrySector[] = [
     id: "residential",
     code: "SECTOR 01",
     title: "Residential Construction",
-    description: "Architectural planning, structural detailing, MEP coordination, and BOQ estimation for modern developments.",
+    description: "Practical, buildable designs and clear tender documents for villas, townhouses, and apartment buildings across the UAE.",
     scopeHighlights: ["Structural RC & Steel", "MEP & PHE Layouts", "Shop & As-Built Drawings"],
     image:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Illustrative contemporary residential architecture",
+    imageAlt: "Contemporary residential architecture",
   },
   {
     id: "commercial",
     code: "SECTOR 02",
     title: "Commercial Buildings",
-    description: "Integrated 3D BIM, HVAC, power distribution (EHT/HT/LT), and facade/interior engineering support.",
+    description: "Coordinated engineering packages that keep offices, retail spaces, and mixed-use towers efficient to build and run.",
     scopeHighlights: ["3D/4D BIM & Clash Detection", "HVAC & Electrical BIM", "Value Engineering"],
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Illustrative commercial high-rise building",
+    imageAlt: "Commercial high-rise building",
   },
   {
     id: "industrial",
     code: "SECTOR 03",
     title: "Industrial Projects",
-    description: "Site grading, heavy foundations, steel structures, piping networks, and plant utility engineering.",
+    description: "Heavy-duty site, structural, and utility engineering designed for safe operation in warehouses, plants, and logistics hubs.",
     scopeHighlights: ["Steel & Foundation Design", "Mechanical & Piping", "Energy Audits & QC"],
     image:
       "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Illustrative industrial plant and piping infrastructure",
+    imageAlt: "Industrial plant and piping infrastructure",
   },
   {
     id: "manufacturing",
     code: "SECTOR 04",
     title: "Manufacturing & Sheet Metal",
-    description: "Production line documentation, DFM/DFA, CNC/CAM programming, and India-backed sheet metal manufacturing.",
+    description: "Accurate shop drawings and Indian production support that shorten lead times and cut material waste.",
     scopeHighlights: ["Sheet Metal Production Support", "BOM & Production Docs", "CNC / CAM Programming"],
     image:
       "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Illustrative precision manufacturing and metal fabrication",
+    imageAlt: "Precision manufacturing and metal fabrication",
   },
   {
     id: "product-dev",
     code: "SECTOR 05",
     title: "Product Development",
-    description: "3D parametric product modelling, machine component design, FEA validation, and prototyping documentation.",
+    description: "Hands-on mechanical engineering that helps teams test, refine, and document new industrial products faster.",
     scopeHighlights: ["Product & Component Design", "FEA Structural Analysis", "Technical Datasheets"],
     image:
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Illustrative mechanical product engineering and CAD precision",
+    imageAlt: "Mechanical product engineering and CAD precision",
   },
   {
     id: "consultancies",
     code: "SECTOR 06",
     title: "Engineering Consultancies",
-    description: "Scalable back-office CAD drafting, BIM modeling, quantity surveying, and specialist outsourcing.",
+    description: "Dependable back-office drafting, modeling, and estimation capacity that scales seamlessly with your project pipeline.",
     scopeHighlights: ["Engineering Outsourcing", "CAD Drafting & Rendering", "Quantity Surveying"],
     image:
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Illustrative architectural and engineering consultancy workspace",
+    imageAlt: "Architectural and engineering consultancy workspace",
   },
 ];
 

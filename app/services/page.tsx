@@ -12,7 +12,7 @@ import { SERVICES } from "@/lib/mujiza-data";
 export const metadata: Metadata = {
   title: "Civil & Mechanical Engineering Services in UAE",
   description:
-    "Explore Mu'jiza's Civil & Structural, Architectural, 3D BIM & MEP, Mechanical & Fabrication, and Quantity Estimation / BOQ engineering services in Dubai, UAE backed by India delivery.",
+    "Explore Mu'jiza's civil, structural, architectural, BIM/MEP, mechanical, and BOQ services in the UAE, backed by our engineering team in India.",
   alternates: { canonical: "/services" },
 };
 
@@ -24,7 +24,7 @@ export default function ServicesPage() {
         <PageHero
           eyebrow="Engineering Disciplines"
           title="Civil, Mechanical & BIM Engineering Services"
-          subtitle="Comprehensive design, modelling, calculation, and manufacturing documentation delivered through our UAE front-end and India engineering back-end."
+          subtitle="End-to-end engineering and manufacturing support delivered with local UAE coordination and dedicated production teams in India."
           breadcrumb={[{ label: "Services" }]}
         />
 
