@@ -515,6 +515,24 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Representative engineering blueprints and technical review",
   },
+  {
+    "id": "gal-7",
+    "title": "Industrial Machinery and Mechanical Systems",
+    "discipline": "Mechanical",
+    "caption": "Mechanical equipment layouts, component design and fabrication documentation.",
+    "note": "Illustrative photo · Gábor Szűts / Unsplash",
+    "image": "https://images.unsplash.com/photo-1777360208554-29a1eba4be0e?auto=format&fit=crop&w=1600&q=85",
+    "imageAlt": "Industrial machinery with metal panels and piping"
+  },
+  {
+    "id": "gal-8",
+    "title": "Steel Sections and Fabrication Materials",
+    "discipline": "Manufacturing",
+    "caption": "Steel profiles and tubular sections used in fabrication and production planning.",
+    "note": "Illustrative photo · Zoshua Colah / Unsplash",
+    "image": "https://images.unsplash.com/photo-1763950865631-4ca11bebe017?auto=format&fit=crop&w=1600&q=85",
+    "imageAlt": "Stacked steel pipes and rectangular metal sections in a workshop"
+  },
 ];
 
 export const BLOG_ARTICLES: BlogArticle[] = [
