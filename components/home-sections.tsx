@@ -70,7 +70,7 @@ export function HomeSections() {
     if (sectorPaused) return;
     const timer = setInterval(() => {
       setActiveSector((prev) => (prev + 1) % INDUSTRIES.length);
-    }, 2400);
+    }, 5000);
     return () => clearInterval(timer);
   }, [sectorPaused]);
 
@@ -78,7 +78,7 @@ export function HomeSections() {
     const connection = (navigator as Navigator & {
       connection?: { saveData?: boolean; effectiveType?: string };
     }).connection;
-    if (connection?.saveData || connection?.effectiveType === "2g") return;
+    if (connection?.saveData || connection?.effectiveType === "2g" || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const loadVideo = () => setShouldLoadHeroVideo(true);
     const idleWindow = window as Window & {
@@ -99,7 +99,7 @@ export function HomeSections() {
   return (
     <main className="bg-[var(--background)] text-[var(--foreground)]">
       {/* 1. CINEMATIC HERO SECTION */}
-      <section className="theme-media-hero relative min-h-[90vh] flex items-center pb-14 sm:pb-16 pt-28 sm:pt-32 overflow-hidden border-b border-[var(--border)]/15">
+      <section className="theme-media-hero relative min-h-[85svh] lg:min-h-[90vh] flex items-center pb-10 sm:pb-16 pt-28 sm:pt-32 overflow-hidden border-b border-[var(--border)]/15">
         {/* The optimized poster paints immediately; the 6.6 MB reel waits for browser idle time. */}
         <div className="absolute inset-0 z-0 bg-[var(--background)]">
           <Image
@@ -172,10 +172,10 @@ export function HomeSections() {
                 splitType="words"
                 delay={45}
                 duration={0.8}
-                className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium tracking-tight text-[var(--foreground)] leading-[1.06]"
+                className="text-[clamp(2rem,6vw,4.5rem)] font-medium tracking-tight text-[var(--foreground)] leading-[1.06]"
                 textAlign="left"
               />
-              <div className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-medium tracking-tight leading-[1.1]">
+              <div className="text-[clamp(1.65rem,4.5vw,3.75rem)] font-medium tracking-tight leading-[1.1]">
                 <GradientText
                   colors={["#F8F9FA", "#C9A66B", "#C0C0C0", "#C9A66B"]}
                   animationSpeed={7}
@@ -194,7 +194,7 @@ export function HomeSections() {
             />
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-3">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-3">
               <Magnet padding={40} magnetStrength={3}>
                 <Link
                   href="/services"
@@ -216,8 +216,8 @@ export function HomeSections() {
           </div>
 
           {/* Bottom Scroll & Video Control */}
-          <div className="mt-14 pt-6 border-t border-[var(--border)]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[var(--muted)]/75">
+          <div className="mt-8 sm:mt-14 pt-6 border-t border-[var(--border)]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-6 text-sm font-mono text-[var(--muted)]/75">
               <span>UAE: Client and site coordination</span>
               <span className="hidden sm:inline text-[var(--accent)]">•</span>
               <span>India: CAD, BIM and manufacturing support</span>

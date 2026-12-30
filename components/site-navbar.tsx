@@ -82,9 +82,12 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
+    const onResize = () => { if (window.innerWidth >= 1280) setMobileOpen(false); };
+    window.addEventListener("resize", onResize);
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobileOpen]);
@@ -115,7 +118,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
             : "bg-gradient-to-b from-[#080808]/80 via-[#080808]/35 to-transparent border-b border-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 lg:h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 lg:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
           <Link
             href="/"
@@ -135,7 +138,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden lg:flex items-center gap-1"
+            className="hidden xl:flex items-center gap-1"
             aria-label="Primary Navigation"
           >
             {PRIMARY_LINKS.map((item) => {
@@ -289,7 +292,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
             <ThemeToggle />
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-all metallic-shine"
+              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-all metallic-shine"
             >
               <span>Get a Quote</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -300,7 +303,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
-              className={`lg:hidden inline-flex items-center justify-center w-10 h-10 border transition-colors ${
+              className={`xl:hidden inline-flex items-center justify-center w-10 h-10 border transition-colors ${
                 isSolid
                   ? "border-[var(--border)]/40 bg-[var(--card)]/95 text-[var(--foreground)] hover:border-[var(--accent)]"
                   : "border-[#C0C0C0]/35 bg-[#080808]/65 text-[#F8F9FA] backdrop-blur-md hover:border-[#C9A66B]"
@@ -315,7 +318,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
       {/* Mobile Slide-Out Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+          <div className="fixed inset-0 z-[60] xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -332,7 +335,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[var(--surface)] border-l border-[var(--border)]/20 flex flex-col justify-between overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 w-full max-w-sm overscroll-contain bg-[var(--surface)] border-l border-[var(--border)]/20 flex flex-col justify-between overflow-y-auto"
             >
               <div>
                 <div className="flex items-center justify-between px-6 h-18 border-b border-[var(--border)]/15">
@@ -355,7 +358,7 @@ export function SiteNavbar({ transparentOnTop = true }: SiteNavbarProps) {
                   </button>
                 </div>
 
-                <nav className="px-4 py-6 space-y-1" aria-label="Mobile Links">
+                <nav className="px-4 py-4 space-y-1" aria-label="Mobile Links">
                   {MOBILE_LINKS.map((item, idx) => {
                     const Icon = item.icon;
                     const active = isLinkActive(item.href);

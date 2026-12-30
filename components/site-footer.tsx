@@ -40,9 +40,9 @@ export function SiteFooter() {
       {/* Animated Top Metallic Hairline */}
       <div className="relative h-[1px] w-full bg-gradient-to-r from-transparent via-[#C9A66B]/65 to-transparent" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-24 sm:pb-10">
         {/* Top CTA Strip */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-14 border-b border-[var(--border)]/15">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 pb-8 sm:pb-14 border-b border-[var(--border)]/15">
           <div className="max-w-2xl">
             <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[var(--accent)] mb-3">
               {MUJIZA_BRAND.operatingHeadline}
@@ -52,7 +52,7 @@ export function SiteFooter() {
               style={{ fontFamily: "var(--font-display)" }}
             >
               <ShinyText
-                text="Powering UAE Projects with Smart Design from India."
+                text="Let’s discuss your next engineering project."
                 color={isLight ? "#15171a" : "#F8F9FA"}
                 shineColor={isLight ? "#a98648" : "#C9A66B"}
                 speed={3.2}
@@ -82,9 +82,9 @@ export function SiteFooter() {
         </div>
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 py-14">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-8 sm:gap-10 py-10 sm:py-14">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="col-span-2 lg:col-span-4 min-w-0 space-y-5">
             <Link href="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
               <Image
                 src="/images/mujiza-logo.png"
@@ -101,7 +101,7 @@ export function SiteFooter() {
               {MUJIZA_BRAND.manufacturingNote}
             </p>
 
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={MUJIZA_BRAND.contact.linkedinUrl}
                 target="_blank"
@@ -169,9 +169,9 @@ export function SiteFooter() {
           </div>
 
           {/* Verified Contact */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-3 min-w-0 space-y-4">
             <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
-              Verified Channels
+              Contact
             </h3>
             <ul className="space-y-3 text-sm text-[var(--muted)]/85">
               <li className="flex items-start gap-2.5">
@@ -179,7 +179,7 @@ export function SiteFooter() {
                 <span>
                   {MUJIZA_BRAND.contact.locationsLabel}
                   <span className="block text-xs text-[var(--muted)]/60">
-                    UAE Front-End • India Engineering Back-End
+                    UAE project coordination · India engineering support
                   </span>
                 </span>
               </li>
@@ -197,12 +197,6 @@ export function SiteFooter() {
                     className="block hover:text-[var(--foreground)]"
                   >
                     {MUJIZA_BRAND.contact.primaryEmail}
-                  </a>
-                  <a
-                    href={`mailto:${MUJIZA_BRAND.contact.secondaryEmail}`}
-                    className="block text-xs text-[var(--muted)]/70 hover:text-[var(--foreground)]"
-                  >
-                    {MUJIZA_BRAND.contact.secondaryEmail}
                   </a>
                 </div>
               </li>
@@ -222,11 +216,11 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-[var(--border)]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--muted)]/65">
+        <div className="pt-8 border-t border-[var(--border)]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-center sm:text-left text-[var(--muted)]/80">
           <p>
             © 2026 {MUJIZA_BRAND.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
             <Link href="/policies" className="hover:text-[var(--foreground)] transition-colors">
               Privacy & Engineering Policies
             </Link>

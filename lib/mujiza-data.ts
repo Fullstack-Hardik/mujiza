@@ -239,8 +239,8 @@ export const SERVICES: ServiceDetail[] = [
     },
     standards: ["Clash-Free Coordination Report", "Design Brief Report (DBR)", "Detailed Engineering Layouts"],
     image:
-      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "MEP piping and industrial HVAC engineering installation",
+      "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Industrial plant piping and mechanical infrastructure",
   },
   {
     slug: "mechanical-piping-fabrication",
@@ -355,7 +355,7 @@ export const CLIENT_BENEFITS: ClientBenefit[] = [
   {
     number: "04",
     title: "Cost-Effective Solutions",
-    description: "UAE client-facing agility paired with India-based engineering & manufacturing efficiency.",
+    description: "Local project coordination with engineering and manufacturing support from India.",
   },
   {
     number: "05",
@@ -603,7 +603,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     relatedServiceSlugs: ["bim-mep-coordination", "architecture-master-planning"],
     image:
-      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Industrial MEP piping, HVAC ductwork, and 3D BIM coordination infrastructure",
   },
   {
