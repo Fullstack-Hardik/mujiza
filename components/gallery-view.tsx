@@ -53,7 +53,7 @@ export function GalleryView() {
           })}
         </div>
         <span className="text-xs font-mono text-[var(--muted)]/65">
-          Showing {visibleItems.length} representative capability visuals
+          Showing {visibleItems.length} illustrative engineering images
         </span>
       </div>
 
@@ -89,8 +89,8 @@ export function GalleryView() {
               >
                 {item.title}
               </h3>
-              <p className="text-xs text-[var(--muted)]/80 leading-relaxed">{item.caption}</p>
-              <p className="text-[10px] font-mono text-[var(--muted)]/55 pt-2">{item.note}</p>
+              <p className="text-sm text-[var(--muted)]/90 leading-relaxed">{item.caption}</p>
+              <p className="text-xs font-mono text-[var(--muted)]/80 pt-2">{item.note}</p>
             </div>
           </button>
         ))}

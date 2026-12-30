@@ -79,8 +79,8 @@ export const MUJIZA_BRAND = {
   arabicName: "معجزة التصاميم الهندسية",
   tagline: "The Art of Building Wonders",
   pillars: ["Consult", "Plan", "Design", "Execute"],
-  operatingHeadline: "One Vision. Two Locations. Endless Possibilities.",
-  operatingSubline: "Powering UAE Projects with Smart Design from India.",
+  operatingHeadline: "Our engineering teams",
+  operatingSubline: "Engineering design for UAE projects, supported by our team in India.",
   manufacturingNote:
     "Mu'jiza Designs proudly sources and manufactures precision products in India while delivering client-facing engineering coordination in the UAE.",
   contact: {
@@ -101,8 +101,8 @@ export const MUJIZA_BRAND = {
 
 export const UAE_INDIA_MODEL = {
   uae: {
-    badge: "UAE Front-End",
-    title: "Client & Project Facing Hub",
+    badge: "UAE Project Team",
+    title: "Client and site coordination",
     location: "Sharjah Media City, Sharjah, UAE",
     summary:
       "Direct local engagement for requirement capture, site verification, authority submissions, and on-site engineering coordination.",
@@ -116,7 +116,7 @@ export const UAE_INDIA_MODEL = {
     ],
   },
   india: {
-    badge: "India Engineering Back-End",
+    badge: "India Engineering Team",
     title: "Design, Detailing & Manufacturing Hub",
     location: "India Engineering Center",
     summary:
@@ -138,7 +138,7 @@ export const VERIFIED_METRICS = [
     value: 2,
     suffix: "",
     label: "Integrated Hubs",
-    sublabel: "UAE Front-End & India Engineering Back-End",
+    sublabel: "UAE Project Team & India Engineering Team",
   },
   {
     value: 5,
@@ -155,7 +155,7 @@ export const VERIFIED_METRICS = [
   {
     value: 5,
     suffix: "",
-    label: "Client Guarantees",
+    label: "Client Benefits",
     sublabel: "Reduced errors, visualization, planning, cost & support",
   },
 ] as const;
@@ -276,7 +276,7 @@ export const SERVICES: ServiceDetail[] = [
     title: "Quantity Estimation, BOQ & Project Assurance",
     shortTitle: "BOQ & Project Management",
     summary:
-      "Reliable cost control and independent quality checks that protect your budget from initial tender through final handover.",
+      "Quantity take-offs, cost estimates and quality reviews from tender preparation to handover.",
     description:
       "By combining model-based quantity take-offs with practical value engineering, we help UAE developers and consultants submit sharper tenders, prevent cost surprises, and track site quality closely.",
     deliverables: [
@@ -387,7 +387,7 @@ export const WHY_CHOOSE_MUJIZA = [
   },
   {
     title: "Timely Project Delivery",
-    description: "Dual-hub time-zone synergy accelerating turnaround without compromising precision.",
+    description: "Our UAE and India teams coordinate design reviews and delivery schedules.",
   },
 ];
 
@@ -457,23 +457,23 @@ export const INDUSTRIES: IndustrySector[] = [
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-1",
-    title: "Structural Steel & High-Rise Framing",
+    title: "Foundation and Structural Engineering",
     discipline: "Civil",
-    caption: "Structural steel connection detailing, foundation engineering, and seismic load verification.",
+    caption: "Foundation design, reinforcement detailing and structural analysis for construction.",
     note: "Civil & Structural Engineering",
     image:
       "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Representative structural steel construction frame",
+    imageAlt: "Construction site with foundation reinforcement and site personnel",
   },
   {
     id: "gal-2",
-    title: "MEP & HVAC Plant Room Systems",
+    title: "Industrial Piping and MEP Coordination",
     discipline: "BIM & MEP",
-    caption: "Clash-free 3D BIM coordination for HVAC ductwork, chilled water piping, and EHT/HT/LT power.",
+    caption: "BIM coordination for mechanical, electrical and plumbing systems, including HVAC and piping.",
     note: "BIM & MEP Coordination",
     image:
-      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Representative MEP piping and HVAC systems",
+      "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Representative industrial piping infrastructure",
   },
   {
     id: "gal-3",
@@ -507,7 +507,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-6",
-    title: "Engineering Blueprints & BOQ Control",
+    title: "Engineering Drawings and Quantity Estimation",
     discipline: "BIM & MEP",
     caption: "Detailed engineering layouts, Design Brief Reports (DBR), and quantity estimation packages.",
     note: "Documentation & BOQ Control",
@@ -524,7 +524,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: "4 min read",
     publishedAt: "2026-11-12",
     author: "Mu'jiza Engineering Editorial Team",
-    title: "How a UAE Front-End & India Engineering Back-End Accelerates Project Delivery",
+    title: "How a UAE Project Team & India Engineering Team Accelerates Project Delivery",
     seoDescription:
       "Learn how combining UAE on-site client coordination and authority approvals with an India 3D CAD, BIM, and BOM engineering back-end improves delivery speed and cost control.",
     excerpt:
@@ -698,7 +698,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 export const FAQS: FaqItem[] = [
   {
     category: "Operating Model",
-    question: "How does Mu'jiza's UAE Front-End and India Engineering Back-End model work?",
+    question: "How does Mu'jiza's UAE Project Team and India Engineering Team model work?",
     answer:
       "Our UAE front-end team manages client meetings, site measurements, consultant coordination, authority approvals, project management, and site support. Simultaneously, our India engineering hub executes 3D modeling, 2D production/shop drawings, BOMs, design calculations, DFM/DFA, CNC/CAM programming, and documentation.",
   },

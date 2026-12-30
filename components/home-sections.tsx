@@ -167,7 +167,7 @@ export function HomeSections() {
             {/* Headline */}
             <div className="space-y-2">
               <SplitText
-                text="Mujiza Engineering Design"
+                text="Mujiza Engineering Designs"
                 tag="h1"
                 splitType="words"
                 delay={45}
@@ -187,7 +187,7 @@ export function HomeSections() {
             </div>
 
             <BlurText
-              text="Local UAE coordination paired with dedicated engineering teams in India—delivering accurate civil, BIM/MEP, and fabrication-ready designs."
+              text="We provide civil, structural, BIM, MEP and mechanical engineering design for projects across the UAE, with technical and manufacturing support from India."
               delay={35}
               animateBy="words"
               className="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed"
@@ -200,7 +200,7 @@ export function HomeSections() {
                   href="/services"
                   className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-[2px] bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.18em] shadow-[0_8px_28px_rgba(201,166,107,0.28)] hover:bg-[var(--accent-hover)] hover:shadow-[0_12px_34px_rgba(201,166,107,0.4)] transition-all duration-300 metallic-shine"
                 >
-                  <span>Explore Disciplines</span>
+                  <span>Explore Services</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </Magnet>
@@ -218,9 +218,9 @@ export function HomeSections() {
           {/* Bottom Scroll & Video Control */}
           <div className="mt-14 pt-6 border-t border-[var(--border)]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[var(--muted)]/75">
-              <span>UAE FRONT-END: CLIENT &amp; SITE COORDINATION</span>
+              <span>UAE: Client and site coordination</span>
               <span className="hidden sm:inline text-[var(--accent)]">•</span>
-              <span>INDIA BACK-END: 3D CAD, BIM &amp; MANUFACTURING</span>
+              <span>India: CAD, BIM and manufacturing support</span>
             </div>
             <div className="flex items-center gap-5">
               <button
@@ -386,7 +386,7 @@ export function HomeSections() {
                 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[var(--foreground)] mb-4"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                UAE Front-End. India Engineering Back-End.
+                Engineering support in the UAE and India
               </h2>
               <p className="text-base text-[var(--muted)]/85 leading-relaxed">
                 {MUJIZA_BRAND.manufacturingNote}
@@ -531,7 +531,7 @@ export function HomeSections() {
                   className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[var(--foreground)]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  End-to-End Project Documentation &amp; Control
+                  Engineering drawings and project documentation
                 </h2>
               </div>
               <Link

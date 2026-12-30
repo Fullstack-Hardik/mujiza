@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Instrument_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MUJIZA_BRAND, SITE_URL } from "@/lib/mujiza-data";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -20,13 +20,6 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-body",
 });
 
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-  variable: "--font-mono",
-});
-
 const isPreview = process.env.VERCEL_ENV === "preview";
 
 export const metadata: Metadata = {
@@ -39,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | MUJIZA Engineering Designs",
   },
   description:
-    "Mu'jiza Engineering Designs provides civil, structural, architectural, 3D BIM/MEP, and mechanical & manufacturing engineering services in Dubai, UAE backed by India engineering delivery.",
+    "Civil and structural engineering, architectural planning, BIM and MEP coordination, and mechanical design for projects across the UAE, with engineering support from India.",
   keywords: [
     "engineering design consultants Dubai",
     "civil engineering consultants Dubai",
@@ -113,11 +106,6 @@ const organizationSchema = {
     addressRegion: "Sharjah",
     addressCountry: "AE",
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 25.2048,
-    longitude: 55.2708,
-  },
   contactPoint: {
     "@type": "ContactPoint",
     telephone: MUJIZA_BRAND.contact.phoneRaw,
@@ -167,7 +155,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`scroll-smooth antialiased ${spaceGrotesk.variable} ${instrumentSans.variable} ${spaceMono.variable}`}
+      className={`scroll-smooth antialiased ${spaceGrotesk.variable} ${instrumentSans.variable}`}
     >
       <body
         className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--accent)] selection:text-[var(--accent-contrast)] overflow-x-hidden"

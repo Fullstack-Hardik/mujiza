@@ -4,7 +4,7 @@
   --font-display: var(--font-display), sans-serif;
   --font-headline: var(--font-display), sans-serif;
   --font-body: var(--font-body), sans-serif;
-  --font-mono: var(--font-mono), monospace;
+  --font-mono: var(--font-body), sans-serif;
 
   --color-obsidian: #080808;
   --color-graphite: #242424;
